@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import { getHeroPortrait } from '../../utils/assetLoader';
+
+const portrait = getHeroPortrait();
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<section class="border-b border-[var(--border)] bg-[var(--bg)]">
+  <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
+    <div class="lg:col-span-7">
+      <p class="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1 text-xs font-medium tracking-wide text-[var(--text-muted)]">
+        <span class="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+        Visual Artist &amp; Competitive Athlete
+      </p>
+
+      <h1 class="fluid-hero-title mt-5 font-display font-semibold text-[var(--text)]">
+        Light, texture, and disciplined motion across canvas and court.
+      </h1>
+
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
+        I create atmospheric oil paintings, plein air ink studies, and digital visual experiments—shaped by studio rigor and years of competitive badminton and endurance running.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href={`${baseUrl}#projects`}
+          class="inline-flex min-h-11 items-center justify-center rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-contrast)] shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        >
+          Explore Selected Works
+        </a>
+        <a
+          href={`${baseUrl}#achievements`}
+          class="inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--text)] transition-colors hover:bg-[var(--surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        >
+          Exhibitions &amp; Honors
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5">
+      <div class="mx-auto max-w-md overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-sm">
+        <div class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-[var(--surface-muted)]">
+          {portrait ? (
+            <Image
+              src={portrait.src}
+              alt={portrait.alt}
+              widths={[400, 720, 1000]}
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              format="webp"
+              loading="eager"
+              fetchpriority="high"
+              class="h-full w-full object-cover"
+            />
+          ) : (
+            <div class="flex h-full items-center justify-center p-6 text-center text-sm text-[var(--text-muted)]">
+              Add an image in src/assets/profile/ to display your portrait.
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

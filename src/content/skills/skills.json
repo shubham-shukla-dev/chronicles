@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "category": "Traditional Media",
+      "items": [
+        { "name": "Oil Painting", "level": "Core", "years": 6 },
+        { "name": "Watercolor & Gouache", "level": "Core", "years": 5 },
+        { "name": "Charcoal & Graphite", "level": "Core", "years": 7 },
+        { "name": "Ink Illustration", "level": "Proficient", "years": 5 }
+      ]
+    },
+    {
+      "category": "Digital & Design Tools",
+      "items": [
+        { "name": "Procreate", "level": "Core", "years": 5 },
+        { "name": "Adobe Photoshop", "level": "Proficient", "years": 6 },
+        { "name": "Blender 3D", "level": "Familiar", "years": 2 },
+        { "name": "Figma", "level": "Proficient", "years": 3 }
+      ]
+    },
+    {
+      "category": "Practice & Athletics",
+      "items": [
+        { "name": "Color Theory & Composition", "level": "Core" },
+        { "name": "Exhibition Curation", "level": "Proficient" },
+        { "name": "Competitive Badminton", "level": "Core", "years": 8 },
+        { "name": "Endurance Training", "level": "Proficient", "years": 4 }
+      ]
+    }
+  ]
+}
