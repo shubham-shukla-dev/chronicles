@@ -3,7 +3,7 @@ title: "Open Web Craft & Performance Honor"
 issuer: "Static Web Builders Showcase"
 date: "Aug 2025"
 category: "Engineering"
-description: "Recognized for building a zero-runtime-overhead image and interactive-SVG portfolio engine achieving 100/100 mobile Lighthouse scores."
+description: "Recognized for building a zero-runtime-overhead image and interactive-SVG chronicle engine achieving 100/100 mobile Lighthouse scores."
 impactSummary: "Top 3 finalist among 180+ open static web engineering entries."
 imageName: "systems-honor-2025"
 order: 3

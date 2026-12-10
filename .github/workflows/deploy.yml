@@ -1,4 +1,4 @@
-name: Deploy Artist Portfolio to GitHub Pages
+name: Deploy Chronicles to GitHub Pages
 
 on:
   push:

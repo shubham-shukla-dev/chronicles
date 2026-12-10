@@ -12,6 +12,8 @@ const projects = allProjects.sort((a, b) => {
   return b.data.year - a.data.year;
 });
 
+const personalProjects = projects.filter((p) => p.data.track === 'Personal');
+const orgProjects = projects.filter((p) => p.data.track === 'Organization');
 const categories = ['All', ...new Set(projects.map((p) => p.data.category))];
 
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
@@ -20,8 +22,8 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
 ---
 
 <BaseLayout
-  title="Projects — Chronicles"
-  description="Explore systems engineering builds and studio works with interactive architecture diagrams and execution graphs."
+  title="Projects — Shubham Shukla — Chronicles"
+  description="Personal open-source repositories on GitHub and Organization software engineering work, complete with system design architecture flows and working pipeline graphs."
 >
   <section class="border-b border-[var(--border)] bg-[var(--surface-muted)]/35">
     <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
@@ -36,21 +38,21 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
           Step 2 · Projects Hub
         </p>
         <h1 class="fluid-hero-title mt-2 font-display font-semibold text-[var(--text)]">
-          Engineering &amp; Studio Projects
+          Personal &amp; Organization Projects
         </h1>
         <p class="mt-4 max-w-2xl text-base text-[var(--text-muted)] sm:text-lg">
-          A curated index of distributed systems, web platforms, and layered studio works. Select any project title below to open its dedicated hero page featuring an interactive system architecture flow, runtime working graph, and full media gallery.
+          Organized into two distinct engineering tracks: open-source <strong>Personal Projects</strong> with public GitHub repositories, and <strong>Organization Projects</strong> spanning my 6-month Internship and 2.5+ years as a Software Engineer. Select any title to inspect its full system design architecture and working execution graph.
         </p>
 
         <div class="mt-6 flex flex-wrap gap-3 text-xs font-medium text-[var(--text)]">
           <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5">
-            {projects.length} Total Projects
+            {personalProjects.length} Personal GitHub Repos
           </span>
           <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5">
-            Interactive Architecture Diagrams
+            {orgProjects.length > 0 ? `${orgProjects.length} Organization Systems` : 'Organization Track (Intern & SWE)'}
           </span>
           <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5">
-            Stepwise Working Graphs
+            Architecture Flow + Working Graphs
           </span>
         </div>
       </div>
@@ -62,114 +64,338 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   </section>
 
   <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-    <div
-      class="mb-8 flex gap-2 overflow-x-auto pb-2"
-      role="group"
-      aria-label="Filter projects by category"
-      data-project-filters
-    >
-      {categories.map((category, idx) => (
+    <!-- Track & Category Filter Bar -->
+    <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div
+        class="flex gap-2 overflow-x-auto pb-1"
+        role="group"
+        aria-label="Filter projects by track"
+        data-track-filters
+      >
         <button
           type="button"
-          data-filter-btn={category}
-          aria-pressed={idx === 0 ? 'true' : 'false'}
-          class="inline-flex min-h-11 shrink-0 items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--text)] aria-[pressed=true]:border-[var(--accent)] aria-[pressed=true]:bg-[var(--accent)] aria-[pressed=true]:text-[var(--accent-contrast)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          data-track-btn="All"
+          aria-pressed="true"
+          class="inline-flex min-h-11 shrink-0 items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-muted)] aria-[pressed=true]:border-[var(--accent)] aria-[pressed=true]:bg-[var(--accent)] aria-[pressed=true]:text-[var(--accent-contrast)]"
         >
-          {category}
+          All Tracks
         </button>
-      ))}
+        <button
+          type="button"
+          data-track-btn="Personal"
+          aria-pressed="false"
+          class="inline-flex min-h-11 shrink-0 items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-muted)] aria-[pressed=true]:border-[var(--accent)] aria-[pressed=true]:bg-[var(--accent)] aria-[pressed=true]:text-[var(--accent-contrast)]"
+        >
+          Personal · GitHub ({personalProjects.length})
+        </button>
+        <button
+          type="button"
+          data-track-btn="Organization"
+          aria-pressed="false"
+          class="inline-flex min-h-11 shrink-0 items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-muted)] aria-[pressed=true]:border-[var(--accent)] aria-[pressed=true]:bg-[var(--accent)] aria-[pressed=true]:text-[var(--accent-contrast)]"
+        >
+          Organization · Office ({orgProjects.length})
+        </button>
+      </div>
+
+      <div
+        class="flex gap-2 overflow-x-auto pb-1"
+        role="group"
+        aria-label="Filter projects by category"
+        data-project-filters
+      >
+        {categories.map((category, idx) => (
+          <button
+            type="button"
+            data-filter-btn={category}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class="inline-flex min-h-11 shrink-0 items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-muted)] aria-[pressed=true]:border-[var(--accent)] aria-[pressed=true]:bg-[var(--accent)]/15 aria-[pressed=true]:text-[var(--accent)]"
+          >
+            {category}
+          </button>
+        ))}
+      </div>
     </div>
 
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2" data-project-grid>
-      {projects.map((project) => {
-        const cover = getProjectCover(project.slug);
-        const galleryCount = getProjectGallery(project.slug).length;
-        const nodeCount = project.data.architecture?.nodes.length ?? 0;
-        const stepCount = project.data.workflow?.steps.length ?? 0;
+    <!-- Track 1: Personal Projects -->
+    <div data-track-section="Personal">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border)] pb-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+            Track 01 · Open Source
+          </p>
+          <h2 class="mt-1 font-display text-2xl font-semibold text-[var(--text)] sm:text-3xl">
+            Personal Projects (GitHub)
+          </h2>
+          <p class="mt-1 text-sm text-[var(--text-muted)]">
+            Independent builds and academic systems with public source code, relational/math engines, and microservice architecture.
+          </p>
+        </div>
+        <span class="text-xs font-medium text-[var(--text-muted)]">
+          Includes paired 3.1 ↔ 3.2 microservices
+        </span>
+      </div>
 
-        return (
-          <article
-            data-project-card
-            data-category={project.data.category}
-            class="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-transform duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
-          >
-            <a
-              href={`${baseUrl}projects/${project.slug}`}
-              class="flex flex-1 flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+      <div class="mb-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+            2022 Full-Year Build Timeline (Jan – Dec 2022)
+          </p>
+          <span class="text-xs text-[var(--text-muted)]">Click any bar to open project</span>
+        </div>
+
+        <div class="mt-3 overflow-x-auto">
+          <div class="min-w-[600px]">
+            <div class="grid grid-cols-12 gap-1 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((m) => (
+                <div class="py-1">{m}</div>
+              ))}
+            </div>
+
+            <div class="mt-1 grid grid-cols-12 gap-1">
+              {personalProjects.map((project) => {
+                const start = project.data.startMonth ?? 1;
+                const end = project.data.endMonth ?? 12;
+                return (
+                  <a
+                    href={`${baseUrl}projects/${project.slug}`}
+                    style={`grid-column: ${start} / ${end + 1};`}
+                    class="flex min-h-11 flex-col justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/70 px-3 py-1.5 transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)]"
+                  >
+                    <span class="truncate text-xs font-semibold">{project.data.title}</span>
+                    <span class="truncate text-[10px] opacity-80">
+                      {project.data.timeline ?? project.data.year}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2" data-project-grid>
+        {personalProjects.map((project) => {
+          const cover = getProjectCover(project.slug);
+          const galleryCount = getProjectGallery(project.slug).length;
+          const nodeCount = project.data.architecture?.nodes.length ?? 0;
+          const stepCount = project.data.workflow?.steps.length ?? 0;
+
+          return (
+            <article
+              data-project-card
+              data-track={project.data.track}
+              data-category={project.data.category}
+              class="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-transform duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
             >
-              <div class="aspect-[16/10] w-full overflow-hidden bg-[var(--surface-muted)]">
-                {cover ? (
-                  <Image
-                    src={cover.src}
-                    alt={`${project.data.title} visual`}
-                    widths={[400, 800]}
-                    sizes="(max-width: 640px) 100vw, 50vw"
-                    format="webp"
-                    loading="lazy"
-                    class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                ) : (
-                  <div class="flex h-full items-center justify-center p-4 text-xs text-[var(--text-muted)]">
-                    Visual placeholder
+              <a
+                href={`${baseUrl}projects/${project.slug}`}
+                class="flex flex-1 flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              >
+                <div class="aspect-[16/10] w-full overflow-hidden bg-[var(--surface-muted)]">
+                  {cover ? (
+                    <Image
+                      src={cover.src}
+                      alt={`${project.data.title} visual`}
+                      widths={[400, 800]}
+                      sizes="(max-width: 640px) 100vw, 50vw"
+                      format="webp"
+                      loading="lazy"
+                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div class="flex h-full items-center justify-center p-4 text-xs text-[var(--text-muted)]">
+                      Visual placeholder
+                    </div>
+                  )}
+                </div>
+
+                <div class="flex flex-1 flex-col p-6">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <Badge variant="accent">{project.data.category}</Badge>
+                      {project.data.companionSlug && (
+                        <Badge variant="outline">Paired Service</Badge>
+                      )}
+                    </div>
+                    <span class="text-xs font-medium text-[var(--text-muted)]">
+                      {project.data.timeline ?? project.data.year} · GitHub
+                    </span>
                   </div>
-                )}
-              </div>
 
-              <div class="flex flex-1 flex-col p-6">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <Badge variant="accent">{project.data.category}</Badge>
-                  <span class="text-xs font-medium text-[var(--text-muted)]">
-                    {project.data.year} · {project.data.role}
-                  </span>
+                  <h3 class="mt-3 font-display text-2xl font-semibold text-[var(--text)] group-hover:text-[var(--accent)]">
+                    {project.data.title}
+                  </h3>
+
+                  {project.data.subtitle && (
+                    <p class="mt-0.5 text-xs font-semibold text-[var(--accent)]">
+                      {project.data.subtitle}
+                    </p>
+                  )}
+
+                  <p class="mt-1.5 text-xs font-medium text-[var(--text-muted)]">
+                    {project.data.medium}
+                  </p>
+
+                  <p class="mt-3 text-sm text-[var(--text-muted)]">
+                    {project.data.summary}
+                  </p>
+
+                  <div class="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)]/60 pt-4 mt-5 text-xs font-medium text-[var(--text-muted)]">
+                    <span>
+                      {nodeCount} arch nodes · {stepCount} flow steps · {galleryCount} visuals
+                    </span>
+                    <span class="font-semibold text-[var(--accent)]">Open project hero →</span>
+                  </div>
                 </div>
+              </a>
+            </article>
+          );
+        })}
+      </div>
+    </div>
 
-                <h2 class="mt-3 font-display text-2xl font-semibold text-[var(--text)] group-hover:text-[var(--accent)]">
-                  {project.data.title}
-                </h2>
+    <!-- Track 2: Organization Projects -->
+    <div class="mt-14" data-track-section="Organization">
+      <div class="mb-6 border-b border-[var(--border)] pb-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+          Track 02 · Professional Experience
+        </p>
+        <h2 class="mt-1 font-display text-2xl font-semibold text-[var(--text)] sm:text-3xl">
+          Organization Projects (Intern &amp; Software Engineer)
+        </h2>
+        <p class="mt-1 text-sm text-[var(--text-muted)]">
+          Production systems, architecture contributions, and engineering impact from my 6-month Internship and 2.5+ years as a Software Engineer (shared without proprietary source URLs).
+        </p>
+      </div>
 
-                <p class="mt-1 text-xs font-medium text-[var(--text-muted)]">
-                  {project.data.medium}
-                </p>
+      {orgProjects.length > 0 ? (
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          {orgProjects.map((project) => {
+            const cover = getProjectCover(project.slug);
+            const nodeCount = project.data.architecture?.nodes.length ?? 0;
+            const stepCount = project.data.workflow?.steps.length ?? 0;
 
-                <p class="mt-3 text-sm text-[var(--text-muted)]">
-                  {project.data.summary}
-                </p>
-
-                <div class="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)]/60 pt-4 mt-5 text-xs font-medium text-[var(--text-muted)]">
-                  <span>
-                    {nodeCount} arch nodes · {stepCount} flow steps · {galleryCount} plates
-                  </span>
-                  <span class="font-semibold text-[var(--accent)]">Open project hero →</span>
-                </div>
-              </div>
-            </a>
-          </article>
-        );
-      })}
+            return (
+              <article
+                data-project-card
+                data-track={project.data.track}
+                data-category={project.data.category}
+                class="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-transform duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
+              >
+                <a
+                  href={`${baseUrl}projects/${project.slug}`}
+                  class="flex flex-1 flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                >
+                  {cover && (
+                    <div class="aspect-[16/10] w-full overflow-hidden bg-[var(--surface-muted)]">
+                      <Image
+                        src={cover.src}
+                        alt={`${project.data.title} visual`}
+                        widths={[400, 800]}
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        format="webp"
+                        loading="lazy"
+                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  )}
+                  <div class="flex flex-1 flex-col p-6">
+                    <div class="flex items-center justify-between gap-2">
+                      <Badge variant="accent">{project.data.category}</Badge>
+                      <span class="text-xs font-medium text-[var(--text-muted)]">
+                        {project.data.role}
+                      </span>
+                    </div>
+                    <h3 class="mt-3 font-display text-2xl font-semibold text-[var(--text)] group-hover:text-[var(--accent)]">
+                      {project.data.title}
+                    </h3>
+                    <p class="mt-1.5 text-xs font-medium text-[var(--text-muted)]">{project.data.medium}</p>
+                    <p class="mt-3 text-sm text-[var(--text-muted)]">{project.data.summary}</p>
+                    <div class="mt-auto flex items-center justify-between border-t border-[var(--border)]/60 pt-4 mt-5 text-xs font-medium text-[var(--text-muted)]">
+                      <span>{nodeCount} arch nodes · {stepCount} flow steps</span>
+                      <span class="font-semibold text-[var(--accent)]">Open project hero →</span>
+                    </div>
+                  </div>
+                </a>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <div class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)] p-8">
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-5">
+              <Badge variant="outline">6 Months Internship</Badge>
+              <h3 class="mt-3 font-display text-xl font-semibold text-[var(--text)]">
+                Software Engineering Intern Chronicle
+              </h3>
+              <p class="mt-2 text-sm text-[var(--text-muted)]">
+                Ready for your internship project details: problem statement, architecture diagram, execution flow, and measurable engineering outcomes.
+              </p>
+            </div>
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-5">
+              <Badge variant="accent">2.5+ Years Full-Time</Badge>
+              <h3 class="mt-3 font-display text-xl font-semibold text-[var(--text)]">
+                Software Engineer Production Systems
+              </h3>
+              <p class="mt-2 text-sm text-[var(--text-muted)]">
+                Ready for your full-time organization projects: high-level system design, ownership areas, and runtime workflow graphs.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   </section>
 </BaseLayout>
 
 <script>
-  const filterGroup = document.querySelector('[data-project-filters]');
+  const trackGroup = document.querySelector('[data-track-filters]');
+  const catGroup = document.querySelector('[data-project-filters]');
   const cards = document.querySelectorAll<HTMLElement>('[data-project-card]');
+  const personalSection = document.querySelector<HTMLElement>('[data-track-section="Personal"]');
+  const orgSection = document.querySelector<HTMLElement>('[data-track-section="Organization"]');
 
-  if (filterGroup && cards.length > 0) {
-    filterGroup.addEventListener('click', (event) => {
-      const btn = event.target instanceof Element
-        ? event.target.closest<HTMLButtonElement>('[data-filter-btn]')
-        : null;
-      if (!btn) return;
+  let selectedTrack = 'All';
+  let selectedCategory = 'All';
 
-      const selected = btn.dataset.filterBtn ?? 'All';
-      filterGroup.querySelectorAll<HTMLButtonElement>('[data-filter-btn]').forEach((item) => {
-        item.setAttribute('aria-pressed', item === btn ? 'true' : 'false');
-      });
+  const applyFilters = () => {
+    if (personalSection) {
+      personalSection.hidden = selectedTrack === 'Organization';
+    }
+    if (orgSection) {
+      orgSection.hidden = selectedTrack === 'Personal';
+    }
 
-      cards.forEach((card) => {
-        const match = selected === 'All' || card.dataset.category === selected;
-        card.hidden = !match;
-      });
+    cards.forEach((card) => {
+      const trackMatch = selectedTrack === 'All' || card.dataset.track === selectedTrack;
+      const catMatch = selectedCategory === 'All' || card.dataset.category === selectedCategory;
+      card.hidden = !(trackMatch && catMatch);
     });
-  }
+  };
+
+  trackGroup?.addEventListener('click', (event) => {
+    const btn = event.target instanceof Element
+      ? event.target.closest<HTMLButtonElement>('[data-track-btn]')
+      : null;
+    if (!btn) return;
+    selectedTrack = btn.dataset.trackBtn ?? 'All';
+    trackGroup.querySelectorAll<HTMLButtonElement>('[data-track-btn]').forEach((item) => {
+      item.setAttribute('aria-pressed', item === btn ? 'true' : 'false');
+    });
+    applyFilters();
+  });
+
+  catGroup?.addEventListener('click', (event) => {
+    const btn = event.target instanceof Element
+      ? event.target.closest<HTMLButtonElement>('[data-filter-btn]')
+      : null;
+    if (!btn) return;
+    selectedCategory = btn.dataset.filterBtn ?? 'All';
+    catGroup.querySelectorAll<HTMLButtonElement>('[data-filter-btn]').forEach((item) => {
+      item.setAttribute('aria-pressed', item === btn ? 'true' : 'false');
+    });
+    applyFilters();
+  });
 </script>

@@ -10,8 +10,8 @@ interface Props {
 }
 
 const {
-  title = 'Chronicles — Visual Artist & Athlete Portfolio',
-  description = 'Modular portfolio showcasing oil paintings, urban sketches, digital studies, academic background, athletic milestones, and studio skills.',
+  title = 'Shubham Shukla — Chronicles',
+  description = 'Chronicle of Shubham Shukla, Software Engineer (Incoming Senior Software Engineer, Jan 2027). Systems architecture, engineering projects, hobbies, education, and achievements.',
 } = Astro.props;
 
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
@@ -36,7 +36,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     <script is:inline>
       (() => {
         try {
-          const saved = localStorage.getItem('portfolio-theme');
+          const saved = localStorage.getItem('chronicle-theme');
           if (saved === 'light' || saved === 'dark') {
             document.documentElement.dataset.theme = saved;
           }

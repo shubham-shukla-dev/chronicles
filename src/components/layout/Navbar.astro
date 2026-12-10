@@ -22,7 +22,8 @@ const navLinks = [
       class="inline-flex min-h-11 items-center gap-2.5 font-display text-xl font-semibold tracking-tight text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
     >
       <span class="inline-block h-2.5 w-2.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
-      <span>Chronicles</span>
+      <span>Shubham Shukla</span>
+      <span class="hidden text-xs font-normal text-[var(--text-muted)] sm:inline">/ Chronicles</span>
     </a>
 
     <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
@@ -70,7 +71,7 @@ const navLinks = [
   <div class="Drawer-scroller">
     <nav class="Drawer-sheet p-5" aria-label="Mobile navigation">
       <div class="flex items-center justify-between border-b border-[var(--border)] pb-4">
-        <span class="font-display text-lg font-semibold">Chronicles</span>
+        <span class="font-display text-lg font-semibold">Shubham Shukla</span>
         <button
           id="drawer-close"
           type="button"
@@ -212,7 +213,7 @@ const navLinks = [
       const next = resolveEffectiveTheme() === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
       try {
-        localStorage.setItem('portfolio-theme', next);
+        localStorage.setItem('chronicle-theme', next);
       } catch {
         // Ignore storage errors
       }

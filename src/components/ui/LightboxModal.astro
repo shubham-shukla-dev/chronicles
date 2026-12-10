@@ -1,5 +1,5 @@
 <dialog
-  id="portfolio-lightbox"
+  id="chronicle-lightbox"
   class="Lightbox"
   closedby="any"
   aria-labelledby="lightbox-caption"
@@ -76,7 +76,7 @@
     alt: string;
   }
 
-  const dialog = document.getElementById('portfolio-lightbox') as HTMLDialogElement | null;
+  const dialog = document.getElementById('chronicle-lightbox') as HTMLDialogElement | null;
   const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
   const captionEl = document.getElementById('lightbox-caption') as HTMLElement | null;
   const counterEl = document.getElementById('lightbox-counter') as HTMLElement | null;
@@ -131,7 +131,7 @@
 
       items = groupNodes.map((node) => ({
         src: node.dataset.lightboxSrc ?? '',
-        alt: node.dataset.lightboxAlt ?? 'Portfolio image',
+        alt: node.dataset.lightboxAlt ?? 'Chronicle image',
       }));
 
       const requestedIndex = Number(target.dataset.lightboxIndex ?? '0');

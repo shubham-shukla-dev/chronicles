@@ -28,7 +28,7 @@ curriculumNodes:
     credits: 5
     outcome: "Captured shifting outdoor atmospheric values in under 90 minutes."
   - code: "AT-290"
-    title: "Conservatory Portfolio Review"
+    title: "Conservatory Chronicle Review"
     stage: "Capstone"
     credits: 4
     outcome: "Curated 18 observational works earning Merit Scholarship honors."

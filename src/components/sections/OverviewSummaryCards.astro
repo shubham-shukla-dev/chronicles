@@ -19,6 +19,8 @@ const [rawProjects, rawHobbies, rawEducation, rawAchievements] = await Promise.a
 ]);
 
 const projects = rawProjects.sort((a, b) => a.data.order - b.data.order);
+const personalProjects = projects.filter((p) => p.data.track === 'Personal');
+const orgProjects = projects.filter((p) => p.data.track === 'Organization');
 const hobbies = rawHobbies.sort((a, b) => a.data.order - b.data.order);
 const education = rawEducation.sort((a, b) => a.data.order - b.data.order);
 const achievements = rawAchievements.sort((a, b) => a.data.order - b.data.order);
@@ -36,12 +38,15 @@ const pillars = [
   {
     kind: 'projects' as const,
     eyebrow: '01 · Overall Projects Summary',
-    title: 'Engineering & Studio Projects',
+    title: 'Personal GitHub & Organization Projects',
     description:
-      'Distributed telemetry systems, zero-config web pipelines, and layered oil/ink works. Click to open the Projects hero hub—each item inside includes an interactive System Design Architecture Flow and a Working Pipeline Graph.',
+      `Features ${personalProjects.length} open-source Personal Projects (Club Management System, My Equation Solver, GraphVisualiser 3.1, and companion ImagesCreater 3.2) plus a dedicated Organization track (${orgProjects.length > 0 ? `${orgProjects.length} systems` : 'Intern & Software Engineer'}). Open the Projects hub to filter tracks and click any title for interactive System Design Architecture Flows & Working Graphs.`,
     href: `${baseUrl}projects`,
-    cta: `Enter Projects Hub (${projects.length}) →`,
-    highlights: projects.slice(0, 3).map((p) => `${p.data.title} (${p.data.category})`),
+    cta: `Enter Projects Hub (${projects.length} Personal + Org Track) →`,
+    highlights: [
+      ...personalProjects.map((p) => `${p.data.title} (${p.data.timeline ?? p.data.year})`),
+      'Organization Track (Intern & SWE)',
+    ],
     previewImg: projectPreviewImg,
   },
   {
@@ -49,7 +54,7 @@ const pillars = [
     eyebrow: '02 · Overall Hobbies Summary',
     title: 'Hobbies, Athletics & Tactile Craft',
     description:
-      'Competitive badminton, distance running, 35mm street film photography, and wheel-thrown ceramics. Click to enter the Hobbies hero hub featuring interactive Skill Balance Radars and Session Rhythm Graphs.',
+      'Running, hiking, trekking, competitive badminton, reading, and math & physics explorations. Click to enter the Hobbies hero hub featuring interactive Skill Balance Radars and Session Rhythm Graphs.',
     href: `${baseUrl}hobbies`,
     cta: `Enter Hobbies Hub (${hobbies.length}) →`,
     highlights: hobbies.slice(0, 3).map((h) => `${h.data.title} (${h.data.level})`),
@@ -58,9 +63,9 @@ const pillars = [
   {
     kind: 'education' as const,
     eyebrow: '03 · Overall Education Summary',
-    title: 'Academic Degrees & Conservatory Training',
+    title: 'Academic Degrees & Technical Foundations',
     description:
-      'Fine-arts degree work, classical figure & plein-air residency, and distributed systems fellowship. Click to open the Education hero hub with interactive Curriculum Progression Graphs and Focus Splits.',
+      'Formal academic foundations, specialized coursework, and system-engineering fellowships. Click to open the Education hero hub with interactive Curriculum Progression Graphs and Focus Splits.',
     href: `${baseUrl}education`,
     cta: `Enter Education Hub (${education.length}) →`,
     highlights: education.slice(0, 3).map((e) => `${e.data.degree} · ${e.data.startYear}–${e.data.endYear}`),
@@ -71,7 +76,7 @@ const pillars = [
     eyebrow: '04 · Overall Achievements Summary',
     title: 'Awards, Exhibitions & Honors',
     description:
-      'National juried gallery selections, state collegiate badminton gold, and static web performance honors. Click to enter the Achievements hero hub with interactive Selection Funnels and Evaluation Pillars.',
+      'Engineering distinctions, collegiate athletic medals, and creative milestones. Click to enter the Achievements hero hub with interactive Selection Funnels and Evaluation Pillars.',
     href: `${baseUrl}achievements`,
     cta: `Enter Achievements Hub (${achievements.length}) →`,
     highlights: achievements.slice(0, 3).map((a) => `${a.data.title} (${a.data.date})`),
@@ -83,7 +88,7 @@ const pillars = [
 <section id="explore" class="scroll-mt-20 py-14 sm:py-20">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <SectionHeader
-      eyebrow="Stepwise Portfolio Map"
+      eyebrow="Stepwise Chronicle Map"
       title="Overall Section Summaries"
       subtitle="Select any summary card below to open that section's hero hub, then pick any individual title to inspect its full interactive architecture, graphs, and visuals."
     />

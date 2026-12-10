@@ -39,7 +39,7 @@ function formatAltFromFilename(filename: string): string {
     .replace(/[-_]+/g, ' ') // dashes/underscores to spaces
     .trim();
 
-  return cleaned || 'Portfolio visual';
+  return cleaned || 'Chronicle visual';
 }
 
 export function getImagesByFolder(

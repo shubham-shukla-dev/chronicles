@@ -11,7 +11,7 @@ selectionFunnel:
   - stage: "Open Call"
     countLabel: "420 Submissions"
     ratio: 100
-    detail: "Portfolio submissions across painting, sculpture, and mixed media."
+    detail: "Chronicle submissions across painting, sculpture, and mixed media."
   - stage: "Curatorial Shortlist"
     countLabel: "110 Works"
     ratio: 55
