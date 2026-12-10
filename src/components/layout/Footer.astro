@@ -9,23 +9,26 @@ const year = new Date().getFullYear();
 <footer class="mt-20 border-t border-[var(--border)] bg-[var(--surface-muted)]/50">
   <div class="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
     <div>
-      <p class="font-display text-lg font-semibold text-[var(--text)]">Chronicles Studio</p>
+      <p class="font-display text-lg font-semibold text-[var(--text)]">Chronicles Portfolio</p>
       <p class="mt-1 text-sm text-[var(--text-muted)]">
-        Visual art, observational studies, and athletic discipline.
+        Systems architecture, studio art, hobbies, and academic milestones.
       </p>
     </div>
 
     <div class="flex flex-wrap items-center gap-3 text-sm text-[var(--text-muted)]">
-      <a
-        href={`${baseUrl}#projects`}
-        class="inline-flex min-h-11 items-center px-2 transition-colors hover:text-[var(--text)]"
-      >
-        Works
+      <a href={`${baseUrl}projects`} class="inline-flex min-h-11 items-center px-2 hover:text-[var(--text)]">
+        Projects
       </a>
-      <a
-        href="mailto:studio@example.com"
-        class="inline-flex min-h-11 items-center px-2 transition-colors hover:text-[var(--text)]"
-      >
+      <a href={`${baseUrl}hobbies`} class="inline-flex min-h-11 items-center px-2 hover:text-[var(--text)]">
+        Hobbies
+      </a>
+      <a href={`${baseUrl}education`} class="inline-flex min-h-11 items-center px-2 hover:text-[var(--text)]">
+        Education
+      </a>
+      <a href={`${baseUrl}achievements`} class="inline-flex min-h-11 items-center px-2 hover:text-[var(--text)]">
+        Achievements
+      </a>
+      <a href="mailto:studio@example.com" class="inline-flex min-h-11 items-center px-2 hover:text-[var(--text)]">
         studio@example.com
       </a>
       <span class="text-xs">© {year}</span>

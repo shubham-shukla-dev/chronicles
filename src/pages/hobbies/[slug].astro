@@ -1,0 +1,152 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import Badge from '../../components/ui/Badge.astro';
+import ImageGallery from '../../components/ui/ImageGallery.astro';
+import HobbyVisuals from '../../components/visuals/HobbyVisuals.astro';
+import { getHobbyCover, getHobbyGallery } from '../../utils/assetLoader';
+
+export async function getStaticPaths() {
+  const hobbies = await getCollection('hobbies');
+  return hobbies.map((hobby) => ({
+    params: { slug: hobby.slug },
+    props: { hobby },
+  }));
+}
+
+const { hobby } = Astro.props;
+const { Content } = await hobby.render();
+const cover = getHobbyCover(hobby.slug);
+const images = getHobbyGallery(hobby.slug);
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<BaseLayout
+  title={`${hobby.data.title} — Hobbies — Chronicles`}
+  description={hobby.data.summary}
+>
+  <article class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-sm text-[var(--text-muted)]">
+      <a href={baseUrl} class="hover:text-[var(--text)]">Overview</a>
+      <span aria-hidden="true">/</span>
+      <a href={`${baseUrl}hobbies`} class="hover:text-[var(--text)]">Hobbies</a>
+      <span aria-hidden="true">/</span>
+      <span class="font-medium text-[var(--text)]">{hobby.data.title}</span>
+    </nav>
+
+    <header class="mt-6 grid grid-cols-1 items-center gap-8 border-b border-[var(--border)] pb-10 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <div class="flex flex-wrap items-center gap-2">
+          <Badge variant="accent">{hobby.data.category}</Badge>
+          <Badge variant="outline">{hobby.data.level}</Badge>
+          <Badge>{hobby.data.yearsActive}</Badge>
+        </div>
+
+        <h1 class="fluid-hero-title mt-4 font-display font-semibold text-[var(--text)]">
+          {hobby.data.title}
+        </h1>
+
+        <p class="mt-4 text-base text-[var(--text-muted)] sm:text-lg">
+          {hobby.data.summary}
+        </p>
+
+        <dl class="mt-6 grid grid-cols-2 gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:grid-cols-3">
+          {hobby.data.roleOrPosition && (
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">Role / Focus</dt>
+              <dd class="mt-1 text-sm font-medium text-[var(--text)]">{hobby.data.roleOrPosition}</dd>
+            </div>
+          )}
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">Cadence</dt>
+            <dd class="mt-1 text-sm font-medium text-[var(--text)]">{hobby.data.cadence}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">Photos</dt>
+            <dd class="mt-1 text-sm font-medium text-[var(--text)]">{images.length}</dd>
+          </div>
+        </dl>
+
+        {hobby.data.medalsOrHonors.length > 0 && (
+          <div class="mt-5 flex flex-wrap gap-2">
+            {hobby.data.medalsOrHonors.map((honor) => (
+              <Badge>{honor}</Badge>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2">
+          <div class="aspect-[3/2] w-full overflow-hidden rounded-xl bg-[var(--surface-muted)]">
+            {cover ? (
+              <Image
+                src={cover.src}
+                alt={`${hobby.data.title} hero visual`}
+                widths={[400, 900]}
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                format="webp"
+                loading="eager"
+                fetchpriority="high"
+                class="h-full w-full object-cover"
+              />
+            ) : (
+              <div class="flex h-full items-center justify-center p-4 text-xs text-[var(--text-muted)]">
+                Add photos to src/assets/hobbies/{hobby.slug}/
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Interactive Hobby Radar + Session Rhythm Graph -->
+    {(hobby.data.radarMetrics.length > 0 || hobby.data.sessionCycle.length > 0) && (
+      <div class="mt-10">
+        <HobbyVisuals
+          title={hobby.data.title}
+          radarMetrics={hobby.data.radarMetrics}
+          sessionCycle={hobby.data.sessionCycle}
+        />
+      </div>
+    )}
+
+    <!-- Gear & Kit Setup + Narrative -->
+    <section class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      {hobby.data.gear.length > 0 && (
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 lg:col-span-5">
+          <h2 class="font-display text-xl font-semibold text-[var(--text)]">Kit &amp; Equipment</h2>
+          <ul class="mt-4 space-y-2.5 text-sm text-[var(--text)]">
+            {hobby.data.gear.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div class={`rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 ${hobby.data.gear.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'}`}>
+        <h2 class="font-display text-xl font-semibold text-[var(--text)]">Practice Notes</h2>
+        <div class="mt-3 space-y-3 text-base leading-relaxed text-[var(--text-muted)]">
+          <Content />
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="mt-10">
+      <h2 class="font-display text-2xl font-semibold text-[var(--text)]">
+        Action &amp; Studio Captures ({images.length})
+      </h2>
+      <div class="mt-5">
+        <ImageGallery images={images} galleryId={`hobby-${hobby.slug}`} columns={2} aspectClass="aspect-[3/2]" />
+      </div>
+    </section>
+  </article>
+</BaseLayout>

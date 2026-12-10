@@ -1,26 +1,116 @@
 import { defineCollection, z } from 'astro:content';
 
+const architectureNodeSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  layer: z.enum(['Client', 'Gateway', 'Core', 'Data']),
+  role: z.string(),
+  tech: z.array(z.string()).default([]),
+  x: z.number().min(0).max(100),
+  y: z.number().min(0).max(100),
+});
+
+const architectureEdgeSchema = z.object({
+  from: z.string(),
+  to: z.string(),
+  label: z.string(),
+});
+
+const workflowStepSchema = z.object({
+  step: z.number(),
+  title: z.string(),
+  actor: z.string(),
+  input: z.string(),
+  output: z.string(),
+  detail: z.string(),
+  metric: z.string().optional(),
+  intensity: z.number().min(10).max(100).default(60),
+});
+
 const projects = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
     category: z.enum([
+      'Systems',
+      'Web Platform',
       'Painting',
       'Digital Art',
       'Illustration',
-      'Sculpture',
       'Design',
       'Other',
     ]),
     year: z.number(),
-    medium: z.string(), // e.g., "Oil on Canvas" or "Procreate & Blender"
-    dimensions: z.string().optional(), // e.g., "24 x 36 in"
-    summary: z.string().max(220),
+    medium: z.string(),
+    dimensions: z.string().optional(),
+    role: z.string().default('Creator & Architect'),
+    summary: z.string().max(240),
+    highlights: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
     order: z.number().default(99),
     tags: z.array(z.string()).default([]),
     externalUrl: z.string().url().optional(),
+    repoUrl: z.string().url().optional(),
+    architecture: z
+      .object({
+        overview: z.string(),
+        nodes: z.array(architectureNodeSchema),
+        edges: z.array(architectureEdgeSchema),
+      })
+      .optional(),
+    workflow: z
+      .object({
+        overview: z.string(),
+        steps: z.array(workflowStepSchema),
+      })
+      .optional(),
   }),
+});
+
+const hobbyMetricSchema = z.object({
+  axis: z.string(),
+  score: z.number().min(0).max(100),
+  note: z.string(),
+});
+
+const hobbyPhaseSchema = z.object({
+  step: z.number(),
+  phase: z.string(),
+  duration: z.string(),
+  focus: z.string(),
+  energy: z.number().min(10).max(100),
+});
+
+const hobbies = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    category: z.enum(['Sports', 'Creative', 'Outdoors', 'Craft']).default('Sports'),
+    roleOrPosition: z.string().optional(),
+    level: z.string(),
+    yearsActive: z.string(),
+    summary: z.string().max(240),
+    cadence: z.string().default('4 sessions / week'),
+    medalsOrHonors: z.array(z.string()).default([]),
+    gear: z.array(z.string()).default([]),
+    imageName: z.string().optional(),
+    order: z.number().default(99),
+    radarMetrics: z.array(hobbyMetricSchema).default([]),
+    sessionCycle: z.array(hobbyPhaseSchema).default([]),
+  }),
+});
+
+const courseNodeSchema = z.object({
+  code: z.string(),
+  title: z.string(),
+  stage: z.enum(['Foundation', 'Core Studio', 'Specialization', 'Capstone']),
+  credits: z.number().default(4),
+  outcome: z.string(),
+});
+
+const focusSplitSchema = z.object({
+  label: z.string(),
+  percent: z.number().min(1).max(100),
 });
 
 const education = defineCollection({
@@ -32,22 +122,27 @@ const education = defineCollection({
     startYear: z.number(),
     endYear: z.union([z.number(), z.literal('Present')]),
     location: z.string(),
+    summary: z.string().max(240),
+    gpaOrHonors: z.string().optional(),
     highlights: z.array(z.string()).default([]),
     imageName: z.string().optional(),
     order: z.number().default(99),
+    curriculumNodes: z.array(courseNodeSchema).default([]),
+    focusDistribution: z.array(focusSplitSchema).default([]),
   }),
 });
 
-const sports = defineCollection({
-  type: 'content',
-  schema: z.object({
-    sport: z.string(),
-    roleOrPosition: z.string().optional(),
-    level: z.string(), // e.g., "State Level", "University Varsity"
-    yearsActive: z.string(), // e.g., "2019 – Present"
-    medalsOrHonors: z.array(z.string()).default([]),
-    order: z.number().default(99),
-  }),
+const achievementStageSchema = z.object({
+  stage: z.string(),
+  countLabel: z.string(),
+  ratio: z.number().min(5).max(100),
+  detail: z.string(),
+});
+
+const achievementPillarSchema = z.object({
+  label: z.string(),
+  score: z.number().min(0).max(100),
+  note: z.string(),
 });
 
 const achievements = defineCollection({
@@ -55,12 +150,15 @@ const achievements = defineCollection({
   schema: z.object({
     title: z.string(),
     issuer: z.string(),
-    date: z.string(), // e.g., "2025-11" or "Nov 2025"
-    category: z.enum(['Art', 'Sports', 'Academic', 'Community']),
+    date: z.string(),
+    category: z.enum(['Art', 'Sports', 'Engineering', 'Academic', 'Community']),
     description: z.string(),
+    impactSummary: z.string().optional(),
     credentialUrl: z.string().url().optional(),
     imageName: z.string().optional(),
     order: z.number().default(99),
+    selectionFunnel: z.array(achievementStageSchema).default([]),
+    evaluationPillars: z.array(achievementPillarSchema).default([]),
   }),
 });
 
@@ -69,7 +167,7 @@ const skills = defineCollection({
   schema: z.object({
     groups: z.array(
       z.object({
-        category: z.string(), // e.g., "Traditional Media", "Digital Tools", "Soft Skills"
+        category: z.string(),
         items: z.array(
           z.object({
             name: z.string(),
@@ -84,8 +182,8 @@ const skills = defineCollection({
 
 export const collections = {
   projects,
+  hobbies,
   education,
-  sports,
   achievements,
   skills,
 };

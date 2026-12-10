@@ -1,0 +1,143 @@
+---
+interface CourseNode {
+  code: string;
+  title: string;
+  stage: 'Foundation' | 'Core Studio' | 'Specialization' | 'Capstone';
+  credits: number;
+  outcome: string;
+}
+
+interface FocusSplit {
+  label: string;
+  percent: number;
+}
+
+interface Props {
+  degree: string;
+  curriculumNodes: CourseNode[];
+  focusDistribution: FocusSplit[];
+}
+
+const { degree, curriculumNodes, focusDistribution } = Astro.props;
+const colors = ['bg-amber-600', 'bg-sky-600', 'bg-emerald-600', 'bg-violet-600'];
+---
+
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-12" data-edu-visuals>
+  <!-- Interactive Curriculum Progression Graph -->
+  {curriculumNodes.length > 0 && (
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 lg:col-span-8" data-edu-graph>
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+        Curriculum Map
+      </p>
+      <h2 class="mt-1 font-display text-2xl font-semibold text-[var(--text)]">
+        Learning Progression Graph
+      </h2>
+      <p class="mt-1.5 text-sm text-[var(--text-muted)]">
+        Follow how foundational training builds toward thesis/capstone mastery in {degree}.
+      </p>
+
+      <div class="mt-5 overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
+        <div class="relative flex min-w-[580px] items-center justify-between gap-3">
+          {curriculumNodes.map((node, idx) => (
+            <>
+              <button
+                type="button"
+                data-edu-node={idx}
+                data-code={node.code}
+                data-title={node.title}
+                data-stage={node.stage}
+                data-credits={node.credits}
+                data-outcome={node.outcome}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class="flex-1 min-h-24 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5 text-left transition-all hover:border-[var(--accent)] aria-[pressed=true]:border-2 aria-[pressed=true]:border-[var(--accent)] aria-[pressed=true]:ring-2 aria-[pressed=true]:ring-[var(--accent)]/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              >
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-[var(--accent)]">
+                  {node.stage}
+                </span>
+                <span class="mt-1 block text-xs font-semibold text-[var(--text)]">
+                  {node.title}
+                </span>
+                <span class="mt-2 block text-[11px] text-[var(--text-muted)]">
+                  {node.code} · {node.credits} cr
+                </span>
+              </button>
+              {idx < curriculumNodes.length - 1 && (
+                <span class="shrink-0 text-sm font-bold text-[var(--accent)]" aria-hidden="true">
+                  →
+                </span>
+              )}
+            </>
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/45 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 data-edu-title class="font-display text-lg font-semibold text-[var(--text)]">
+            {curriculumNodes[0].title}
+          </h3>
+          <span data-edu-meta class="rounded-full bg-[var(--accent)]/15 px-3 py-0.5 text-xs font-semibold text-[var(--accent)]">
+            {curriculumNodes[0].code} · {curriculumNodes[0].stage} · {curriculumNodes[0].credits} Credits
+          </span>
+        </div>
+        <p data-edu-outcome class="mt-1.5 text-sm text-[var(--text-muted)]">
+          {curriculumNodes[0].outcome}
+        </p>
+      </div>
+    </section>
+  )}
+
+  <!-- Focus Distribution Visual -->
+  {focusDistribution.length > 0 && (
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 lg:col-span-4">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+        Effort Allocation
+      </p>
+      <h2 class="mt-1 font-display text-2xl font-semibold text-[var(--text)]">
+        Study Focus Split
+      </h2>
+
+      <div class="mt-5 flex h-4 w-full overflow-hidden rounded-full border border-[var(--border)] bg-[var(--bg)]">
+        {focusDistribution.map((item, idx) => (
+          <div
+            style={`width: ${item.percent}%`}
+            class={`${colors[idx % colors.length]} h-full`}
+            title={`${item.label}: ${item.percent}%`}
+          ></div>
+        ))}
+      </div>
+
+      <ul class="mt-5 space-y-3">
+        {focusDistribution.map((item, idx) => (
+          <li class="flex items-center justify-between gap-3 text-sm">
+            <span class="flex items-center gap-2.5 text-[var(--text)]">
+              <span class={`h-3 w-3 shrink-0 rounded-full ${colors[idx % colors.length]}`} aria-hidden="true"></span>
+              <span>{item.label}</span>
+            </span>
+            <span class="font-semibold text-[var(--text)]">{item.percent}%</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-edu-graph]').forEach((box) => {
+    const nodes = Array.from(box.querySelectorAll<HTMLButtonElement>('[data-edu-node]'));
+    const titleEl = box.querySelector<HTMLElement>('[data-edu-title]');
+    const metaEl = box.querySelector<HTMLElement>('[data-edu-meta]');
+    const outcomeEl = box.querySelector<HTMLElement>('[data-edu-outcome]');
+
+    nodes.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        nodes.forEach((n, i) => n.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+        if (titleEl) titleEl.textContent = btn.dataset.title ?? '';
+        if (metaEl) {
+          metaEl.textContent = `${btn.dataset.code ?? ''} · ${btn.dataset.stage ?? ''} · ${btn.dataset.credits ?? ''} Credits`;
+        }
+        if (outcomeEl) outcomeEl.textContent = btn.dataset.outcome ?? '';
+      });
+    });
+  });
+</script>

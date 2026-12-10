@@ -1,9 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../../components/layout/BaseLayout.astro';
 import Badge from '../../components/ui/Badge.astro';
 import ImageGallery from '../../components/ui/ImageGallery.astro';
-import { getProjectGallery } from '../../utils/assetLoader';
+import ArchitectureFlow from '../../components/visuals/ArchitectureFlow.astro';
+import WorkingFlowGraph from '../../components/visuals/WorkingFlowGraph.astro';
+import { getProjectCover, getProjectGallery } from '../../utils/assetLoader';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -15,6 +18,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await project.render();
+const cover = getProjectCover(project.slug);
 const images = getProjectGallery(project.slug);
 
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
@@ -23,86 +27,145 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
 ---
 
 <BaseLayout
-  title={`${project.data.title} — Chronicles`}
+  title={`${project.data.title} — Projects — Chronicles`}
   description={project.data.summary}
 >
   <article class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-    <a
-      href={`${baseUrl}#projects`}
-      class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-    >
-      ← Back to all works
-    </a>
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-sm text-[var(--text-muted)]">
+      <a href={baseUrl} class="hover:text-[var(--text)]">Overview</a>
+      <span aria-hidden="true">/</span>
+      <a href={`${baseUrl}projects`} class="hover:text-[var(--text)]">Projects</a>
+      <span aria-hidden="true">/</span>
+      <span class="font-medium text-[var(--text)]">{project.data.title}</span>
+    </nav>
 
-    <header class="mt-6 border-b border-[var(--border)] pb-8">
-      <div class="flex flex-wrap items-center gap-2">
-        <Badge variant="accent">{project.data.category}</Badge>
-        <Badge variant="outline">{project.data.year}</Badge>
-      </div>
-
-      <h1 class="fluid-hero-title mt-4 font-display font-semibold text-[var(--text)]">
-        {project.data.title}
-      </h1>
-
-      <p class="mt-4 max-w-3xl text-base text-[var(--text-muted)] sm:text-lg">
-        {project.data.summary}
-      </p>
-
-      <dl class="mt-6 grid grid-cols-2 gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:grid-cols-4 sm:p-5">
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">Medium</dt>
-          <dd class="mt-1 text-sm font-medium text-[var(--text)]">{project.data.medium}</dd>
+    <!-- Project Dedicated Hero -->
+    <header class="mt-6 grid grid-cols-1 items-center gap-8 border-b border-[var(--border)] pb-10 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <div class="flex flex-wrap items-center gap-2">
+          <Badge variant="accent">{project.data.category}</Badge>
+          <Badge variant="outline">{project.data.year}</Badge>
+          <Badge>{project.data.role}</Badge>
         </div>
-        {project.data.dimensions && (
+
+        <h1 class="fluid-hero-title mt-4 font-display font-semibold text-[var(--text)]">
+          {project.data.title}
+        </h1>
+
+        <p class="mt-4 text-base text-[var(--text-muted)] sm:text-lg">
+          {project.data.summary}
+        </p>
+
+        <dl class="mt-6 grid grid-cols-2 gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:grid-cols-3">
           <div>
-            <dt class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">Dimensions</dt>
-            <dd class="mt-1 text-sm font-medium text-[var(--text)]">{project.data.dimensions}</dd>
+            <dt class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">Stack / Medium</dt>
+            <dd class="mt-1 text-sm font-medium text-[var(--text)]">{project.data.medium}</dd>
           </div>
-        )}
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">Year</dt>
-          <dd class="mt-1 text-sm font-medium text-[var(--text)]">{project.data.year}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">Plates</dt>
-          <dd class="mt-1 text-sm font-medium text-[var(--text)]">{images.length}</dd>
-        </div>
-      </dl>
+          {project.data.dimensions && (
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">Scale / Specs</dt>
+              <dd class="mt-1 text-sm font-medium text-[var(--text)]">{project.data.dimensions}</dd>
+            </div>
+          )}
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">Gallery Plates</dt>
+            <dd class="mt-1 text-sm font-medium text-[var(--text)]">{images.length}</dd>
+          </div>
+        </dl>
 
-      {(project.data.tags.length > 0 || project.data.externalUrl) && (
-        <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
-          <div class="flex flex-wrap gap-2">
-            {project.data.tags.map((tag) => (
-              <Badge>{tag}</Badge>
+        {project.data.highlights.length > 0 && (
+          <ul class="mt-5 space-y-2 text-sm text-[var(--text)]">
+            {project.data.highlights.map((h) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+                <span>{h}</span>
+              </li>
             ))}
-          </div>
+          </ul>
+        )}
 
+        <div class="mt-6 flex flex-wrap items-center gap-2">
+          {project.data.tags.map((tag) => (
+            <Badge variant="outline">{tag}</Badge>
+          ))}
           {project.data.externalUrl && (
             <a
               href={project.data.externalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-11 items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium text-[var(--accent)] hover:bg-[var(--surface-muted)]"
+              class="ml-auto inline-flex min-h-11 items-center rounded-xl bg-[var(--accent)] px-4 text-xs font-semibold text-[var(--accent-contrast)] hover:opacity-90"
             >
-              External link ↗
+              Visit Live Project ↗
             </a>
           )}
         </div>
-      )}
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2">
+          <div class="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[var(--surface-muted)]">
+            {cover ? (
+              <Image
+                src={cover.src}
+                alt={`${project.data.title} hero visual`}
+                widths={[400, 900]}
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                format="webp"
+                loading="eager"
+                fetchpriority="high"
+                class="h-full w-full object-cover"
+              />
+            ) : (
+              <div class="flex h-full items-center justify-center p-4 text-xs text-[var(--text-muted)]">
+                Add cover image to src/assets/projects/{project.slug}/
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
     </header>
 
+    <!-- System Design Architecture Flow -->
+    {project.data.architecture && (
+      <div class="mt-10">
+        <ArchitectureFlow
+          title={project.data.title}
+          overview={project.data.architecture.overview}
+          nodes={project.data.architecture.nodes}
+          edges={project.data.architecture.edges}
+        />
+      </div>
+    )}
+
+    <!-- Working of the Project Graph -->
+    {project.data.workflow && (
+      <div class="mt-8">
+        <WorkingFlowGraph
+          title={project.data.title}
+          overview={project.data.workflow.overview}
+          steps={project.data.workflow.steps}
+        />
+      </div>
+    )}
+
+    <!-- Visual Plates Gallery -->
     <section class="mt-10">
       <h2 class="font-display text-2xl font-semibold text-[var(--text)]">
-        Gallery ({images.length})
+        Visual Plates &amp; Captures ({images.length})
       </h2>
+      <p class="mt-1 text-sm text-[var(--text-muted)]">
+        Click any plate to inspect full-resolution detail in the Lightbox viewer.
+      </p>
       <div class="mt-5">
         <ImageGallery images={images} galleryId={`project-${project.slug}`} />
       </div>
     </section>
 
+    <!-- Deep-Dive Notes -->
     <section class="mt-12 max-w-3xl border-t border-[var(--border)] pt-8">
       <h2 class="font-display text-2xl font-semibold text-[var(--text)]">
-        Studio Notes
+        Architecture &amp; Studio Notes
       </h2>
       <div class="mt-4 space-y-4 text-base leading-relaxed text-[var(--text-muted)] [&_h3]:mt-6 [&_h3]:font-display [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-[var(--text)] [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-[var(--text)]">
         <Content />

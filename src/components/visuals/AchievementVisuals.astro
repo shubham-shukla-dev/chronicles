@@ -1,0 +1,126 @@
+---
+interface FunnelStage {
+  stage: string;
+  countLabel: string;
+  ratio: number;
+  detail: string;
+}
+
+interface EvaluationPillar {
+  label: string;
+  score: number;
+  note: string;
+}
+
+interface Props {
+  title: string;
+  selectionFunnel: FunnelStage[];
+  evaluationPillars: EvaluationPillar[];
+}
+
+const { title, selectionFunnel, evaluationPillars } = Astro.props;
+---
+
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-2" data-ach-visuals>
+  <!-- Interactive Selection Funnel -->
+  {selectionFunnel.length > 0 && (
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6" data-funnel-box>
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+        Qualification Funnel
+      </p>
+      <h2 class="mt-1 font-display text-2xl font-semibold text-[var(--text)]">
+        Selection &amp; Milestone Graph
+      </h2>
+      <p class="mt-1.5 text-sm text-[var(--text-muted)]">
+        Click any stage to inspect the selection criteria behind {title}.
+      </p>
+
+      <div class="mt-5 space-y-3">
+        {selectionFunnel.map((item, idx) => (
+          <button
+            type="button"
+            data-funnel-btn={idx}
+            data-stage={item.stage}
+            data-count={item.countLabel}
+            data-detail={item.detail}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 text-left transition-all hover:border-[var(--accent)] aria-[pressed=true]:border-2 aria-[pressed=true]:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          >
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="text-[var(--text)]">{idx + 1}. {item.stage}</span>
+              <span class="text-[var(--accent)]">{item.countLabel}</span>
+            </div>
+            <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[var(--surface-muted)]">
+              <div
+                style={`width: ${item.ratio}%`}
+                class="h-full rounded-full bg-[var(--accent)]"
+              ></div>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <div class="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/45 p-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 data-funnel-title class="font-display text-lg font-semibold text-[var(--text)]">
+            {selectionFunnel[0].stage}
+          </h3>
+          <span data-funnel-count class="rounded-full bg-[var(--accent)]/15 px-3 py-0.5 text-xs font-semibold text-[var(--accent)]">
+            {selectionFunnel[0].countLabel}
+          </span>
+        </div>
+        <p data-funnel-detail class="mt-1.5 text-sm text-[var(--text-muted)]">
+          {selectionFunnel[0].detail}
+        </p>
+      </div>
+    </section>
+  )}
+
+  <!-- Evaluation Pillars -->
+  {evaluationPillars.length > 0 && (
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+        Jury &amp; Rubric
+      </p>
+      <h2 class="mt-1 font-display text-2xl font-semibold text-[var(--text)]">
+        Evaluation Pillars
+      </h2>
+      <p class="mt-1.5 text-sm text-[var(--text-muted)]">
+        Key performance and craft dimensions recognized by the awarding panel.
+      </p>
+
+      <ul class="mt-5 space-y-4">
+        {evaluationPillars.map((pillar) => (
+          <li class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3.5">
+            <div class="flex items-center justify-between gap-2 text-sm font-semibold">
+              <span class="text-[var(--text)]">{pillar.label}</span>
+              <span class="text-[var(--accent)]">{pillar.score}%</span>
+            </div>
+            <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-[var(--surface-muted)]">
+              <div style={`width: ${pillar.score}%`} class="h-full rounded-full bg-[var(--accent)]"></div>
+            </div>
+            <p class="mt-2 text-xs text-[var(--text-muted)]">{pillar.note}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-funnel-box]').forEach((box) => {
+    const btns = Array.from(box.querySelectorAll<HTMLButtonElement>('[data-funnel-btn]'));
+    const titleEl = box.querySelector<HTMLElement>('[data-funnel-title]');
+    const countEl = box.querySelector<HTMLElement>('[data-funnel-count]');
+    const detailEl = box.querySelector<HTMLElement>('[data-funnel-detail]');
+
+    btns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+        if (titleEl) titleEl.textContent = btn.dataset.stage ?? '';
+        if (countEl) countEl.textContent = btn.dataset.count ?? '';
+        if (detailEl) detailEl.textContent = btn.dataset.detail ?? '';
+      });
+    });
+  });
+</script>

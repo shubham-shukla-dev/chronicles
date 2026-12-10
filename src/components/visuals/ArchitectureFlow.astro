@@ -1,0 +1,338 @@
+---
+interface ArchNode {
+  id: string;
+  label: string;
+  layer: 'Client' | 'Gateway' | 'Core' | 'Data';
+  role: string;
+  tech: string[];
+  x: number;
+  y: number;
+}
+
+interface ArchEdge {
+  from: string;
+  to: string;
+  label: string;
+}
+
+interface Props {
+  overview: string;
+  nodes: ArchNode[];
+  edges: ArchEdge[];
+  title: string;
+}
+
+const { overview, nodes, edges, title } = Astro.props;
+
+const layerBands = [
+  { name: 'Client', y: 12, color: 'rgba(245, 158, 11, 0.08)' },
+  { name: 'Gateway', y: 34, color: 'rgba(56, 189, 248, 0.07)' },
+  { name: 'Core', y: 56, color: 'rgba(16, 185, 129, 0.07)' },
+  { name: 'Data', y: 78, color: 'rgba(168, 85, 247, 0.07)' },
+];
+
+const nodeMap = new Map(nodes.map((n) => [n.id, n]));
+const defaultNode = nodes[0];
+---
+
+<section
+  class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6"
+  data-arch-flow
+  aria-labelledby="arch-flow-heading"
+>
+  <div class="flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+        System Design
+      </p>
+      <h2 id="arch-flow-heading" class="mt-1 font-display text-2xl font-semibold text-[var(--text)]">
+        Architecture Flow — {title}
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
+        {overview}
+      </p>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        data-arch-prev
+        aria-label="Previous architecture component"
+        class="inline-flex min-h-11 items-center rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-medium text-[var(--text)] hover:bg-[var(--surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+      >
+        ← Prev
+      </button>
+      <button
+        type="button"
+        data-arch-next
+        aria-label="Next architecture component"
+        class="inline-flex min-h-11 items-center rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-medium text-[var(--text)] hover:bg-[var(--surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+      >
+        Next →
+      </button>
+    </div>
+  </div>
+
+  <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <!-- Interactive Architecture Canvas -->
+    <div class="lg:col-span-8">
+      <div class="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
+        <div class="relative h-[380px] min-w-[640px] w-full select-none">
+          <!-- Layer bands + Edge SVG -->
+          <svg
+            viewBox="0 0 800 380"
+            class="h-full w-full"
+            role="img"
+            aria-label={`System architecture diagram for ${title}`}
+          >
+            <defs>
+              <marker
+                id="arch-arrow"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+
+            {layerBands.map((band, idx) => (
+              <g>
+                <rect
+                  x="8"
+                  y={idx * 92 + 6}
+                  width="784"
+                  height="84"
+                  rx="10"
+                  fill={band.color}
+                  stroke="var(--border)"
+                  stroke-dasharray="4 4"
+                />
+                <text
+                  x="20"
+                  y={idx * 92 + 24}
+                  font-size="10"
+                  font-weight="700"
+                  letter-spacing="1.4"
+                  fill="var(--text-muted)"
+                >
+                  {band.name.toUpperCase()}
+                </text>
+              </g>
+            ))}
+
+            {edges.map((edge) => {
+              const fromNode = nodeMap.get(edge.from);
+              const toNode = nodeMap.get(edge.to);
+              if (!fromNode || !toNode) return null;
+              const x1 = (fromNode.x / 100) * 800;
+              const y1 = (fromNode.y / 100) * 380;
+              const x2 = (toNode.x / 100) * 800;
+              const y2 = (toNode.y / 100) * 380;
+              const mx = (x1 + x2) / 2;
+              const my = (y1 + y2) / 2 - 14;
+              const d = `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`;
+              const lx = 0.25 * x1 + 0.5 * mx + 0.25 * x2;
+              const ly = 0.25 * y1 + 0.5 * my + 0.25 * y2;
+
+              return (
+                <g
+                  data-arch-edge
+                  data-from={edge.from}
+                  data-to={edge.to}
+                  class="text-[var(--text-muted)] transition-opacity duration-200"
+                >
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-opacity="0.7"
+                    marker-end="url(#arch-arrow)"
+                  />
+                  <rect
+                    x={lx - 42}
+                    y={ly - 10}
+                    width="84"
+                    height="18"
+                    rx="6"
+                    fill="var(--surface)"
+                    stroke="var(--border)"
+                  />
+                  <text
+                    x={lx}
+                    y={ly + 3}
+                    text-anchor="middle"
+                    font-size="9.5"
+                    font-weight="600"
+                    fill="var(--text)"
+                  >
+                    {edge.label}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+
+          <!-- Interactive HTML Nodes positioned over SVG -->
+          {nodes.map((node, index) => (
+            <button
+              type="button"
+              data-arch-node={node.id}
+              data-node-index={index}
+              data-node-label={node.label}
+              data-node-layer={node.layer}
+              data-node-role={node.role}
+              data-node-tech={node.tech.join('|')}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+              style={`left: ${node.x}%; top: ${node.y}%; transform: translate(-50%, -50%);`}
+              class="absolute min-h-11 min-w-[126px] max-w-[162px] rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-left shadow-sm transition-all hover:border-[var(--accent)] aria-[pressed=true]:border-2 aria-[pressed=true]:border-[var(--accent)] aria-[pressed=true]:ring-2 aria-[pressed=true]:ring-[var(--accent)]/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            >
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-[var(--accent)]">
+                {node.layer}
+              </span>
+              <span class="mt-0.5 block text-xs font-semibold leading-tight text-[var(--text)]">
+                {node.label}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <p class="mt-2 text-xs text-[var(--text-muted)]">
+        Click or tab through any architecture node to trace incoming/outgoing dependencies.
+      </p>
+    </div>
+
+    <!-- Node Inspector Panel -->
+    <div class="lg:col-span-4">
+      {defaultNode && (
+        <div
+          class="flex h-full flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/45 p-5"
+          data-arch-inspector
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span
+                data-inspector-layer
+                class="inline-flex rounded-full bg-[var(--accent)]/15 px-2.5 py-0.5 text-xs font-semibold text-[var(--accent)]"
+              >
+                {defaultNode.layer} Layer
+              </span>
+              <span data-inspector-count class="text-xs font-medium text-[var(--text-muted)]">
+                1 / {nodes.length}
+              </span>
+            </div>
+
+            <h3 data-inspector-title class="mt-3 font-display text-xl font-semibold text-[var(--text)]">
+              {defaultNode.label}
+            </h3>
+
+            <p data-inspector-role class="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+              {defaultNode.role}
+            </p>
+
+            <div class="mt-5">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                Technologies &amp; Materials
+              </p>
+              <div data-inspector-tech class="mt-2 flex flex-wrap gap-1.5">
+                {defaultNode.tech.map((t) => (
+                  <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-medium text-[var(--text)]">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 border-t border-[var(--border)] pt-4">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              Connected Flows
+            </p>
+            <p data-inspector-links class="mt-1.5 text-xs text-[var(--text)]">
+              {edges
+                .filter((e) => e.from === defaultNode.id || e.to === defaultNode.id)
+                .map((e) => `${e.from} → ${e.to} (${e.label})`)
+                .join(' · ') || 'Standalone module'}
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-arch-flow]').forEach((root) => {
+    const nodeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-arch-node]'));
+    const edgeEls = Array.from(root.querySelectorAll<SVGGElement>('[data-arch-edge]'));
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-arch-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-arch-next]');
+
+    const layerEl = root.querySelector<HTMLElement>('[data-inspector-layer]');
+    const countEl = root.querySelector<HTMLElement>('[data-inspector-count]');
+    const titleEl = root.querySelector<HTMLElement>('[data-inspector-title]');
+    const roleEl = root.querySelector<HTMLElement>('[data-inspector-role]');
+    const techEl = root.querySelector<HTMLElement>('[data-inspector-tech]');
+    const linksEl = root.querySelector<HTMLElement>('[data-inspector-links]');
+
+    if (nodeBtns.length === 0) return;
+
+    let activeIndex = 0;
+
+    const selectNode = (index: number) => {
+      activeIndex = (index + nodeBtns.length) % nodeBtns.length;
+      const btn = nodeBtns[activeIndex];
+      const id = btn.dataset.archNode ?? '';
+
+      nodeBtns.forEach((n, idx) => {
+        n.setAttribute('aria-pressed', idx === activeIndex ? 'true' : 'false');
+      });
+
+      const connectedLabels: string[] = [];
+      edgeEls.forEach((edge) => {
+        const from = edge.dataset.from ?? '';
+        const to = edge.dataset.to ?? '';
+        const isConnected = from === id || to === id;
+        edge.style.opacity = isConnected ? '1' : '0.28';
+        edge.classList.toggle('text-[var(--accent)]', isConnected);
+        edge.classList.toggle('text-[var(--text-muted)]', !isConnected);
+        if (isConnected) {
+          const text = edge.querySelector('text')?.textContent?.trim() ?? '';
+          connectedLabels.push(`${from} → ${to}${text ? ` (${text})` : ''}`);
+        }
+      });
+
+      if (layerEl) layerEl.textContent = `${btn.dataset.nodeLayer ?? ''} Layer`;
+      if (countEl) countEl.textContent = `${activeIndex + 1} / ${nodeBtns.length}`;
+      if (titleEl) titleEl.textContent = btn.dataset.nodeLabel ?? '';
+      if (roleEl) roleEl.textContent = btn.dataset.nodeRole ?? '';
+      if (linksEl) linksEl.textContent = connectedLabels.join(' · ') || 'Standalone module';
+
+      if (techEl) {
+        const items = (btn.dataset.nodeTech ?? '').split('|').filter(Boolean);
+        techEl.replaceChildren(
+          ...items.map((item) => {
+            const span = document.createElement('span');
+            span.className =
+              'rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-medium text-[var(--text)]';
+            span.textContent = item;
+            return span;
+          })
+        );
+      }
+    };
+
+    nodeBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => selectNode(idx));
+    });
+
+    prevBtn?.addEventListener('click', () => selectNode(activeIndex - 1));
+    nextBtn?.addEventListener('click', () => selectNode(activeIndex + 1));
+
+    selectNode(0);
+  });
+</script>

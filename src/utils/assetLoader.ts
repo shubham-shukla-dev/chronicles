@@ -6,8 +6,8 @@ const allProjectImages = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true }
 );
 
-const allSportsImages = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/sports/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}',
+const allHobbyImages = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/{hobbies,sports}/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}',
   { eager: true }
 );
 
@@ -39,7 +39,7 @@ function formatAltFromFilename(filename: string): string {
     .replace(/[-_]+/g, ' ') // dashes/underscores to spaces
     .trim();
 
-  return cleaned || 'Portfolio artwork';
+  return cleaned || 'Portfolio visual';
 }
 
 export function getImagesByFolder(
@@ -72,8 +72,18 @@ export function getProjectCover(slug: string): LoadedImage | undefined {
   );
 }
 
-export function getSportsGallery(slug: string): LoadedImage[] {
-  return getImagesByFolder(allSportsImages, `sports/${slug}`);
+export function getHobbyGallery(slug: string): LoadedImage[] {
+  const hobbyImgs = getImagesByFolder(allHobbyImages, `hobbies/${slug}`);
+  if (hobbyImgs.length > 0) return hobbyImgs;
+  return getImagesByFolder(allHobbyImages, `sports/${slug}`);
+}
+
+export function getHobbyCover(slug: string): LoadedImage | undefined {
+  const images = getHobbyGallery(slug);
+  return (
+    images.find((img) => img.filename.toLowerCase().includes('cover')) ??
+    images[0]
+  );
 }
 
 function findImageBySlugOrName(
@@ -129,6 +139,6 @@ export function getHeroPortrait(): LoadedImage | undefined {
   return {
     src: first[1].default,
     filename,
-    alt: 'Artist Portrait',
+    alt: 'Creator & Artist Portrait',
   };
 }

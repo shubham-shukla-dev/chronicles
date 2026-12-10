@@ -1,0 +1,337 @@
+---
+interface RadarMetric {
+  axis: string;
+  score: number;
+  note: string;
+}
+
+interface SessionPhase {
+  step: number;
+  phase: string;
+  duration: string;
+  focus: string;
+  energy: number;
+}
+
+interface Props {
+  title: string;
+  radarMetrics: RadarMetric[];
+  sessionCycle: SessionPhase[];
+}
+
+const { title, radarMetrics, sessionCycle } = Astro.props;
+
+// Radar polygon math (center 170,170 radius 115)
+const rCx = 170;
+const rCy = 170;
+const rMax = 108;
+const nAxes = Math.max(3, radarMetrics.length);
+
+const radarPoints = radarMetrics.map((m, idx) => {
+  const angle = -Math.PI / 2 + (idx / nAxes) * Math.PI * 2;
+  const dist = (m.score / 100) * rMax;
+  return {
+    ...m,
+    vx: rCx + Math.cos(angle) * dist,
+    vy: rCy + Math.sin(angle) * dist,
+    lx: rCx + Math.cos(angle) * (rMax + 26),
+    ly: rCy + Math.sin(angle) * (rMax + 22),
+    ox: rCx + Math.cos(angle) * rMax,
+    oy: rCy + Math.sin(angle) * rMax,
+  };
+});
+
+const radarPolygon = radarPoints.map((p) => `${p.vx.toFixed(1)},${p.vy.toFixed(1)}`).join(' ');
+const rings = [25, 50, 75, 100].map((pct) =>
+  radarMetrics
+    .map((_, idx) => {
+      const angle = -Math.PI / 2 + (idx / nAxes) * Math.PI * 2;
+      const dist = (pct / 100) * rMax;
+      return `${(rCx + Math.cos(angle) * dist).toFixed(1)},${(rCy + Math.sin(angle) * dist).toFixed(1)}`;
+    })
+    .join(' ')
+);
+
+// Session Energy Curve math
+const sW = 540;
+const sH = 210;
+const sPadX = 44;
+const sPadTop = 30;
+const sPadBot = 42;
+const sPlotH = sH - sPadTop - sPadBot;
+const sCount = Math.max(1, sessionCycle.length);
+
+const cyclePts = sessionCycle.map((p, idx) => {
+  const x = sCount === 1 ? sW / 2 : sPadX + (idx / (sCount - 1)) * (sW - sPadX * 2);
+  const y = sPadTop + ((100 - p.energy) / 100) * sPlotH;
+  return { ...p, x, y };
+});
+
+function buildCurve(pts: { x: number; y: number }[]): string {
+  if (pts.length === 0) return '';
+  let d = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i];
+    const b = pts[i + 1];
+    const cx = (a.x + b.x) / 2;
+    d += ` C ${cx} ${a.y}, ${cx} ${b.y}, ${b.x} ${b.y}`;
+  }
+  return d;
+}
+
+const cycleLine = buildCurve(cyclePts);
+const cycleArea =
+  cyclePts.length > 0
+    ? `${cycleLine} L ${cyclePts[cyclePts.length - 1].x} ${sH - sPadBot} L ${cyclePts[0].x} ${sH - sPadBot} Z`
+    : '';
+---
+
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-2" data-hobby-visuals>
+  <!-- Interactive Skill Radar Chart -->
+  {radarMetrics.length > 0 && (
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6" data-radar-box>
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+        Capability Profile
+      </p>
+      <h2 class="mt-1 font-display text-2xl font-semibold text-[var(--text)]">
+        Skill Balance Radar
+      </h2>
+      <p class="mt-1.5 text-sm text-[var(--text-muted)]">
+        Tap any vertex on the {title} profile to inspect drills and focus notes.
+      </p>
+
+      <div class="mt-4 flex justify-center rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
+        <svg viewBox="0 0 340 340" class="h-[280px] w-full max-w-[340px]" role="img" aria-label={`Skill balance radar for ${title}`}>
+          {rings.map((pts) => (
+            <polygon points={pts} fill="none" stroke="var(--border)" stroke-width="1" />
+          ))}
+
+          {radarPoints.map((p) => (
+            <line x1={rCx} y1={rCy} x2={p.ox} y2={p.oy} stroke="var(--border)" stroke-width="1" />
+          ))}
+
+          <polygon
+            points={radarPolygon}
+            fill="var(--accent)"
+            fill-opacity="0.24"
+            stroke="var(--accent)"
+            stroke-width="2.5"
+          />
+
+          {radarPoints.map((p, idx) => (
+            <g
+              data-radar-node={idx}
+              data-axis={p.axis}
+              data-score={p.score}
+              data-note={p.note}
+              tabindex="0"
+              role="button"
+              aria-label={`${p.axis}: ${p.score} out of 100`}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class="cursor-pointer focus:outline-none"
+            >
+              <circle
+                cx={p.vx}
+                cy={p.vy}
+                r="7"
+                fill={idx === 0 ? 'var(--accent)' : 'var(--surface)'}
+                stroke="var(--accent)"
+                stroke-width="2.5"
+                data-radar-dot
+              />
+              <text
+                x={p.lx}
+                y={p.ly}
+                text-anchor="middle"
+                dominant-baseline="middle"
+                font-size="11"
+                font-weight="600"
+                fill="var(--text)"
+              >
+                {p.axis}
+              </text>
+            </g>
+          ))}
+        </svg>
+      </div>
+
+      <div class="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/45 p-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 data-radar-title class="font-display text-lg font-semibold text-[var(--text)]">
+            {radarPoints[0].axis}
+          </h3>
+          <span
+            data-radar-score
+            class="rounded-full bg-[var(--accent)]/15 px-3 py-0.5 text-xs font-bold text-[var(--accent)]"
+          >
+            {radarPoints[0].score} / 100
+          </span>
+        </div>
+        <p data-radar-note class="mt-1.5 text-sm text-[var(--text-muted)]">
+          {radarPoints[0].note}
+        </p>
+      </div>
+    </section>
+  )}
+
+  <!-- Interactive Session Rhythm & Energy Graph -->
+  {sessionCycle.length > 0 && (
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6" data-cycle-box>
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+        Practice Rhythm
+      </p>
+      <h2 class="mt-1 font-display text-2xl font-semibold text-[var(--text)]">
+        Session Flow &amp; Intensity Graph
+      </h2>
+      <p class="mt-1.5 text-sm text-[var(--text-muted)]">
+        How a typical {title.toLowerCase()} session progresses from warm-up through peak execution.
+      </p>
+
+      <div class="mt-4 overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
+        <svg viewBox={`0 0 ${sW} ${sH}`} class="h-[210px] min-w-[460px] w-full" role="img" aria-label={`Session intensity graph for ${title}`}>
+          <defs>
+            <linearGradient id="hobby-cycle-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+
+          {[30, 60, 90].map((v) => {
+            const gy = sPadTop + ((100 - v) / 100) * sPlotH;
+            return (
+              <line x1="20" y1={gy} x2={sW - 20} y2={gy} stroke="var(--border)" stroke-dasharray="3 4" />
+            );
+          })}
+
+          {cycleArea && <path d={cycleArea} fill="url(#hobby-cycle-grad)" />}
+          {cycleLine && <path d={cycleLine} fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />}
+
+          {cyclePts.map((pt, idx) => (
+            <g
+              data-cycle-node={idx}
+              data-phase={pt.phase}
+              data-duration={pt.duration}
+              data-focus={pt.focus}
+              data-energy={pt.energy}
+              tabindex="0"
+              role="button"
+              aria-label={`Phase ${pt.step}: ${pt.phase}`}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class="cursor-pointer focus:outline-none"
+            >
+              <circle
+                cx={pt.x}
+                cy={pt.y}
+                r="8"
+                fill={idx === 0 ? 'var(--accent)' : 'var(--surface)'}
+                stroke="var(--accent)"
+                stroke-width="2.5"
+                data-cycle-dot
+              />
+              <text x={pt.x} y={pt.y - 14} text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">
+                {pt.duration}
+              </text>
+              <text x={pt.x} y={sH - 14} text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)">
+                P{pt.step}
+              </text>
+            </g>
+          ))}
+        </svg>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        {cyclePts.map((pt, idx) => (
+          <button
+            type="button"
+            data-cycle-pill={idx}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class="inline-flex min-h-11 items-center rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-medium text-[var(--text-muted)] hover:bg-[var(--surface-muted)] aria-[pressed=true]:border-[var(--accent)] aria-[pressed=true]:bg-[var(--accent)] aria-[pressed=true]:text-[var(--accent-contrast)]"
+          >
+            {pt.step}. {pt.phase}
+          </button>
+        ))}
+      </div>
+
+      <div class="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/45 p-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 data-cycle-title class="font-display text-lg font-semibold text-[var(--text)]">
+            {cyclePts[0].phase}
+          </h3>
+          <span data-cycle-meta class="rounded-full bg-[var(--accent)]/15 px-3 py-0.5 text-xs font-semibold text-[var(--accent)]">
+            {cyclePts[0].duration} · {cyclePts[0].energy}% effort
+          </span>
+        </div>
+        <p data-cycle-focus class="mt-1.5 text-sm text-[var(--text-muted)]">
+          {cyclePts[0].focus}
+        </p>
+      </div>
+    </section>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-radar-box]').forEach((box) => {
+    const nodes = Array.from(box.querySelectorAll<SVGGElement>('[data-radar-node]'));
+    const titleEl = box.querySelector<HTMLElement>('[data-radar-title]');
+    const scoreEl = box.querySelector<HTMLElement>('[data-radar-score]');
+    const noteEl = box.querySelector<HTMLElement>('[data-radar-note]');
+
+    const select = (idx: number) => {
+      nodes.forEach((n, i) => {
+        const active = i === idx;
+        n.setAttribute('aria-pressed', active ? 'true' : 'false');
+        const dot = n.querySelector<SVGCircleElement>('[data-radar-dot]');
+        if (dot) dot.setAttribute('fill', active ? 'var(--accent)' : 'var(--surface)');
+      });
+      const node = nodes[idx];
+      if (!node) return;
+      if (titleEl) titleEl.textContent = node.dataset.axis ?? '';
+      if (scoreEl) scoreEl.textContent = `${node.dataset.score ?? ''} / 100`;
+      if (noteEl) noteEl.textContent = node.dataset.note ?? '';
+    };
+
+    nodes.forEach((n, i) => {
+      n.addEventListener('click', () => select(i));
+      n.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          select(i);
+        }
+      });
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-cycle-box]').forEach((box) => {
+    const nodes = Array.from(box.querySelectorAll<SVGGElement>('[data-cycle-node]'));
+    const pills = Array.from(box.querySelectorAll<HTMLButtonElement>('[data-cycle-pill]'));
+    const titleEl = box.querySelector<HTMLElement>('[data-cycle-title]');
+    const metaEl = box.querySelector<HTMLElement>('[data-cycle-meta]');
+    const focusEl = box.querySelector<HTMLElement>('[data-cycle-focus]');
+
+    const select = (idx: number) => {
+      nodes.forEach((n, i) => {
+        const active = i === idx;
+        n.setAttribute('aria-pressed', active ? 'true' : 'false');
+        const dot = n.querySelector<SVGCircleElement>('[data-cycle-dot]');
+        if (dot) dot.setAttribute('fill', active ? 'var(--accent)' : 'var(--surface)');
+      });
+      pills.forEach((p, i) => p.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+      const node = nodes[idx];
+      if (!node) return;
+      if (titleEl) titleEl.textContent = node.dataset.phase ?? '';
+      if (metaEl) metaEl.textContent = `${node.dataset.duration ?? ''} · ${node.dataset.energy ?? ''}% effort`;
+      if (focusEl) focusEl.textContent = node.dataset.focus ?? '';
+    };
+
+    nodes.forEach((n, i) => {
+      n.addEventListener('click', () => select(i));
+      n.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          select(i);
+        }
+      });
+    });
+    pills.forEach((p, i) => p.addEventListener('click', () => select(i)));
+  });
+</script>

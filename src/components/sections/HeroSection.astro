@@ -1,8 +1,15 @@
 ---
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import { getHeroPortrait } from '../../utils/assetLoader';
 
 const portrait = getHeroPortrait();
+const [projects, hobbies, education, achievements] = await Promise.all([
+  getCollection('projects'),
+  getCollection('hobbies'),
+  getCollection('education'),
+  getCollection('achievements'),
+]);
 
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
@@ -14,29 +21,60 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     <div class="lg:col-span-7">
       <p class="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1 text-xs font-medium tracking-wide text-[var(--text-muted)]">
         <span class="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
-        Visual Artist &amp; Competitive Athlete
+        Systems Architect · Visual Artist · Athlete
       </p>
 
       <h1 class="fluid-hero-title mt-5 font-display font-semibold text-[var(--text)]">
-        Light, texture, and disciplined motion across canvas and court.
+        Chronicles of systems, studio craft, and disciplined motion.
       </h1>
 
       <p class="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
-        I create atmospheric oil paintings, plein air ink studies, and digital visual experiments—shaped by studio rigor and years of competitive badminton and endurance running.
+        Explore my work step by step: start from any overall summary section below to enter its dedicated hero hub, then click any title to inspect interactive architecture diagrams, runtime flow graphs, skill radars, and visual galleries.
       </p>
 
-      <div class="mt-8 flex flex-wrap items-center gap-3">
+      <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <a
-          href={`${baseUrl}#projects`}
-          class="inline-flex min-h-11 items-center justify-center rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-contrast)] shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          href={`${baseUrl}projects`}
+          class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5 transition-colors hover:border-[var(--accent)]"
         >
-          Explore Selected Works
+          <span class="block font-display text-2xl font-semibold text-[var(--accent)]">{projects.length}</span>
+          <span class="mt-0.5 block text-xs font-semibold text-[var(--text)]">Projects →</span>
         </a>
         <a
-          href={`${baseUrl}#achievements`}
+          href={`${baseUrl}hobbies`}
+          class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5 transition-colors hover:border-[var(--accent)]"
+        >
+          <span class="block font-display text-2xl font-semibold text-[var(--accent)]">{hobbies.length}</span>
+          <span class="mt-0.5 block text-xs font-semibold text-[var(--text)]">Hobbies →</span>
+        </a>
+        <a
+          href={`${baseUrl}education`}
+          class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5 transition-colors hover:border-[var(--accent)]"
+        >
+          <span class="block font-display text-2xl font-semibold text-[var(--accent)]">{education.length}</span>
+          <span class="mt-0.5 block text-xs font-semibold text-[var(--text)]">Education →</span>
+        </a>
+        <a
+          href={`${baseUrl}achievements`}
+          class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5 transition-colors hover:border-[var(--accent)]"
+        >
+          <span class="block font-display text-2xl font-semibold text-[var(--accent)]">{achievements.length}</span>
+          <span class="mt-0.5 block text-xs font-semibold text-[var(--text)]">Honors →</span>
+        </a>
+      </div>
+
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a
+          href={`${baseUrl}projects`}
+          class="inline-flex min-h-11 items-center justify-center rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-contrast)] shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        >
+          Open Projects Hub →
+        </a>
+        <a
+          href={`${baseUrl}#explore`}
           class="inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--text)] transition-colors hover:bg-[var(--surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
         >
-          Exhibitions &amp; Honors
+          Browse Summary Sections
         </a>
       </div>
     </div>
