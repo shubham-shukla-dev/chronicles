@@ -2,7 +2,7 @@
 interface ArchNode {
   id: string;
   label: string;
-  layer: 'Client' | 'Gateway' | 'Core' | 'Data';
+  layer: 'Client' | 'Gateway' | 'Core' | 'Data' | 'External';
   role: string;
   tech: string[];
   x: number;
@@ -24,12 +24,26 @@ interface Props {
 
 const { overview, nodes, edges, title } = Astro.props;
 
-const layerBands = [
-  { name: 'Client', y: 12, color: 'rgba(245, 158, 11, 0.08)' },
-  { name: 'Gateway', y: 34, color: 'rgba(56, 189, 248, 0.07)' },
-  { name: 'Core', y: 56, color: 'rgba(16, 185, 129, 0.07)' },
-  { name: 'Data', y: 78, color: 'rgba(168, 85, 247, 0.07)' },
-];
+const hasExternal = nodes.some((n) => n.layer === 'External');
+
+const layerBands = hasExternal
+  ? [
+      { name: 'Client', color: 'rgba(245, 158, 11, 0.08)', dot: '#f59e0b' },
+      { name: 'Gateway', color: 'rgba(56, 189, 248, 0.07)', dot: '#38bdf8' },
+      { name: 'Core', color: 'rgba(16, 185, 129, 0.07)', dot: '#10b981' },
+      { name: 'Data', color: 'rgba(168, 85, 247, 0.07)', dot: '#a855f7' },
+      { name: 'External', color: 'rgba(244, 63, 94, 0.07)', dot: '#f43f5e' },
+    ]
+  : [
+      { name: 'Client', color: 'rgba(245, 158, 11, 0.08)', dot: '#f59e0b' },
+      { name: 'Gateway', color: 'rgba(56, 189, 248, 0.07)', dot: '#38bdf8' },
+      { name: 'Core', color: 'rgba(16, 185, 129, 0.07)', dot: '#10b981' },
+      { name: 'Data', color: 'rgba(168, 85, 247, 0.07)', dot: '#a855f7' },
+    ];
+
+const svgW = 900;
+const svgH = hasExternal ? 470 : 390;
+const bandStep = (svgH - 12) / layerBands.length;
 
 const nodeMap = new Map(nodes.map((n) => [n.id, n]));
 const defaultNode = nodes[0];
@@ -43,7 +57,7 @@ const defaultNode = nodes[0];
   <div class="flex flex-wrap items-start justify-between gap-4">
     <div>
       <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-        System Design
+        System Design &amp; Architecture
       </p>
       <h2 id="arch-flow-heading" class="mt-1 font-display text-2xl font-semibold text-[var(--text)]">
         Architecture Flow — {title}
@@ -73,14 +87,26 @@ const defaultNode = nodes[0];
     </div>
   </div>
 
-  <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+  <!-- Layer Legend -->
+  <div class="mt-4 flex flex-wrap gap-3 text-[11px] font-medium text-[var(--text-muted)]">
+    {layerBands.map((b) => (
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1">
+        <span class="h-2 w-2 rounded-full" style={`background:${b.dot}`} aria-hidden="true"></span>
+        <span>{b.name}</span>
+      </span>
+    ))}
+  </div>
+
+  <div class="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-12">
     <!-- Interactive Architecture Canvas -->
     <div class="lg:col-span-8">
       <div class="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
-        <div class="relative h-[380px] min-w-[640px] w-full select-none">
-          <!-- Layer bands + Edge SVG -->
+        <div
+          class="relative min-w-[700px] w-full select-none"
+          style={`height: ${svgH}px;`}
+        >
           <svg
-            viewBox="0 0 800 380"
+            viewBox={`0 0 ${svgW} ${svgH}`}
             class="h-full w-full"
             role="img"
             aria-label={`System architecture diagram for ${title}`}
@@ -103,9 +129,9 @@ const defaultNode = nodes[0];
               <g>
                 <rect
                   x="8"
-                  y={idx * 92 + 6}
-                  width="784"
-                  height="84"
+                  y={idx * bandStep + 6}
+                  width={svgW - 16}
+                  height={bandStep - 8}
                   rx="10"
                   fill={band.color}
                   stroke="var(--border)"
@@ -113,7 +139,7 @@ const defaultNode = nodes[0];
                 />
                 <text
                   x="20"
-                  y={idx * 92 + 24}
+                  y={idx * bandStep + 23}
                   font-size="10"
                   font-weight="700"
                   letter-spacing="1.4"
@@ -124,19 +150,21 @@ const defaultNode = nodes[0];
               </g>
             ))}
 
-            {edges.map((edge) => {
+            {edges.map((edge, idx) => {
               const fromNode = nodeMap.get(edge.from);
               const toNode = nodeMap.get(edge.to);
               if (!fromNode || !toNode) return null;
-              const x1 = (fromNode.x / 100) * 800;
-              const y1 = (fromNode.y / 100) * 380;
-              const x2 = (toNode.x / 100) * 800;
-              const y2 = (toNode.y / 100) * 380;
-              const mx = (x1 + x2) / 2;
-              const my = (y1 + y2) / 2 - 14;
+              const x1 = (fromNode.x / 100) * svgW;
+              const y1 = (fromNode.y / 100) * svgH;
+              const x2 = (toNode.x / 100) * svgW;
+              const y2 = (toNode.y / 100) * svgH;
+              const curveOffset = (idx % 2 === 0 ? -1 : 1) * 14;
+              const mx = (x1 + x2) / 2 + curveOffset * 0.5;
+              const my = (y1 + y2) / 2 + curveOffset;
               const d = `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`;
               const lx = 0.25 * x1 + 0.5 * mx + 0.25 * x2;
               const ly = 0.25 * y1 + 0.5 * my + 0.25 * y2;
+              const boxW = Math.max(76, Math.min(148, edge.label.length * 6.2 + 16));
 
               return (
                 <g
@@ -150,13 +178,13 @@ const defaultNode = nodes[0];
                     fill="none"
                     stroke="currentColor"
                     stroke-width="2"
-                    stroke-opacity="0.7"
+                    stroke-opacity="0.72"
                     marker-end="url(#arch-arrow)"
                   />
                   <rect
-                    x={lx - 42}
-                    y={ly - 10}
-                    width="84"
+                    x={lx - boxW / 2}
+                    y={ly - 9}
+                    width={boxW}
                     height="18"
                     rx="6"
                     fill="var(--surface)"
@@ -164,7 +192,7 @@ const defaultNode = nodes[0];
                   />
                   <text
                     x={lx}
-                    y={ly + 3}
+                    y={ly + 3.5}
                     text-anchor="middle"
                     font-size="9.5"
                     font-weight="600"
@@ -189,7 +217,7 @@ const defaultNode = nodes[0];
               data-node-tech={node.tech.join('|')}
               aria-pressed={index === 0 ? 'true' : 'false'}
               style={`left: ${node.x}%; top: ${node.y}%; transform: translate(-50%, -50%);`}
-              class="absolute min-h-11 min-w-[126px] max-w-[162px] rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-left shadow-sm transition-all hover:border-[var(--accent)] aria-[pressed=true]:border-2 aria-[pressed=true]:border-[var(--accent)] aria-[pressed=true]:ring-2 aria-[pressed=true]:ring-[var(--accent)]/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              class="absolute min-h-11 min-w-[132px] max-w-[176px] rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-left shadow-sm transition-all hover:border-[var(--accent)] aria-[pressed=true]:border-2 aria-[pressed=true]:border-[var(--accent)] aria-[pressed=true]:ring-2 aria-[pressed=true]:ring-[var(--accent)]/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
               <span class="block text-[10px] font-bold uppercase tracking-wider text-[var(--accent)]">
                 {node.layer}
@@ -201,9 +229,20 @@ const defaultNode = nodes[0];
           ))}
         </div>
       </div>
-      <p class="mt-2 text-xs text-[var(--text-muted)]">
-        Click or tab through any architecture node to trace incoming/outgoing dependencies.
-      </p>
+
+      <!-- Quick Node Chips for Mobile Navigation -->
+      <div class="mt-3 flex gap-1.5 overflow-x-auto pb-1">
+        {nodes.map((node, index) => (
+          <button
+            type="button"
+            data-arch-chip={index}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+            class="inline-flex min-h-10 shrink-0 items-center rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-muted)] aria-[pressed=true]:border-[var(--accent)] aria-[pressed=true]:bg-[var(--accent)] aria-[pressed=true]:text-[var(--accent-contrast)]"
+          >
+            {index + 1}. {node.label}
+          </button>
+        ))}
+      </div>
     </div>
 
     <!-- Node Inspector Panel -->
@@ -236,7 +275,7 @@ const defaultNode = nodes[0];
 
             <div class="mt-5">
               <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                Technologies &amp; Materials
+                Components &amp; Technologies
               </p>
               <div data-inspector-tech class="mt-2 flex flex-wrap gap-1.5">
                 {defaultNode.tech.map((t) => (
@@ -250,9 +289,9 @@ const defaultNode = nodes[0];
 
           <div class="mt-6 border-t border-[var(--border)] pt-4">
             <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              Connected Flows
+              Connected Data Flows
             </p>
-            <p data-inspector-links class="mt-1.5 text-xs text-[var(--text)]">
+            <p data-inspector-links class="mt-1.5 text-xs leading-relaxed text-[var(--text)]">
               {edges
                 .filter((e) => e.from === defaultNode.id || e.to === defaultNode.id)
                 .map((e) => `${e.from} → ${e.to} (${e.label})`)
@@ -268,6 +307,7 @@ const defaultNode = nodes[0];
 <script>
   document.querySelectorAll<HTMLElement>('[data-arch-flow]').forEach((root) => {
     const nodeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-arch-node]'));
+    const chipBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-arch-chip]'));
     const edgeEls = Array.from(root.querySelectorAll<SVGGElement>('[data-arch-edge]'));
     const prevBtn = root.querySelector<HTMLButtonElement>('[data-arch-prev]');
     const nextBtn = root.querySelector<HTMLButtonElement>('[data-arch-next]');
@@ -291,13 +331,16 @@ const defaultNode = nodes[0];
       nodeBtns.forEach((n, idx) => {
         n.setAttribute('aria-pressed', idx === activeIndex ? 'true' : 'false');
       });
+      chipBtns.forEach((c, idx) => {
+        c.setAttribute('aria-pressed', idx === activeIndex ? 'true' : 'false');
+      });
 
       const connectedLabels: string[] = [];
       edgeEls.forEach((edge) => {
         const from = edge.dataset.from ?? '';
         const to = edge.dataset.to ?? '';
         const isConnected = from === id || to === id;
-        edge.style.opacity = isConnected ? '1' : '0.28';
+        edge.style.opacity = isConnected ? '1' : '0.25';
         edge.classList.toggle('text-[var(--accent)]', isConnected);
         edge.classList.toggle('text-[var(--text-muted)]', !isConnected);
         if (isConnected) {
@@ -328,6 +371,9 @@ const defaultNode = nodes[0];
 
     nodeBtns.forEach((btn, idx) => {
       btn.addEventListener('click', () => selectNode(idx));
+    });
+    chipBtns.forEach((chip, idx) => {
+      chip.addEventListener('click', () => selectNode(idx));
     });
 
     prevBtn?.addEventListener('click', () => selectNode(activeIndex - 1));

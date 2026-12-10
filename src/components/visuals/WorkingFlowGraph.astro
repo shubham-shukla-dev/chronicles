@@ -18,13 +18,13 @@ interface Props {
 
 const { overview, steps, title } = Astro.props;
 
-const width = 760;
-const height = 220;
-const padX = 56;
-const padTop = 36;
-const padBottom = 46;
-const plotH = height - padTop - padBottom;
 const count = Math.max(1, steps.length);
+const width = Math.max(760, count * 124);
+const height = 235;
+const padX = 64;
+const padTop = 36;
+const padBottom = 50;
+const plotH = height - padTop - padBottom;
 
 const points = steps.map((s, idx) => {
   const x = count === 1 ? width / 2 : padX + (idx / (count - 1)) * (width - padX * 2);
@@ -87,7 +87,8 @@ const defaultStep = points[0];
   <div class="mt-6 overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
     <svg
       viewBox={`0 0 ${width} ${height}`}
-      class="h-[220px] min-w-[600px] w-full"
+      class="h-[235px] w-full"
+      style={`min-width: ${Math.max(600, count * 102)}px;`}
       role="img"
       aria-label={`Working pipeline graph for ${title}`}
     >

@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import SectionHeader from '../ui/SectionHeader.astro';
 import Badge from '../ui/Badge.astro';
+import GitHubIcon from '../ui/GitHubIcon.astro';
 import SectionHeroVisual from '../visuals/SectionHeroVisual.astro';
 import {
   getProjectCover,
@@ -38,15 +39,16 @@ const pillars = [
   {
     kind: 'projects' as const,
     eyebrow: '01 · Overall Projects Summary',
-    title: 'Personal GitHub & Organization Projects',
+    title: 'Personal GitHub & UKG Organization Systems',
     description:
-      `Features ${personalProjects.length} open-source Personal Projects (Club Management System, My Equation Solver, GraphVisualiser 3.1, and companion ImagesCreater 3.2) plus a dedicated Organization track (${orgProjects.length > 0 ? `${orgProjects.length} systems` : 'Intern & Software Engineer'}). Open the Projects hub to filter tracks and click any title for interactive System Design Architecture Flows & Working Graphs.`,
+      `Features ${personalProjects.length} open-source Personal Projects (Jan–Dec 2022) and ${orgProjects.length} major UKG Software Engineer deliverables (Jul 2024 – Dec 2026: UK Payroll Provider A, EWA Partner A, Overtime Engine, Tax & Year-End). Open the Projects hub to filter tracks and inspect interactive System Design Architecture Flows & Working Graphs.`,
     href: `${baseUrl}projects`,
-    cta: `Enter Projects Hub (${projects.length} Personal + Org Track) →`,
+    cta: `Enter Projects Hub (${personalProjects.length} Personal + ${orgProjects.length} UKG) →`,
     highlights: [
-      ...personalProjects.map((p) => `${p.data.title} (${p.data.timeline ?? p.data.year})`),
-      'Organization Track (Intern & SWE)',
+      ...orgProjects.slice(0, 2).map((p) => `${p.data.title} (${p.data.timeline ?? p.data.year})`),
+      ...personalProjects.slice(0, 2).map((p) => `${p.data.title} (${p.data.timeline ?? p.data.year})`),
     ],
+    hasGithubBadge: true,
     previewImg: projectPreviewImg,
   },
   {
@@ -114,6 +116,12 @@ const pillars = [
               </p>
 
               <div class="mt-5 flex flex-wrap gap-2">
+                {'hasGithubBadge' in pillar && pillar.hasGithubBadge && (
+                  <Badge variant="accent" class="gap-1.5">
+                    <GitHubIcon class="h-3.5 w-3.5 shrink-0" />
+                    <span>GitHub Repos</span>
+                  </Badge>
+                )}
                 {pillar.highlights.map((item) => (
                   <Badge>{item}</Badge>
                 ))}

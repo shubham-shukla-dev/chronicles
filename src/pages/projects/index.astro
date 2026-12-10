@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../components/layout/BaseLayout.astro';
 import Badge from '../../components/ui/Badge.astro';
+import GitHubIcon from '../../components/ui/GitHubIcon.astro';
 import SectionHeroVisual from '../../components/visuals/SectionHeroVisual.astro';
 import { getProjectCover, getProjectGallery } from '../../utils/assetLoader';
 
@@ -15,6 +16,19 @@ const projects = allProjects.sort((a, b) => {
 const personalProjects = projects.filter((p) => p.data.track === 'Personal');
 const orgProjects = projects.filter((p) => p.data.track === 'Organization');
 const categories = ['All', ...new Set(projects.map((p) => p.data.category))];
+
+function toOrgCol(ym?: string): number {
+  if (!ym) return 1;
+  const [yStr, mStr] = ym.split('-');
+  const y = Number(yStr);
+  const m = Number(mStr);
+  const idx = (y - 2024) * 12 + (m - 7) + 1;
+  return Math.max(1, Math.min(30, idx));
+}
+
+const orgTimelineProjects = [...orgProjects].sort(
+  (a, b) => toOrgCol(a.data.startDate) - toOrgCol(b.data.startDate)
+);
 
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
@@ -84,9 +98,10 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
           type="button"
           data-track-btn="Personal"
           aria-pressed="false"
-          class="inline-flex min-h-11 shrink-0 items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-muted)] aria-[pressed=true]:border-[var(--accent)] aria-[pressed=true]:bg-[var(--accent)] aria-[pressed=true]:text-[var(--accent-contrast)]"
+          class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-muted)] aria-[pressed=true]:border-[var(--accent)] aria-[pressed=true]:bg-[var(--accent)] aria-[pressed=true]:text-[var(--accent-contrast)]"
         >
-          Personal · GitHub ({personalProjects.length})
+          <GitHubIcon class="h-3.5 w-3.5 shrink-0" />
+          <span>Personal · GitHub ({personalProjects.length})</span>
         </button>
         <button
           type="button"
@@ -124,8 +139,9 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
           <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
             Track 01 · Open Source
           </p>
-          <h2 class="mt-1 font-display text-2xl font-semibold text-[var(--text)] sm:text-3xl">
-            Personal Projects (GitHub)
+          <h2 class="mt-1 inline-flex items-center gap-2.5 font-display text-2xl font-semibold text-[var(--text)] sm:text-3xl">
+            <GitHubIcon class="h-6 w-6 text-[var(--accent)]" />
+            <span>Personal Projects (GitHub)</span>
           </h2>
           <p class="mt-1 text-sm text-[var(--text-muted)]">
             Independent builds and academic systems with public source code, relational/math engines, and microservice architecture.
@@ -218,8 +234,9 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
                         <Badge variant="outline">Paired Service</Badge>
                       )}
                     </div>
-                    <span class="text-xs font-medium text-[var(--text-muted)]">
-                      {project.data.timeline ?? project.data.year} · GitHub
+                    <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
+                      <GitHubIcon class="h-3.5 w-3.5 text-[var(--text)]" />
+                      <span>{project.data.timeline ?? project.data.year}</span>
                     </span>
                   </div>
 
@@ -269,10 +286,104 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
         </p>
       </div>
 
+      <!-- UKG Repository Contribution Snapshot + Timeline -->
+      <div class="mb-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+              UKG · Software Engineer (July 2024 – December 2026)
+            </p>
+            <p class="mt-1 text-xs text-[var(--text-muted)]">
+              Starting with a 2-month full-stack onboarding capstone (Jul–Aug 2024) through production UKG delivery (client &amp; internal identifiers omitted).
+            </p>
+          </div>
+          <span class="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-1 text-xs font-semibold text-[var(--text)]">
+            2.5+ Years · {orgProjects.length} Streams
+          </span>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
+            <span class="block font-display text-xl font-semibold text-[var(--accent)]">341+</span>
+            <span class="mt-0.5 block text-[11px] font-medium text-[var(--text-muted)]">Production Commits</span>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
+            <span class="block font-display text-xl font-semibold text-[var(--accent)]">~1,010+</span>
+            <span class="mt-0.5 block text-[11px] font-medium text-[var(--text-muted)]">File-Change Entries</span>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
+            <span class="block font-display text-xl font-semibold text-[var(--accent)]">+64.5k</span>
+            <span class="mt-0.5 block text-[11px] font-medium text-[var(--text-muted)]">Production Lines Added</span>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
+            <span class="block font-display text-xl font-semibold text-[var(--accent)]">July ’24 → Dec ’26</span>
+            <span class="mt-0.5 block text-[11px] font-medium text-[var(--text-muted)]">UKG Tenure Span</span>
+          </div>
+        </div>
+
+        <!-- UKG 30-Month Chronological Delivery Timeline (Jul 2024 – Dec 2026) -->
+        <div class="mt-6 border-t border-[var(--border)] pt-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+              UKG Delivery Timeline (July 2024 – December 2026)
+            </p>
+            <span class="text-xs text-[var(--text-muted)]">Chronological · Click any stream</span>
+          </div>
+
+          <div class="mt-3 overflow-x-auto">
+            <div class="min-w-[660px]">
+              <div
+                class="grid gap-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"
+                style="grid-template-columns: repeat(30, minmax(0, 1fr));"
+              >
+                <div class="col-span-6 rounded-md bg-[var(--bg)] px-2 py-1 text-center border border-[var(--border)]">
+                  2024 (Jul–Dec)
+                </div>
+                <div class="col-span-12 rounded-md bg-[var(--bg)] px-2 py-1 text-center border border-[var(--border)]">
+                  2025 (Jan–Dec)
+                </div>
+                <div class="col-span-12 rounded-md bg-[var(--bg)] px-2 py-1 text-center border border-[var(--border)]">
+                  2026 (Jan–Dec)
+                </div>
+              </div>
+
+              <div class="mt-2 space-y-1.5">
+                {orgTimelineProjects.map((project) => {
+                  const startCol = toOrgCol(project.data.startDate);
+                  const endCol = toOrgCol(project.data.endDate);
+                  return (
+                    <div
+                      class="grid items-center gap-1"
+                      style="grid-template-columns: repeat(30, minmax(0, 1fr));"
+                    >
+                      <a
+                        href={`${baseUrl}projects/${project.slug}`}
+                        style={`grid-column: ${startCol} / ${endCol + 1};`}
+                        class="flex min-h-10 items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/75 px-3 py-1.5 text-xs transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)]"
+                      >
+                        <span class="inline-flex items-center gap-1.5 truncate font-semibold">
+                          {project.data.githubUrl && <GitHubIcon class="h-3.5 w-3.5 shrink-0" />}
+                          {project.data.awardBadge && <span aria-hidden="true">★</span>}
+                          <span class="truncate">{project.data.title}</span>
+                        </span>
+                        <span class="shrink-0 text-[10px] opacity-80">
+                          {project.data.timeline}
+                        </span>
+                      </a>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {orgProjects.length > 0 ? (
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
           {orgProjects.map((project) => {
             const cover = getProjectCover(project.slug);
+            const galleryCount = getProjectGallery(project.slug).length;
             const nodeCount = project.data.architecture?.nodes.length ?? 0;
             const stepCount = project.data.workflow?.steps.length ?? 0;
 
@@ -301,19 +412,33 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
                     </div>
                   )}
                   <div class="flex flex-1 flex-col p-6">
-                    <div class="flex items-center justify-between gap-2">
-                      <Badge variant="accent">{project.data.category}</Badge>
-                      <span class="text-xs font-medium text-[var(--text-muted)]">
-                        {project.data.role}
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        {project.data.organization && (
+                          <Badge variant="outline">{project.data.organization}</Badge>
+                        )}
+                        <Badge variant="accent">{project.data.category}</Badge>
+                        {project.data.awardBadge && (
+                          <Badge variant="accent">★ Recognized &amp; Awarded</Badge>
+                        )}
+                      </div>
+                      <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
+                        {project.data.githubUrl && <GitHubIcon class="h-3.5 w-3.5 text-[var(--text)]" />}
+                        <span>{project.data.timeline ?? project.data.year}</span>
                       </span>
                     </div>
                     <h3 class="mt-3 font-display text-2xl font-semibold text-[var(--text)] group-hover:text-[var(--accent)]">
                       {project.data.title}
                     </h3>
+                    {project.data.subtitle && (
+                      <p class="mt-0.5 text-xs font-semibold text-[var(--accent)]">
+                        {project.data.subtitle}
+                      </p>
+                    )}
                     <p class="mt-1.5 text-xs font-medium text-[var(--text-muted)]">{project.data.medium}</p>
                     <p class="mt-3 text-sm text-[var(--text-muted)]">{project.data.summary}</p>
                     <div class="mt-auto flex items-center justify-between border-t border-[var(--border)]/60 pt-4 mt-5 text-xs font-medium text-[var(--text-muted)]">
-                      <span>{nodeCount} arch nodes · {stepCount} flow steps</span>
+                      <span>{nodeCount} arch nodes · {stepCount} flow steps · {galleryCount} visuals</span>
                       <span class="font-semibold text-[var(--accent)]">Open project hero →</span>
                     </div>
                   </div>
@@ -322,30 +447,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
             );
           })}
         </div>
-      ) : (
-        <div class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)] p-8">
-          <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-5">
-              <Badge variant="outline">6 Months Internship</Badge>
-              <h3 class="mt-3 font-display text-xl font-semibold text-[var(--text)]">
-                Software Engineering Intern Chronicle
-              </h3>
-              <p class="mt-2 text-sm text-[var(--text-muted)]">
-                Ready for your internship project details: problem statement, architecture diagram, execution flow, and measurable engineering outcomes.
-              </p>
-            </div>
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-5">
-              <Badge variant="accent">2.5+ Years Full-Time</Badge>
-              <h3 class="mt-3 font-display text-xl font-semibold text-[var(--text)]">
-                Software Engineer Production Systems
-              </h3>
-              <p class="mt-2 text-sm text-[var(--text-muted)]">
-                Ready for your full-time organization projects: high-level system design, ownership areas, and runtime workflow graphs.
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+      ) : null}
     </div>
   </section>
 </BaseLayout>
