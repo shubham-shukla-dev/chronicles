@@ -1,12 +1,13 @@
 ---
 title: "Star of the Month Award (Internship)"
-issuer: "Internship Engineering Organization"
-date: "2023"
+issuer: "MediBuddy (Bangalore · On-site)"
+date: "Jan – Jun 2023"
 category: "Engineering"
-description: "Honored with the Star of the Month award for engineering execution, ownership, and high-impact delivery during my 6-month software engineering internship."
-impactSummary: "Recognized among intern and engineering peers for consistent execution quality and rapid ramp-up."
+description: "Honored with the Star of the Month award for performance during my 6-month Full Stack SDE Internship at MediBuddy."
+impactSummary: "Recognized for delivering the Internal Patient Portal, Exotel staging telephony integration, 95% API latency gains, and reformed staging rollout."
 credentialUrl: "https://drive.google.com/file/d/1dJZl-oiWM74y0RYzcAtTWHG6xGFFTeOZ/view?usp=sharing"
 credentialLabel: "View Award Certificate"
+relatedProjectSlug: "medibuddy-api-performance-staging"
 imageName: "star-of-the-month"
 order: 2
 selectionFunnel:

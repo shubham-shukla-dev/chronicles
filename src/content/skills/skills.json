@@ -1,30 +1,50 @@
 {
   "groups": [
     {
-      "category": "Traditional Media",
+      "category": "Languages",
       "items": [
-        { "name": "Oil Painting", "level": "Core", "years": 6 },
-        { "name": "Watercolor & Gouache", "level": "Core", "years": 5 },
-        { "name": "Charcoal & Graphite", "level": "Core", "years": 7 },
-        { "name": "Ink Illustration", "level": "Proficient", "years": 5 }
+        { "name": "C / C++", "level": "Core" },
+        { "name": "Java", "level": "Core" },
+        { "name": "JavaScript", "level": "Core" },
+        { "name": "Python", "level": "Core" },
+        { "name": "SQL", "level": "Core" },
+        { "name": "HTML", "level": "Proficient" },
+        { "name": "PHP", "level": "Proficient" }
       ]
     },
     {
-      "category": "Digital & Design Tools",
+      "category": "Frameworks",
       "items": [
-        { "name": "Procreate", "level": "Core", "years": 5 },
-        { "name": "Adobe Photoshop", "level": "Proficient", "years": 6 },
-        { "name": "Blender 3D", "level": "Familiar", "years": 2 },
-        { "name": "Figma", "level": "Proficient", "years": 3 }
+        { "name": "Spring Boot", "level": "Core" },
+        { "name": "Node.js", "level": "Core" },
+        { "name": "React.js", "level": "Core" },
+        { "name": "Angular", "level": "Proficient" },
+        { "name": "Django", "level": "Proficient" },
+        { "name": "Flask", "level": "Familiar" }
       ]
     },
     {
-      "category": "Practice & Athletics",
+      "category": "Libraries & Data",
       "items": [
-        { "name": "Color Theory & Composition", "level": "Core" },
-        { "name": "Exhibition Curation", "level": "Proficient" },
-        { "name": "Competitive Badminton", "level": "Core", "years": 8 },
-        { "name": "Endurance Training", "level": "Proficient", "years": 4 }
+        { "name": "Redis", "level": "Core" },
+        { "name": "MySQL", "level": "Core" },
+        { "name": "MongoDB", "level": "Proficient" },
+        { "name": "jQuery & Bootstrap", "level": "Proficient" },
+        { "name": "scikit-learn", "level": "Proficient" },
+        { "name": "Pandas & NumPy", "level": "Proficient" }
+      ]
+    },
+    {
+      "category": "Cloud, Testing & Tools",
+      "items": [
+        { "name": "AWS (CloudFront, Lambda, S3, SQS)", "level": "Core" },
+        { "name": "Linux & OOPS", "level": "Core" },
+        { "name": "Unit & Load Testing", "level": "Core" },
+        { "name": "Git, GitHub & BitBucket", "level": "Core" },
+        { "name": "Docker & Postman", "level": "Proficient" },
+        { "name": "New Relic, Kibana & Retool", "level": "Proficient" },
+        { "name": "JIRA & Confluence", "level": "Core" },
+        { "name": "Jupyter & Google Colab", "level": "Proficient" }
       ]
     }
   ]

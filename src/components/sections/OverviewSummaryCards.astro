@@ -23,7 +23,7 @@ const projects = rawProjects.sort((a, b) => a.data.order - b.data.order);
 const personalProjects = projects.filter((p) => p.data.track === 'Personal');
 const orgProjects = projects.filter((p) => p.data.track === 'Organization');
 const hobbies = rawHobbies.sort((a, b) => a.data.order - b.data.order);
-const education = rawEducation.sort((a, b) => a.data.order - b.data.order);
+const education = rawEducation.sort((a, b) => b.data.startYear - a.data.startYear);
 const achievements = rawAchievements.sort((a, b) => a.data.order - b.data.order);
 
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
@@ -39,13 +39,14 @@ const pillars = [
   {
     kind: 'projects' as const,
     eyebrow: '01 · Overall Projects Summary',
-    title: 'Personal GitHub & UKG Organization Systems',
+    title: 'Personal GitHub & Organization Systems',
     description:
-      `Features ${personalProjects.length} open-source Personal Projects (Jan–Dec 2022) and ${orgProjects.length} major UKG Software Engineer deliverables (Jul 2024 – Dec 2026: UK Payroll Provider A, EWA Partner A, Overtime Engine, Tax & Year-End). Open the Projects hub to filter tracks and inspect interactive System Design Architecture Flows & Working Graphs.`,
+      `Features ${personalProjects.length} open-source Personal Projects (Jan–Dec 2022) alongside ${orgProjects.length} Organization deliverables across UKG (Jul 2024 – Dec 2026) and MediBuddy Internship (Jan – Jun 2023). Open the Projects hub to filter tracks and inspect interactive System Design Architecture Flows & Working Graphs.`,
     href: `${baseUrl}projects`,
-    cta: `Enter Projects Hub (${personalProjects.length} Personal + ${orgProjects.length} UKG) →`,
+    cta: `Enter Projects Hub (${personalProjects.length} Personal + ${orgProjects.length} Org) →`,
     highlights: [
-      ...orgProjects.slice(0, 2).map((p) => `${p.data.title} (${p.data.timeline ?? p.data.year})`),
+      'UKG Software Engineer (Jul 2024 – Dec 2026)',
+      'MediBuddy SDE Intern (Jan – Jun 2023)',
       ...personalProjects.slice(0, 2).map((p) => `${p.data.title} (${p.data.timeline ?? p.data.year})`),
     ],
     hasGithubBadge: true,
@@ -65,12 +66,12 @@ const pillars = [
   {
     kind: 'education' as const,
     eyebrow: '03 · Overall Education Summary',
-    title: 'Academic Degrees & Technical Foundations',
+    title: 'IIT Mandi (B.Tech CSE) & Academic Foundations',
     description:
-      'Formal academic foundations, specialized coursework, and system-engineering fellowships. Click to open the Education hero hub with interactive Curriculum Progression Graphs and Focus Splits.',
+      'Ordered chronologically (latest first): B.Tech in Computer Science and Engineering at IIT Mandi (Nov 2020 – Jun 2024, CGPA 8.22), Intermediate at MSDDIC Bhadohi (Under Top 20 in UP State Board), and High School at JDPS Bhadohi (90.66%). Open for coursework graphs and focus splits.',
     href: `${baseUrl}education`,
     cta: `Enter Education Hub (${education.length}) →`,
-    highlights: education.slice(0, 3).map((e) => `${e.data.degree} · ${e.data.startYear}–${e.data.endYear}`),
+    highlights: education.map((e) => `${e.data.institution} · ${e.data.timeline ?? `${e.data.startYear}–${e.data.endYear}`}`),
     previewImg: eduPreviewImg,
   },
   {

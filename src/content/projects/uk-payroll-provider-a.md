@@ -4,6 +4,7 @@ subtitle: "Multi-Employer Payroll, Compensation & Lifecycle Synchronization"
 track: "Organization"
 organization: "UKG"
 awardBadge: "Recognized & Awarded · UK Payroll Delivery"
+awardSlug: "01-ukg-recognition"
 category: "Systems"
 year: 2026
 timeline: "Mar 2025 – Sep 2026"

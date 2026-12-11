@@ -15,6 +15,8 @@ const projects = allProjects.sort((a, b) => {
 
 const personalProjects = projects.filter((p) => p.data.track === 'Personal');
 const orgProjects = projects.filter((p) => p.data.track === 'Organization');
+const ukgProjects = orgProjects.filter((p) => (p.data.organization ?? '').startsWith('UKG'));
+const mediProjects = orgProjects.filter((p) => p.data.organization === 'MediBuddy');
 const categories = ['All', ...new Set(projects.map((p) => p.data.category))];
 
 function toOrgCol(ym?: string): number {
@@ -26,8 +28,17 @@ function toOrgCol(ym?: string): number {
   return Math.max(1, Math.min(30, idx));
 }
 
-const orgTimelineProjects = [...orgProjects].sort(
+function toMediCol(ym?: string): number {
+  if (!ym) return 1;
+  const [, mStr] = ym.split('-');
+  return Math.max(1, Math.min(6, Number(mStr)));
+}
+
+const ukgTimelineProjects = [...ukgProjects].sort(
   (a, b) => toOrgCol(a.data.startDate) - toOrgCol(b.data.startDate)
+);
+const mediTimelineProjects = [...mediProjects].sort(
+  (a, b) => toMediCol(a.data.startDate) - toMediCol(b.data.startDate)
 );
 
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
@@ -298,7 +309,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
             </p>
           </div>
           <span class="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-1 text-xs font-semibold text-[var(--text)]">
-            2.5+ Years · {orgProjects.length} Streams
+            2.5+ Years · {ukgProjects.length} Streams
           </span>
         </div>
 
@@ -348,7 +359,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
               </div>
 
               <div class="mt-2 space-y-1.5">
-                {orgTimelineProjects.map((project) => {
+                {ukgTimelineProjects.map((project) => {
                   const startCol = toOrgCol(project.data.startDate);
                   const endCol = toOrgCol(project.data.endDate);
                   return (
@@ -379,9 +390,9 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
         </div>
       </div>
 
-      {orgProjects.length > 0 ? (
+      {ukgProjects.length > 0 && (
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {orgProjects.map((project) => {
+          {ukgProjects.map((project) => {
             const cover = getProjectCover(project.slug);
             const galleryCount = getProjectGallery(project.slug).length;
             const nodeCount = project.data.architecture?.nodes.length ?? 0;
@@ -419,7 +430,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
                         )}
                         <Badge variant="accent">{project.data.category}</Badge>
                         {project.data.awardBadge && (
-                          <Badge variant="accent">★ Recognized &amp; Awarded</Badge>
+                          <Badge variant="accent">★ {project.data.awardBadge}</Badge>
                         )}
                       </div>
                       <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
@@ -447,7 +458,150 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
             );
           })}
         </div>
-      ) : null}
+      )}
+
+      <!-- MediBuddy Internship Snapshot + 6-Month Timeline -->
+      <div class="mt-12 mb-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+              MediBuddy · Full Stack SDE Intern (Jan 2023 – Jun 2023 · Bangalore, On-site)
+            </p>
+            <p class="mt-1 text-xs text-[var(--text-muted)]">
+              6-month full-stack internship across Node.js, React.js, MySQL, Redis, Exotel cloud calling, and AWS (S3, SQS, CloudFront, Lambda).
+            </p>
+          </div>
+          <span class="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-1 text-xs font-semibold text-[var(--text)]">
+            6 Months · ★ Star of the Month
+          </span>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
+            <span class="block font-display text-xl font-semibold text-[var(--accent)]">15+ APIs</span>
+            <span class="mt-0.5 block text-[11px] font-medium text-[var(--text-muted)]">&gt;5,000 Hits/Day Optimized</span>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
+            <span class="block font-display text-xl font-semibold text-[var(--accent)]">95%</span>
+            <span class="mt-0.5 block text-[11px] font-medium text-[var(--text-muted)]">Boost on 5 Crucial APIs</span>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
+            <span class="block font-display text-xl font-semibold text-[var(--accent)]">Exotel + AWS</span>
+            <span class="mt-0.5 block text-[11px] font-medium text-[var(--text-muted)]">Staging Calling &amp; CDN</span>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
+            <span class="block font-display text-xl font-semibold text-[var(--accent)]">Jan ’23 → Jun ’23</span>
+            <span class="mt-0.5 block text-[11px] font-medium text-[var(--text-muted)]">Internship Span</span>
+          </div>
+        </div>
+
+        <div class="mt-6 border-t border-[var(--border)] pt-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+              MediBuddy Internship Timeline (Jan – Jun 2023)
+            </p>
+            <span class="text-xs text-[var(--text-muted)]">Chronological · Click any stream</span>
+          </div>
+
+          <div class="mt-3 overflow-x-auto">
+            <div class="min-w-[540px]">
+              <div class="grid grid-cols-6 gap-1 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                {['Jan 2023', 'Feb 2023', 'Mar 2023', 'Apr 2023', 'May 2023', 'Jun 2023'].map((m) => (
+                  <div class="rounded-md border border-[var(--border)] bg-[var(--bg)] py-1">{m}</div>
+                ))}
+              </div>
+              <div class="mt-2 grid grid-cols-6 gap-1">
+                {mediTimelineProjects.map((project) => {
+                  const sCol = toMediCol(project.data.startDate);
+                  const eCol = toMediCol(project.data.endDate);
+                  return (
+                    <a
+                      href={`${baseUrl}projects/${project.slug}`}
+                      style={`grid-column: ${sCol} / ${eCol + 1};`}
+                      class="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/75 px-3 py-1.5 text-xs transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)]"
+                    >
+                      <span class="inline-flex items-center gap-1.5 truncate font-semibold">
+                        <span aria-hidden="true">★</span>
+                        <span class="truncate">{project.data.title}</span>
+                      </span>
+                      <span class="shrink-0 text-[10px] opacity-80">{project.data.timeline}</span>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {mediProjects.length > 0 && (
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          {mediProjects.map((project) => {
+            const cover = getProjectCover(project.slug);
+            const galleryCount = getProjectGallery(project.slug).length;
+            const nodeCount = project.data.architecture?.nodes.length ?? 0;
+            const stepCount = project.data.workflow?.steps.length ?? 0;
+
+            return (
+              <article
+                data-project-card
+                data-track={project.data.track}
+                data-category={project.data.category}
+                class="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-transform duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
+              >
+                <a
+                  href={`${baseUrl}projects/${project.slug}`}
+                  class="flex flex-1 flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                >
+                  {cover && (
+                    <div class="aspect-[16/10] w-full overflow-hidden bg-[var(--surface-muted)]">
+                      <Image
+                        src={cover.src}
+                        alt={`${project.data.title} visual`}
+                        widths={[400, 800]}
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        format="webp"
+                        loading="lazy"
+                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  )}
+                  <div class="flex flex-1 flex-col p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        {project.data.organization && (
+                          <Badge variant="outline">{project.data.organization}</Badge>
+                        )}
+                        <Badge variant="accent">{project.data.category}</Badge>
+                        {project.data.awardBadge && (
+                          <Badge variant="accent">★ {project.data.awardBadge}</Badge>
+                        )}
+                      </div>
+                      <span class="text-xs font-medium text-[var(--text-muted)]">
+                        {project.data.timeline ?? project.data.year}
+                      </span>
+                    </div>
+                    <h3 class="mt-3 font-display text-2xl font-semibold text-[var(--text)] group-hover:text-[var(--accent)]">
+                      {project.data.title}
+                    </h3>
+                    {project.data.subtitle && (
+                      <p class="mt-0.5 text-xs font-semibold text-[var(--accent)]">
+                        {project.data.subtitle}
+                      </p>
+                    )}
+                    <p class="mt-1.5 text-xs font-medium text-[var(--text-muted)]">{project.data.medium}</p>
+                    <p class="mt-3 text-sm text-[var(--text-muted)]">{project.data.summary}</p>
+                    <div class="mt-auto flex items-center justify-between border-t border-[var(--border)]/60 pt-4 mt-5 text-xs font-medium text-[var(--text-muted)]">
+                      <span>{nodeCount} arch nodes · {stepCount} flow steps · {galleryCount} visuals</span>
+                      <span class="font-semibold text-[var(--accent)]">Open project hero →</span>
+                    </div>
+                  </div>
+                </a>
+              </article>
+            );
+          })}
+        </div>
+      )}
     </div>
   </section>
 </BaseLayout>

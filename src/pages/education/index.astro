@@ -7,9 +7,10 @@ import SectionHeroVisual from '../../components/visuals/SectionHeroVisual.astro'
 import { getEducationImage } from '../../utils/assetLoader';
 
 const allEducation = await getCollection('education');
+// Chronological with latest first
 const entries = allEducation.sort((a, b) => {
-  if (a.data.order !== b.data.order) return a.data.order - b.data.order;
-  return b.data.startYear - a.data.startYear;
+  if (b.data.startYear !== a.data.startYear) return b.data.startYear - a.data.startYear;
+  return a.data.order - b.data.order;
 });
 
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
@@ -18,8 +19,8 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
 ---
 
 <BaseLayout
-  title="Education & Training — Chronicles"
-  description="Academic degrees, conservatory diplomas, and systems fellowships with interactive curriculum graphs."
+  title="Education & Coursework — Shubham Shukla — Chronicles"
+  description="Chronological academic timeline (latest first): B.Tech CSE at IIT Mandi (2020–2024), Intermediate at MSDDIC Bhadohi (2018–2020), and High School at JDPS Bhadohi (2016–2018)."
 >
   <section class="border-b border-[var(--border)] bg-[var(--surface-muted)]/35">
     <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
@@ -34,21 +35,21 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
           Step 2 · Education Hub
         </p>
         <h1 class="fluid-hero-title mt-2 font-display font-semibold text-[var(--text)]">
-          Education &amp; Conservatory Training
+          Education &amp; Coursework
         </h1>
         <p class="mt-4 max-w-2xl text-base text-[var(--text-muted)] sm:text-lg">
-          Formal academic foundations across fine arts, classical studio observation, and distributed systems engineering. Click any degree or fellowship title to open its detailed curriculum progression graph and focus distribution.
+          Ordered chronologically with latest first—from B.Tech in Computer Science &amp; Engineering at IIT Mandi through Intermediate and High School foundations in Bhadohi. Select any entry to inspect its curriculum progression graph, focus split, and coursework.
         </p>
 
         <div class="mt-6 flex flex-wrap gap-3 text-xs font-medium text-[var(--text)]">
           <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5">
-            {entries.length} Institutions &amp; Fellowships
+            Latest First (2024 → 2016)
           </span>
           <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5">
-            Curriculum Progression Graphs
+            IIT Mandi · CGPA 8.22
           </span>
           <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5">
-            Study Focus Splits
+            10 Core CS &amp; ML Courses
           </span>
         </div>
       </div>
@@ -60,64 +61,76 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   </section>
 
   <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-    <div class="space-y-6">
-      {entries.map((entry) => {
+    <ol class="relative space-y-6 border-l-2 border-[var(--border)] pl-6 sm:pl-8">
+      {entries.map((entry, idx) => {
         const photo = getEducationImage(entry.slug, entry.data.imageName);
 
         return (
-          <article class="group overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-transform duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]">
-            <a
-              href={`${baseUrl}education/${entry.slug}`}
-              class="grid grid-cols-1 gap-6 p-6 md:grid-cols-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-            >
-              <div class={photo ? 'md:col-span-8 flex flex-col' : 'md:col-span-12 flex flex-col'}>
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <Badge variant="accent">{entry.data.startYear} – {entry.data.endYear}</Badge>
-                    {entry.data.gpaOrHonors && <Badge variant="outline">{entry.data.gpaOrHonors}</Badge>}
+          <li class="relative">
+            <span
+              class="absolute -left-[31px] top-8 h-3.5 w-3.5 rounded-full border-2 border-[var(--bg)] bg-[var(--accent)] sm:-left-[39px]"
+              aria-hidden="true"
+            ></span>
+
+            <article class="group overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-transform duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]">
+              <a
+                href={`${baseUrl}education/${entry.slug}`}
+                class="grid grid-cols-1 gap-6 p-6 md:grid-cols-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              >
+                <div class={photo ? 'md:col-span-8 flex flex-col' : 'md:col-span-12 flex flex-col'}>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <Badge variant="accent">
+                        {entry.data.timeline ?? `${entry.data.startYear} – ${entry.data.endYear}`}
+                      </Badge>
+                      {idx === 0 && <Badge variant="outline">Latest</Badge>}
+                      {entry.data.gpaOrHonors && <Badge variant="outline">{entry.data.gpaOrHonors}</Badge>}
+                    </div>
+                    <span class="text-xs font-medium text-[var(--text-muted)]">
+                      {entry.data.location}
+                    </span>
                   </div>
-                  <span class="text-xs font-medium text-[var(--text-muted)]">
-                    {entry.data.location}
-                  </span>
-                </div>
 
-                <h2 class="mt-3 font-display text-2xl font-semibold text-[var(--text)] group-hover:text-[var(--accent)]">
-                  {entry.data.degree}
-                </h2>
-                <p class="mt-1 text-sm font-medium text-[var(--accent)]">
-                  {entry.data.institution}
-                  {entry.data.field && <span class="text-[var(--text-muted)]"> · {entry.data.field}</span>}
-                </p>
+                  <h2 class="mt-3 font-display text-2xl font-semibold text-[var(--text)] group-hover:text-[var(--accent)]">
+                    {entry.data.degree}
+                  </h2>
+                  <p class="mt-1 text-sm font-medium text-[var(--accent)]">
+                    {entry.data.institution}
+                    {entry.data.field && <span class="text-[var(--text-muted)]"> · {entry.data.field}</span>}
+                  </p>
 
-                <p class="mt-3 text-sm text-[var(--text-muted)]">
-                  {entry.data.summary}
-                </p>
+                  <p class="mt-3 text-sm text-[var(--text-muted)]">
+                    {entry.data.summary}
+                  </p>
 
-                <div class="mt-auto flex items-center justify-between pt-5 text-xs font-medium text-[var(--text-muted)]">
-                  <span>{entry.data.curriculumNodes.length} coursework nodes · {entry.data.highlights.length} highlights</span>
-                  <span class="font-semibold text-[var(--accent)]">Open education hero →</span>
-                </div>
-              </div>
-
-              {photo && (
-                <div class="md:col-span-4">
-                  <div class="aspect-[3/2] h-full w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]">
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      widths={[400, 800]}
-                      sizes="(max-width: 768px) 100vw, 320px"
-                      format="webp"
-                      loading="lazy"
-                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
+                  <div class="mt-auto flex items-center justify-between pt-5 text-xs font-medium text-[var(--text-muted)]">
+                    <span>
+                      {entry.data.coursework.length} subjects · {entry.data.highlights.length} highlights
+                    </span>
+                    <span class="font-semibold text-[var(--accent)]">Open education hero →</span>
                   </div>
                 </div>
-              )}
-            </a>
-          </article>
+
+                {photo && (
+                  <div class="md:col-span-4">
+                    <div class="aspect-[3/2] h-full w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]">
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        widths={[400, 800]}
+                        sizes="(max-width: 768px) 100vw, 320px"
+                        format="webp"
+                        loading="lazy"
+                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  </div>
+                )}
+              </a>
+            </article>
+          </li>
         );
       })}
-    </div>
+    </ol>
   </section>
 </BaseLayout>

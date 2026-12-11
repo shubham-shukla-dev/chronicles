@@ -35,6 +35,7 @@ const projects = defineCollection({
     track: z.enum(['Personal', 'Organization']).default('Personal'),
     organization: z.string().optional(),
     awardBadge: z.string().optional(),
+    awardSlug: z.string().optional(),
     category: z.enum([
       'Full-Stack',
       'Algorithms & Math',
@@ -116,7 +117,7 @@ const hobbies = defineCollection({
 const courseNodeSchema = z.object({
   code: z.string(),
   title: z.string(),
-  stage: z.enum(['Foundation', 'Core Studio', 'Specialization', 'Capstone']),
+  stage: z.enum(['Foundation', 'Core CS', 'Specialization', 'Capstone']),
   credits: z.number().default(4),
   outcome: z.string(),
 });
@@ -134,10 +135,12 @@ const education = defineCollection({
     field: z.string().optional(),
     startYear: z.number(),
     endYear: z.union([z.number(), z.literal('Present')]),
+    timeline: z.string().optional(),
     location: z.string(),
-    summary: z.string().max(240),
+    summary: z.string().max(260),
     gpaOrHonors: z.string().optional(),
     highlights: z.array(z.string()).default([]),
+    coursework: z.array(z.string()).default([]),
     imageName: z.string().optional(),
     order: z.number().default(99),
     curriculumNodes: z.array(courseNodeSchema).default([]),
