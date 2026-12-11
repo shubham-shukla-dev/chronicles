@@ -12,6 +12,7 @@ highlights:
   - "Publicity volunteer in Xpecto’22 (Annual Tech Fest of IIT Mandi)"
   - "Hiking and Trekking Club Volunteer"
   - "Team Leader — 3rd Rank College-Wide in Design Practicum (evaluated by Industrial Experts)"
+  - "Solved 466 DSA problems on GeeksforGeeks (302 Medium, 66 Hard) during 2021 peak practice"
 coursework:
   - "Mathematical Foundation of CS"
   - "Information And Database Systems"

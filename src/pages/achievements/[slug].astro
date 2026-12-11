@@ -4,6 +4,7 @@ import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../../components/layout/BaseLayout.astro';
 import Badge from '../../components/ui/Badge.astro';
 import AchievementVisuals from '../../components/visuals/AchievementVisuals.astro';
+import DsaCodingProfile from '../../components/visuals/DsaCodingProfile.astro';
 import { getAchievementImage } from '../../utils/assetLoader';
 
 export async function getStaticPaths() {
@@ -129,6 +130,12 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
           “{entry.data.recognitionQuote}”
         </blockquote>
       </section>
+    )}
+
+    {entry.slug === '10-gfg-466-dsa-2021' && (
+      <div class="mt-10">
+        <DsaCodingProfile />
+      </div>
     )}
 
     {(entry.data.selectionFunnel.length > 0 || entry.data.evaluationPillars.length > 0) && (

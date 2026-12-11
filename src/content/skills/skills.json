@@ -3,48 +3,56 @@
     {
       "category": "Languages",
       "items": [
-        { "name": "C / C++", "level": "Core" },
-        { "name": "Java", "level": "Core" },
-        { "name": "JavaScript", "level": "Core" },
-        { "name": "Python", "level": "Core" },
-        { "name": "SQL", "level": "Core" },
-        { "name": "HTML", "level": "Proficient" },
-        { "name": "PHP", "level": "Proficient" }
+        { "name": "C" },
+        { "name": "C++" },
+        { "name": "JavaScript" },
+        { "name": "Python" },
+        { "name": "SQL" },
+        { "name": "HTML" },
+        { "name": "PHP" }
       ]
     },
     {
       "category": "Frameworks",
       "items": [
-        { "name": "Spring Boot", "level": "Core" },
-        { "name": "Node.js", "level": "Core" },
-        { "name": "React.js", "level": "Core" },
-        { "name": "Angular", "level": "Proficient" },
-        { "name": "Django", "level": "Proficient" },
-        { "name": "Flask", "level": "Familiar" }
+        { "name": "Node.js" },
+        { "name": "React.js" },
+        { "name": "Django" },
+        { "name": "Flask" }
       ]
     },
     {
-      "category": "Libraries & Data",
+      "category": "Relevant Libraries",
       "items": [
-        { "name": "Redis", "level": "Core" },
-        { "name": "MySQL", "level": "Core" },
-        { "name": "MongoDB", "level": "Proficient" },
-        { "name": "jQuery & Bootstrap", "level": "Proficient" },
-        { "name": "scikit-learn", "level": "Proficient" },
-        { "name": "Pandas & NumPy", "level": "Proficient" }
+        { "name": "Redis" },
+        { "name": "jQuery" },
+        { "name": "Bootstrap" },
+        { "name": "scikit-learn" },
+        { "name": "Pandas" },
+        { "name": "NumPy" }
       ]
     },
     {
-      "category": "Cloud, Testing & Tools",
+      "category": "Others",
       "items": [
-        { "name": "AWS (CloudFront, Lambda, S3, SQS)", "level": "Core" },
-        { "name": "Linux & OOPS", "level": "Core" },
-        { "name": "Unit & Load Testing", "level": "Core" },
-        { "name": "Git, GitHub & BitBucket", "level": "Core" },
-        { "name": "Docker & Postman", "level": "Proficient" },
-        { "name": "New Relic, Kibana & Retool", "level": "Proficient" },
-        { "name": "JIRA & Confluence", "level": "Core" },
-        { "name": "Jupyter & Google Colab", "level": "Proficient" }
+        { "name": "AWS CloudFront | Lambda | S3 | SQS" },
+        { "name": "Linux" },
+        { "name": "OOPS" },
+        { "name": "Unit Testing" },
+        { "name": "Load Testing" },
+        { "name": "MySQL" },
+        { "name": "MongoDB" },
+        { "name": "JIRA" },
+        { "name": "BitBucket" },
+        { "name": "Confluence" },
+        { "name": "Git and GitHub" },
+        { "name": "Docker" },
+        { "name": "Postman" },
+        { "name": "New Relic" },
+        { "name": "Kibana" },
+        { "name": "Retool" },
+        { "name": "Jupyter Notebook" },
+        { "name": "Google Colab" }
       ]
     }
   ]
