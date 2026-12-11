@@ -99,7 +99,7 @@ const hobbies = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
-    category: z.enum(['Sports', 'Creative', 'Outdoors', 'Craft']).default('Sports'),
+    category: z.enum(['Analytical', 'Outdoors', 'Endurance', 'Flow & Rhythm']).default('Outdoors'),
     roleOrPosition: z.string().optional(),
     level: z.string(),
     yearsActive: z.string(),

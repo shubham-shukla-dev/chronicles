@@ -16,8 +16,8 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
 ---
 
 <BaseLayout
-  title="Hobbies & Athletics — Chronicles"
-  description="Explore sports, creative photography, and studio craft through interactive skill radars and session rhythm graphs."
+  title="Hobbies & Pursuits — Shubham Shukla — Chronicles"
+  description="Mathematics, physics, hiking, trekking, running, cycling, bicycle riding, typing, and listening to music—paired with interactive skill radars and session flow graphs."
 >
   <section class="border-b border-[var(--border)] bg-[var(--surface-muted)]/35">
     <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
@@ -32,10 +32,10 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
           Step 2 · Hobbies Hub
         </p>
         <h1 class="fluid-hero-title mt-2 font-display font-semibold text-[var(--text)]">
-          Hobbies, Sports &amp; Craft
+          Mathematics, Trails &amp; Daily Rhythm
         </h1>
         <p class="mt-4 max-w-2xl text-base text-[var(--text-muted)] sm:text-lg">
-          Beyond software and canvas work, consistent athletic and tactile hobbies anchor daily energy and focus. Click any hobby below to explore its interactive skill-balance radar, practice intensity graph, gear setup, and gallery.
+          Away from software engineering, I recharge through first-principles mathematics and physics problems, Himalayan hiking and trekking, running, cycling and bicycle rides, keyboard typing flow, and music. Select any pursuit below to view its Skill Balance Radar and Session Intensity Graph.
         </p>
 
         <div class="mt-6 flex flex-wrap gap-3 text-xs font-medium text-[var(--text)]">
@@ -134,9 +134,9 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
                   {hobby.data.summary}
                 </p>
 
-                <div class="mt-auto flex items-center justify-between gap-2 border-t border-[var(--border)]/60 pt-4 mt-5 text-xs font-medium text-[var(--text-muted)]">
+                <div class="mt-auto flex items-center justify-between gap-2 border-t border-[var(--border)]/60 pt-4 text-xs font-medium text-[var(--text-muted)]">
                   <span>
-                    {hobby.data.radarMetrics.length} radar axes · {hobby.data.sessionCycle.length} session phases · {galleryCount} photos
+                    {hobby.data.radarMetrics.length} radar axes · {hobby.data.sessionCycle.length} session phases · {galleryCount} {galleryCount === 1 ? 'visual' : 'visuals'}
                   </span>
                   <span class="font-semibold text-[var(--accent)]">Open hobby hero →</span>
                 </div>

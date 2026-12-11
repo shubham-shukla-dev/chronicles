@@ -1,8 +1,10 @@
 ---
+import { getImage } from 'astro:assets';
 import '../../styles/global.css';
 import Navbar from './Navbar.astro';
 import Footer from './Footer.astro';
 import LightboxModal from '../ui/LightboxModal.astro';
+import { getHeroPortrait } from '../../utils/assetLoader';
 
 interface Props {
   title?: string;
@@ -17,6 +19,14 @@ const {
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
+
+const portrait = getHeroPortrait();
+const ogPortrait = portrait
+  ? await getImage({ src: portrait.src, width: 733, format: 'jpeg', quality: 88 })
+  : undefined;
+const ogImageUrl = ogPortrait
+  ? (Astro.site ? new URL(ogPortrait.src, Astro.site).toString() : ogPortrait.src)
+  : undefined;
 ---
 
 <!doctype html>
@@ -32,6 +42,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
 
     <script is:inline>
       (() => {

@@ -139,6 +139,6 @@ export function getHeroPortrait(): LoadedImage | undefined {
   return {
     src: first[1].default,
     filename,
-    alt: 'Creator & Artist Portrait',
+    alt: 'Shubham Shukla portrait',
   };
 }

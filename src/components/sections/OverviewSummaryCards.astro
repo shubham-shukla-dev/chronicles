@@ -55,12 +55,12 @@ const pillars = [
   {
     kind: 'hobbies' as const,
     eyebrow: '02 · Overall Hobbies Summary',
-    title: 'Hobbies, Athletics & Tactile Craft',
+    title: 'Math, Physics, Trails & Endurance',
     description:
-      'Running, hiking, trekking, competitive badminton, reading, and math & physics explorations. Click to enter the Hobbies hero hub featuring interactive Skill Balance Radars and Session Rhythm Graphs.',
+      'Solving mathematics and physics problems for fun, hiking & trekking in the mountains, running, cycling & bicycle riding, touch typing, and listening to music. Open the Hobbies hub for interactive Skill Balance Radars and Session Intensity Graphs.',
     href: `${baseUrl}hobbies`,
     cta: `Enter Hobbies Hub (${hobbies.length}) →`,
-    highlights: hobbies.slice(0, 3).map((h) => `${h.data.title} (${h.data.level})`),
+    highlights: hobbies.slice(0, 4).map((h) => h.data.title),
     previewImg: hobbyPreviewImg,
   },
   {

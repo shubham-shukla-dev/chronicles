@@ -1,9 +1,13 @@
 ---
+import { Image } from 'astro:assets';
+import { getHeroPortrait } from '../../utils/assetLoader';
+
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 
 const pathname = Astro.url.pathname;
+const portrait = getHeroPortrait();
 
 const navLinks = [
   { label: 'Projects', href: `${baseUrl}projects`, match: '/projects' },
@@ -21,7 +25,19 @@ const navLinks = [
       aria-current={pathname === baseUrl || pathname === baseUrl.slice(0, -1) ? 'page' : undefined}
       class="inline-flex min-h-11 items-center gap-2.5 font-display text-xl font-semibold tracking-tight text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
     >
-      <span class="inline-block h-2.5 w-2.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+      {portrait ? (
+        <Image
+          src={portrait.src}
+          alt={portrait.alt}
+          widths={[64, 128]}
+          sizes="32px"
+          format="webp"
+          loading="eager"
+          class="h-8 w-8 rounded-full border border-[var(--border)] object-cover object-top"
+        />
+      ) : (
+        <span class="inline-block h-2.5 w-2.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+      )}
       <span>Shubham Shukla</span>
       <span class="hidden text-xs font-normal text-[var(--text-muted)] sm:inline">/ Chronicles</span>
     </a>
