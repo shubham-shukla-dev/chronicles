@@ -5,20 +5,18 @@ import Badge from '../ui/Badge.astro';
 
 const skillDocs = await getCollection('skills');
 const groups = skillDocs.flatMap((doc) => doc.data.groups);
-const primaryGroups = groups.slice(0, 3);
-const otherGroups = groups.slice(3);
 ---
 
 <section id="skills" class="scroll-mt-20 border-t border-[var(--border)] py-14 sm:py-20">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <SectionHeader
-      eyebrow="Technical Stack"
+      eyebrow="Technical Stack & Collaboration"
       title="Skills &amp; Engineering Tools"
-      subtitle="Languages, frameworks, libraries, cloud infrastructure, databases, and observability tooling."
+      subtitle="Languages, backend frameworks, databases, cloud & DevOps, testing & observability, and remote/hybrid engineering collaboration."
     />
 
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-      {primaryGroups.map((group) => (
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {groups.map((group) => (
         <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
           <div class="flex items-center justify-between gap-2">
             <h3 class="font-display text-lg font-semibold text-[var(--text)]">
@@ -39,26 +37,5 @@ const otherGroups = groups.slice(3);
         </div>
       ))}
     </div>
-
-    {otherGroups.map((group) => (
-      <div class="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="font-display text-lg font-semibold text-[var(--text)]">
-            {group.category}
-          </h3>
-          <span class="text-xs font-medium text-[var(--text-muted)]">
-            {group.items.length}
-          </span>
-        </div>
-
-        <div class="mt-4 flex flex-wrap gap-2">
-          {group.items.map((skill) => (
-            <Badge variant="default" class="px-3 py-1 text-xs">
-              {skill.name}
-            </Badge>
-          ))}
-        </div>
-      </div>
-    ))}
   </div>
 </section>

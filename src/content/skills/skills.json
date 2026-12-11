@@ -3,28 +3,43 @@
     {
       "category": "Languages",
       "items": [
+        { "name": "Java" },
+        { "name": "JavaScript (ES6+)" },
+        { "name": "TypeScript" },
+        { "name": "Python" },
         { "name": "C" },
         { "name": "C++" },
-        { "name": "JavaScript" },
-        { "name": "Python" },
         { "name": "SQL" },
-        { "name": "HTML" },
+        { "name": "HTML5 / CSS3" },
         { "name": "PHP" }
       ]
     },
     {
-      "category": "Frameworks",
+      "category": "Frameworks & Backend",
       "items": [
+        { "name": "Spring Boot" },
+        { "name": "Spring MVC" },
         { "name": "Node.js" },
+        { "name": "Express.js" },
         { "name": "React.js" },
         { "name": "Django" },
-        { "name": "Flask" }
+        { "name": "Flask" },
+        { "name": "RESTful APIs" },
+        { "name": "Webhook Systems" }
+      ]
+    },
+    {
+      "category": "Databases & Caching",
+      "items": [
+        { "name": "Microsoft SQL Server (Stored Procedures, Index Tuning)" },
+        { "name": "MySQL" },
+        { "name": "MongoDB" },
+        { "name": "Redis" }
       ]
     },
     {
       "category": "Relevant Libraries",
       "items": [
-        { "name": "Redis" },
         { "name": "jQuery" },
         { "name": "Bootstrap" },
         { "name": "scikit-learn" },
@@ -33,26 +48,49 @@
       ]
     },
     {
-      "category": "Others",
+      "category": "Cloud & DevOps",
       "items": [
-        { "name": "AWS CloudFront | Lambda | S3 | SQS" },
-        { "name": "Linux" },
-        { "name": "OOPS" },
+        { "name": "AWS (S3, Lambda, SQS, CloudFront)" },
+        { "name": "Docker" },
+        { "name": "Jenkins CI/CD" },
+        { "name": "Git & GitHub" },
+        { "name": "Bitbucket" }
+      ]
+    },
+    {
+      "category": "Testing & Observability",
+      "items": [
+        { "name": "JUnit" },
+        { "name": "Mockito" },
+        { "name": "Selenium WebDriver" },
         { "name": "Unit Testing" },
         { "name": "Load Testing" },
-        { "name": "MySQL" },
-        { "name": "MongoDB" },
-        { "name": "JIRA" },
-        { "name": "BitBucket" },
-        { "name": "Confluence" },
-        { "name": "Git and GitHub" },
-        { "name": "Docker" },
         { "name": "Postman" },
         { "name": "New Relic" },
-        { "name": "Kibana" },
+        { "name": "Kibana" }
+      ]
+    },
+    {
+      "category": "Tools & Environments",
+      "items": [
+        { "name": "Linux / Unix" },
+        { "name": "JIRA" },
+        { "name": "Confluence" },
+        { "name": "OOPS" },
         { "name": "Retool" },
         { "name": "Jupyter Notebook" },
         { "name": "Google Colab" }
+      ]
+    },
+    {
+      "category": "Remote & Hybrid Culture",
+      "items": [
+        { "name": "Hybrid & Remote Engineering" },
+        { "name": "US Cross-Timezone Stakeholder Demos" },
+        { "name": "Multi-Project Ownership & Delivery" },
+        { "name": "Async Documentation & Runbooks" },
+        { "name": "Technical Design & API Walkthroughs" },
+        { "name": "Cross-Functional Team Collaboration" }
       ]
     }
   ]

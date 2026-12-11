@@ -7,11 +7,25 @@ import SectionHeroVisual from '../../components/visuals/SectionHeroVisual.astro'
 import { getEducationImage } from '../../utils/assetLoader';
 
 const allEducation = await getCollection('education');
-// Chronological with latest first
+// Chronological with latest first (2024 -> 2016)
 const entries = allEducation.sort((a, b) => {
   if (b.data.startYear !== a.data.startYear) return b.data.startYear - a.data.startYear;
   return a.data.order - b.data.order;
 });
+
+const stageLabels = [
+  'Section 01 · Undergraduate Engineering (Latest)',
+  'Section 02 · Intermediate (Class XII)',
+  'Section 03 · High School (Class X)',
+];
+
+const shortNavLabels = [
+  '01 · IIT Mandi (B.Tech CSE)',
+  '02 · Intermediate (Class XII)',
+  '03 · High School (Class X)',
+];
+
+const focusColors = ['bg-amber-600', 'bg-sky-600', 'bg-emerald-600', 'bg-violet-600'];
 
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
@@ -20,8 +34,9 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
 
 <BaseLayout
   title="Education & Coursework — Shubham Shukla — Chronicles"
-  description="Chronological academic timeline (latest first): B.Tech CSE at IIT Mandi (2020–2024), Intermediate at MSDDIC Bhadohi (2018–2020), and High School at JDPS Bhadohi (2016–2018)."
+  description="Three dedicated academic sections in chronological order (latest first): B.Tech CSE at IIT Mandi (2020–2024), Intermediate at MSDDIC Bhadohi (2018–2020), and High School at JDPS Bhadohi (2016–2018)."
 >
+  <!-- Education Hub Hero -->
   <section class="border-b border-[var(--border)] bg-[var(--surface-muted)]/35">
     <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
       <div class="lg:col-span-7">
@@ -38,20 +53,32 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
           Education &amp; Coursework
         </h1>
         <p class="mt-4 max-w-2xl text-base text-[var(--text-muted)] sm:text-lg">
-          Ordered chronologically with latest first—from B.Tech in Computer Science &amp; Engineering at IIT Mandi through Intermediate and High School foundations in Bhadohi. Select any entry to inspect its curriculum progression graph, focus split, and coursework.
+          Three dedicated academic sections ordered chronologically with latest first—covering my <strong>B.Tech in CSE at IIT Mandi</strong>, <strong>Intermediate (Class XII)</strong>, and <strong>High School (Class X)</strong>. Inspect complete course lists directly below, or open any institution’s hero page for its interactive curriculum progression graph.
         </p>
 
         <div class="mt-6 flex flex-wrap gap-3 text-xs font-medium text-[var(--text)]">
           <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5">
-            Latest First (2024 → 2016)
+            {entries.length} Academic Sections (2024 → 2016)
           </span>
           <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5">
             IIT Mandi · CGPA 8.29
           </span>
           <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5">
-            10 Core CS &amp; ML Courses
+            10 IIT Mandi CS &amp; ML Courses
           </span>
         </div>
+
+        <!-- Quick-Jump Navigation across the 3 Sections -->
+        <nav aria-label="Jump to education section" class="mt-6 flex flex-wrap gap-2.5">
+          {entries.map((entry, idx) => (
+            <a
+              href={`#${entry.slug}`}
+              class="inline-flex min-h-11 items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            >
+              {shortNavLabels[idx] ?? entry.data.institution}
+            </a>
+          ))}
+        </nav>
       </div>
 
       <div class="lg:col-span-5">
@@ -60,77 +87,167 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-    <ol class="relative space-y-6 border-l-2 border-[var(--border)] pl-6 sm:pl-8">
-      {entries.map((entry, idx) => {
-        const photo = getEducationImage(entry.slug, entry.data.imageName);
+  <!-- Three Dedicated Institution Hero Sections -->
+  <div class="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 sm:py-16">
+    {entries.map((entry, idx) => {
+      const photo = getEducationImage(entry.slug, entry.data.imageName);
+      const stageHeading = stageLabels[idx] ?? `Section 0${idx + 1}`;
+      const isUniversity = idx === 0;
 
-        return (
-          <li class="relative">
-            <span
-              class="absolute -left-[31px] top-8 h-3.5 w-3.5 rounded-full border-2 border-[var(--bg)] bg-[var(--accent)] sm:-left-[39px]"
-              aria-hidden="true"
-            ></span>
+      return (
+        <section
+          id={entry.slug}
+          class="scroll-mt-24 overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-sm"
+        >
+          {/* Section Hero Header */}
+          <div class="grid grid-cols-1 items-center gap-8 border-b border-[var(--border)] bg-[var(--surface-muted)]/25 p-6 sm:p-8 lg:grid-cols-12">
+            <div class={photo ? 'lg:col-span-7' : 'lg:col-span-12'}>
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                {stageHeading}
+              </p>
 
-            <article class="group overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-transform duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]">
-              <a
-                href={`${baseUrl}education/${entry.slug}`}
-                class="grid grid-cols-1 gap-6 p-6 md:grid-cols-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-              >
-                <div class={photo ? 'md:col-span-8 flex flex-col' : 'md:col-span-12 flex flex-col'}>
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <Badge variant="accent">
-                        {entry.data.timeline ?? `${entry.data.startYear} – ${entry.data.endYear}`}
-                      </Badge>
-                      {idx === 0 && <Badge variant="outline">Latest</Badge>}
-                      {entry.data.gpaOrHonors && <Badge variant="outline">{entry.data.gpaOrHonors}</Badge>}
-                    </div>
-                    <span class="text-xs font-medium text-[var(--text-muted)]">
-                      {entry.data.location}
-                    </span>
+              <div class="mt-3 flex flex-wrap items-center gap-2">
+                <Badge variant="accent">
+                  {entry.data.timeline ?? `${entry.data.startYear} – ${entry.data.endYear}`}
+                </Badge>
+                {idx === 0 && <Badge variant="outline">Latest</Badge>}
+                {entry.data.gpaOrHonors && <Badge variant="outline">{entry.data.gpaOrHonors}</Badge>}
+                <Badge>{entry.data.location}</Badge>
+              </div>
+
+              <h2 class="mt-4 font-display text-2xl font-semibold text-[var(--text)] sm:text-3xl">
+                <a
+                  href={`${baseUrl}education/${entry.slug}`}
+                  class="transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                >
+                  {entry.data.degree}
+                </a>
+              </h2>
+
+              <p class="mt-1.5 text-base font-medium text-[var(--accent)]">
+                {entry.data.institution}
+                {entry.data.field && <span class="text-[var(--text-muted)]"> · {entry.data.field}</span>}
+              </p>
+
+              <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+                {entry.data.summary}
+              </p>
+
+              {entry.data.highlights.length > 0 && (
+                <ul class="mt-5 space-y-2 text-sm text-[var(--text)]">
+                  {entry.data.highlights.map((item) => (
+                    <li class="flex items-start gap-2.5">
+                      <span
+                        class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                        aria-hidden="true"
+                      ></span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            {photo && (
+              <div class="lg:col-span-5">
+                <a
+                  href={`${baseUrl}education/${entry.slug}`}
+                  aria-label={`Open full ${entry.data.institution} chronicle page`}
+                  class="group block overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 transition-colors hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                >
+                  <div class="aspect-[3/2] w-full overflow-hidden rounded-xl bg-[var(--surface-muted)]">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      widths={[400, 800]}
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      format="webp"
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
                   </div>
+                </a>
+              </div>
+            )}
+          </div>
 
-                  <h2 class="mt-3 font-display text-2xl font-semibold text-[var(--text)] group-hover:text-[var(--accent)]">
-                    {entry.data.degree}
-                  </h2>
-                  <p class="mt-1 text-sm font-medium text-[var(--accent)]">
-                    {entry.data.institution}
-                    {entry.data.field && <span class="text-[var(--text-muted)]"> · {entry.data.field}</span>}
-                  </p>
-
-                  <p class="mt-3 text-sm text-[var(--text-muted)]">
-                    {entry.data.summary}
-                  </p>
-
-                  <div class="mt-auto flex items-center justify-between pt-5 text-xs font-medium text-[var(--text-muted)]">
-                    <span>
-                      {entry.data.coursework.length} subjects · {entry.data.highlights.length} highlights
-                    </span>
-                    <span class="font-semibold text-[var(--accent)]">Open education hero →</span>
+          {/* Course Details + Study Focus Split */}
+          <div class="grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-12">
+            {entry.data.coursework.length > 0 && (
+              <div class="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-5 lg:col-span-8">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+                      {isUniversity ? 'IIT Mandi Coursework' : 'Academic Subjects'}
+                    </p>
+                    <h3 class="mt-0.5 font-display text-lg font-semibold text-[var(--text)]">
+                      {isUniversity ? 'Core CS, Systems & ML Course Details' : 'Core Subjects Covered'}
+                    </h3>
                   </div>
+                  <Badge variant="outline">{entry.data.coursework.length} Subjects</Badge>
                 </div>
 
-                {photo && (
-                  <div class="md:col-span-4">
-                    <div class="aspect-[3/2] h-full w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]">
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        widths={[400, 800]}
-                        sizes="(max-width: 768px) 100vw, 320px"
-                        format="webp"
-                        loading="lazy"
-                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                  </div>
-                )}
-              </a>
-            </article>
-          </li>
-        );
-      })}
-    </ol>
-  </section>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  {entry.data.coursework.map((course) => (
+                    <Badge variant="default" class="px-3 py-1 text-xs">
+                      {course}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {entry.data.focusDistribution.length > 0 && (
+              <div class="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-5 lg:col-span-4">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+                  Focus Allocation
+                </p>
+                <h3 class="mt-0.5 font-display text-lg font-semibold text-[var(--text)]">
+                  Study Balance
+                </h3>
+
+                <div class="mt-4 flex h-3 w-full overflow-hidden rounded-full border border-[var(--border)] bg-[var(--surface)]">
+                  {entry.data.focusDistribution.map((item, fIdx) => (
+                    <div
+                      style={`width: ${item.percent}%`}
+                      class={`${focusColors[fIdx % focusColors.length]} h-full`}
+                      title={`${item.label}: ${item.percent}%`}
+                    ></div>
+                  ))}
+                </div>
+
+                <ul class="mt-4 space-y-2 text-xs">
+                  {entry.data.focusDistribution.map((item, fIdx) => (
+                    <li class="flex items-center justify-between gap-2">
+                      <span class="flex items-center gap-2 text-[var(--text)]">
+                        <span
+                          class={`h-2.5 w-2.5 shrink-0 rounded-full ${focusColors[fIdx % focusColors.length]}`}
+                          aria-hidden="true"
+                        ></span>
+                        <span>{item.label}</span>
+                      </span>
+                      <span class="shrink-0 font-semibold text-[var(--text)]">{item.percent}%</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+
+          {/* Section Footer CTA to Dedicated Interactive Progression Graph Page */}
+          <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] bg-[var(--surface-muted)]/20 px-6 py-4 sm:px-8">
+            <span class="text-xs font-medium text-[var(--text-muted)]">
+              {entry.data.curriculumNodes.length} Curriculum Progression Stages · {entry.data.coursework.length} Subjects · {entry.data.highlights.length} Highlights
+            </span>
+            <a
+              href={`${baseUrl}education/${entry.slug}`}
+              class="inline-flex min-h-11 items-center rounded-xl bg-[var(--accent)] px-4 text-xs font-semibold text-[var(--accent-contrast)] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            >
+              Open {entry.data.institution} Progression Graph &amp; Hero →
+            </a>
+          </div>
+        </section>
+      );
+    })}
+  </div>
 </BaseLayout>
