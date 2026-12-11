@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import SectionHeader from '../ui/SectionHeader.astro';
 import Badge from '../ui/Badge.astro';
+import DsaCodingProfile from '../visuals/DsaCodingProfile.astro';
 
 const skillDocs = await getCollection('skills');
 const groups = skillDocs.flatMap((doc) => doc.data.groups);
@@ -10,10 +11,12 @@ const groups = skillDocs.flatMap((doc) => doc.data.groups);
 <section id="skills" class="scroll-mt-20 border-t border-[var(--border)] py-14 sm:py-20">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <SectionHeader
-      eyebrow="Technical Stack & Collaboration"
+      eyebrow="DSA, Technical Stack & Collaboration"
       title="Skills &amp; Engineering Tools"
-      subtitle="Languages, backend frameworks, databases, cloud & DevOps, testing & observability, and remote/hybrid engineering collaboration."
+      subtitle="Data Structures & Algorithms depth alongside languages, backend frameworks, databases, cloud & DevOps, observability, and remote/hybrid collaboration."
     />
+
+    <DsaCodingProfile />
 
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
       {groups.map((group) => (
