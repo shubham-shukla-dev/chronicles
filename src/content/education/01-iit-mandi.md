@@ -7,7 +7,7 @@ endYear: 2024
 timeline: "Nov 2020 – Jun 2024"
 location: "Mandi, Himachal Pradesh, India"
 summary: "Four-year undergraduate engineering degree combining core computer science systems, mathematical foundations, data science, and applied practicum projects."
-gpaOrHonors: "CGPA: 8.22"
+gpaOrHonors: "CGPA: 8.29"
 highlights:
   - "Publicity volunteer in Xpecto’22 (Annual Tech Fest of IIT Mandi)"
   - "Hiking and Trekking Club Volunteer"
@@ -58,4 +58,4 @@ focusDistribution:
     percent: 12
 ---
 
-Completed my **B.Tech in Computer Science and Engineering** at **IIT Mandi (Nov 2020 – Jun 2024, CGPA: 8.22)**—combining systems coursework, mathematical rigor, competitive programming, and mountain campus life as a **Hiking and Trekking Club Volunteer** and **Xpecto’22 Publicity Volunteer**.
+Completed my **B.Tech in Computer Science and Engineering** at **IIT Mandi (Nov 2020 – Jun 2024, CGPA: 8.29)**—combining systems coursework, mathematical rigor, competitive programming, and mountain campus life as a **Hiking and Trekking Club Volunteer** and **Xpecto’22 Publicity Volunteer**.
