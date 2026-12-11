@@ -76,12 +76,12 @@ const pillars = [
   {
     kind: 'achievements' as const,
     eyebrow: '04 · Overall Achievements Summary',
-    title: 'Awards, Exhibitions & Honors',
+    title: 'Awards, Recognition & Global Rankings',
     description:
-      'Engineering distinctions, collegiate athletic medals, and creative milestones. Click to enter the Achievements hero hub with interactive Selection Funnels and Evaluation Pillars.',
+      'UKG UK Payroll recognition, Internship Star of the Month, IIT Mandi Design Practicum 3rd Rank, Codeforces Specialist, CodeChef Rank 29, Codeforces Rank 213, ICPC India 2021 Rank 630, Google Kick Start & Code Jam. Open the Achievements hub for certificates, citations, and milestone charts.',
     href: `${baseUrl}achievements`,
     cta: `Enter Achievements Hub (${achievements.length}) →`,
-    highlights: achievements.slice(0, 3).map((a) => `${a.data.title} (${a.data.date})`),
+    highlights: achievements.slice(0, 4).map((a) => a.data.title),
     previewImg: achPreviewImg,
   },
 ];
