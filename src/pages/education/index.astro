@@ -97,7 +97,9 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
       return (
         <section
           id={entry.slug}
-          class="scroll-mt-24 overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-sm"
+          data-reveal
+          data-sheen
+          class="card-sheen scroll-mt-24 overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-sm transition-colors hover:border-[var(--accent)]"
         >
           {/* Section Hero Header */}
           <div class="grid grid-cols-1 items-center gap-8 border-b border-[var(--border)] bg-[var(--surface-muted)]/25 p-6 sm:p-8 lg:grid-cols-12">
@@ -210,7 +212,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
                   {entry.data.focusDistribution.map((item, fIdx) => (
                     <div
                       style={`width: ${item.percent}%`}
-                      class={`${focusColors[fIdx % focusColors.length]} h-full`}
+                      class={`${focusColors[fIdx % focusColors.length]} bar-fill-animate h-full`}
                       title={`${item.label}: ${item.percent}%`}
                     ></div>
                   ))}

@@ -156,7 +156,7 @@ const defaultStep = points[0];
             fill="var(--accent)"
             fill-opacity="0.16"
             data-node-halo
-            class={idx === 0 ? 'opacity-100' : 'opacity-0'}
+            class={idx === 0 ? 'svg-node-beacon opacity-100' : 'opacity-0'}
           />
           <circle
             cx={pt.x}
@@ -291,7 +291,10 @@ const defaultStep = points[0];
         const dot = node.querySelector<SVGCircleElement>('[data-node-dot]');
         const halo = node.querySelector<SVGCircleElement>('[data-node-halo]');
         if (dot) dot.setAttribute('fill', active ? 'var(--accent)' : 'var(--surface)');
-        if (halo) halo.style.opacity = active ? '1' : '0';
+        if (halo) {
+          halo.style.opacity = active ? '1' : '0';
+          halo.classList.toggle('svg-node-beacon', active);
+        }
       });
 
       if (badgeEl) badgeEl.textContent = `Step ${pill.dataset.step ?? ''} · ${pill.dataset.actor ?? ''}`;

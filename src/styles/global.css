@@ -190,7 +190,7 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  line-height: 1.65;
+  line-height: 1.7;
   min-height: 100dvh;
 }
 
@@ -372,4 +372,521 @@ dialog::backdrop {
 .Lightbox::backdrop {
   background: rgba(12, 11, 10, 0.92);
   backdrop-filter: blur(6px);
+}
+
+/* =========================================================
+   LIVING CHRONICLE MOTION & MICRO-INTERACTIONS (Editorial Decorum)
+   ========================================================= */
+
+/* Smooth theme/mode morph (never animate scrollbar-color!) */
+body,
+header,
+footer,
+section,
+article,
+nav {
+  transition:
+    background-color 240ms ease,
+    border-color 220ms ease,
+    color 180ms ease;
+}
+
+/* Top reading progress bar anchored inside sticky header */
+.ScrollProgress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes scroll-progress-grow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .ScrollProgress {
+    animation: scroll-progress-grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* Subtle pointer-following surface sheen for interactive cards */
+.card-sheen {
+  position: relative;
+}
+
+@media (hover: hover) {
+  .card-sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 260ms ease;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in oklab, var(--accent) 10%, transparent),
+      transparent 72%
+    );
+  }
+
+  .card-sheen:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Gentle pulse dot for live experience indicator */
+.LivePulse {
+  position: relative;
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Native cross-document View Transitions */
+  @view-transition {
+    navigation: auto;
+  }
+
+  @keyframes vt-fade-out {
+    to {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
+  @keyframes vt-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  ::view-transition-old(root) {
+    animation: 180ms ease-in both vt-fade-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 260ms cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-in;
+  }
+
+  /* Tactile button/link micro-feedback */
+  :where(button, a[class*="rounded-"]) {
+    transition:
+      transform 160ms ease-out,
+      box-shadow 180ms ease-out,
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 160ms ease;
+  }
+
+  :where(button, a[class*="rounded-"]):active {
+    transform: scale(0.985);
+  }
+
+  /* Spring-based Appearance Studio Popover reveal */
+  @keyframes popover-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes popover-grow {
+    from {
+      scale: 0.92;
+    }
+  }
+
+  .AppearancePopover {
+    transform-origin: top right;
+  }
+
+  .AppearancePopover:is(:popover-open, .\:popover-open) {
+    animation:
+      popover-grow 260ms ease-out both,
+      popover-fade-in 150ms ease-out both;
+    animation-timing-function:
+      linear(0, 0.48 15%, 1.07 38%, 0.97 60%, 1.01 80%, 1),
+      ease-out;
+  }
+
+  /* Beacon ring around live experience badge dot */
+  @keyframes live-beacon {
+    0% {
+      transform: scale(1);
+      opacity: 0.65;
+    }
+    70%,
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
+  .LivePulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: var(--accent);
+    animation: live-beacon 2.6s ease-out infinite;
+  }
+
+  /* Quick staggered hero entrance (fast & settles completely) */
+  @keyframes hero-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-stagger {
+    animation: hero-enter 400ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--stagger, 0) * 55ms);
+  }
+
+  /* One-time below-the-fold scroll reveals (default visible unless .reveal-pending applied) */
+  [data-reveal].reveal-pending {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  [data-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Gentle breathable elevation when hovering cards */
+  .card-sheen:hover {
+    box-shadow: 0 14px 36px -18px color-mix(in oklab, var(--accent) 24%, transparent);
+  }
+
+  /* Compositor-only progress/metric bar grow */
+  .bar-fill-animate {
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .is-revealed .bar-fill-animate,
+  [data-revealed="true"] .bar-fill-animate {
+    transform: scaleX(1);
+  }
+
+  /* Living architecture & telemetry SVG flows */
+  @keyframes svg-dash-flow {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+
+  .svg-flow-dash {
+    stroke-dasharray: 5 5;
+    animation: svg-dash-flow 1.8s linear infinite;
+  }
+
+  [data-arch-edge].is-active-edge path[data-edge-line] {
+    stroke-dasharray: 7 5;
+    animation: svg-dash-flow 1.15s linear infinite;
+  }
+
+  @keyframes svg-halo-breathe {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.22;
+    }
+    50% {
+      transform: scale(1.22);
+      opacity: 0.42;
+    }
+  }
+
+  .svg-node-beacon {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: svg-halo-breathe 2.4s ease-in-out infinite;
+  }
+
+  /* Ambient calm background motion (active layer only) */
+  @keyframes aurora-orbit-a {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(7vw, 4vh, 0) scale(1.08);
+    }
+  }
+
+  @keyframes aurora-orbit-b {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(-8vw, -5vh, 0) scale(1.12);
+    }
+  }
+
+  @keyframes aurora-orbit-c {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(4vw, -6vh, 0) scale(0.95);
+    }
+  }
+
+  @keyframes contour-sway-a {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(-2.5%, 10px, 0);
+    }
+  }
+
+  @keyframes contour-sway-b {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(2.5%, -8px, 0);
+    }
+  }
+
+  @keyframes nodes-float-a {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(18px, -14px, 0);
+    }
+  }
+
+  @keyframes nodes-float-b {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(-20px, 16px, 0);
+    }
+  }
+
+  @keyframes slow-spin-cw {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes slow-spin-ccw {
+    from {
+      transform: rotate(360deg);
+    }
+    to {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes blueprint-drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(24px, 16px, 0);
+    }
+  }
+
+  /* Theme-signature & manual ambient animations */
+  :root[data-ambient="aurora"] .AuroraOrb--one,
+  :root[data-ambient="auto"][data-style="retro"] .AuroraOrb--one {
+    animation: aurora-orbit-a 26s ease-in-out infinite;
+  }
+
+  :root[data-ambient="aurora"] .AuroraOrb--two,
+  :root[data-ambient="auto"][data-style="retro"] .AuroraOrb--two {
+    animation: aurora-orbit-b 34s ease-in-out infinite;
+  }
+
+  :root[data-ambient="aurora"] .AuroraOrb--three,
+  :root[data-ambient="auto"][data-style="retro"] .AuroraOrb--three {
+    animation: aurora-orbit-c 29s ease-in-out infinite;
+  }
+
+  :root[data-ambient="aurora"] .RetroRingsSvg,
+  :root[data-ambient="auto"][data-style="retro"] .RetroRingsSvg {
+    animation: slow-spin-cw 85s linear infinite;
+  }
+
+  :root[data-ambient="contours"] .ContourSvg--back,
+  :root[data-ambient="auto"][data-style="vintage"] .ContourSvg--back {
+    animation: contour-sway-a 28s ease-in-out infinite;
+  }
+
+  :root[data-ambient="contours"] .ContourSvg--mid,
+  :root[data-ambient="auto"][data-style="vintage"] .ContourSvg--mid {
+    animation: contour-sway-b 22s ease-in-out infinite;
+  }
+
+  :root[data-ambient="contours"] .ContourSvg--top,
+  :root[data-ambient="auto"][data-style="vintage"] .ContourSvg--top {
+    animation: contour-sway-a 36s ease-in-out infinite;
+  }
+
+  :root[data-ambient="contours"] .VintageAstrolabe,
+  :root[data-ambient="auto"][data-style="vintage"] .VintageAstrolabe {
+    animation: slow-spin-ccw 95s linear infinite;
+  }
+
+  :root[data-ambient="nodes"] .NodesCluster--a,
+  :root[data-ambient="auto"][data-style="classic"] .NodesCluster--a {
+    animation: nodes-float-a 20s ease-in-out infinite;
+  }
+
+  :root[data-ambient="nodes"] .NodesCluster--b,
+  :root[data-ambient="auto"][data-style="classic"] .NodesCluster--b {
+    animation: nodes-float-b 26s ease-in-out infinite;
+  }
+
+  :root[data-ambient="nodes"] .ClassicDraftingGrid,
+  :root[data-ambient="auto"][data-style="classic"] .ClassicDraftingGrid {
+    animation: blueprint-drift 30s ease-in-out infinite;
+  }
+}
+
+/* Fixed Ambient Canvas & Layer Visibility */
+.AmbientCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.AmbientLayer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 480ms ease, visibility 480ms ease;
+}
+
+:root[data-ambient="aurora"] .AmbientLayer--aurora,
+:root[data-ambient="auto"][data-style="retro"] .AmbientLayer--aurora,
+:root[data-ambient="contours"] .AmbientLayer--contours,
+:root[data-ambient="auto"][data-style="vintage"] .AmbientLayer--contours,
+:root[data-ambient="nodes"] .AmbientLayer--nodes,
+:root[data-ambient="auto"][data-style="classic"] .AmbientLayer--nodes {
+  opacity: 1;
+  visibility: visible;
+}
+
+:root[data-ambient="off"] .AmbientCanvas {
+  display: none;
+}
+
+.RetroRingsSvg {
+  position: absolute;
+  right: -14rem;
+  bottom: -14rem;
+  width: min(76vw, 760px);
+  height: min(76vw, 760px);
+  transform-origin: center;
+}
+
+.VintageAstrolabe {
+  position: absolute;
+  top: 4.5rem;
+  right: 4%;
+  width: min(36vw, 320px);
+  height: min(36vw, 320px);
+  transform-origin: center;
+}
+
+.ClassicDraftingGrid {
+  position: absolute;
+  inset: -48px;
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 65% 35%, #000 10%, transparent 80%);
+  opacity: 0.55;
+}
+
+.AuroraOrb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(78px);
+  will-change: transform;
+}
+
+.AuroraOrb--one {
+  top: -12%;
+  left: -8%;
+  width: min(56vw, 680px);
+  height: min(56vw, 680px);
+  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 22%, transparent) 0%, transparent 70%);
+}
+
+.AuroraOrb--two {
+  bottom: -16%;
+  right: -10%;
+  width: min(62vw, 760px);
+  height: min(62vw, 760px);
+  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 16%, var(--surface-muted)) 0%, transparent 72%);
+}
+
+.AuroraOrb--three {
+  top: 38%;
+  left: 48%;
+  width: min(44vw, 520px);
+  height: min(44vw, 520px);
+  background: radial-gradient(circle, color-mix(in oklab, var(--text-muted) 11%, transparent) 0%, transparent 72%);
+}
+
+:root[data-mode="dark"] .AuroraOrb--one {
+  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 26%, transparent) 0%, transparent 72%);
+}
+
+.ContourSvg {
+  position: absolute;
+  inset: 0;
+  width: 108%;
+  height: 100%;
+  left: -4%;
+}
+
+.NodesSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }

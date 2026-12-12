@@ -10,7 +10,7 @@ const { kind } = Astro.props;
   {kind === 'projects' && (
     <svg viewBox="0 0 380 220" class="h-auto w-full" role="img" aria-label="Systems and studio architecture visual">
       <rect width="380" height="220" rx="14" fill="var(--bg)" />
-      <g stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4">
+      <g stroke="var(--border)" stroke-width="1.5" class="svg-flow-dash">
         <line x1="78" y1="62" x2="190" y2="110" />
         <line x1="78" y1="158" x2="190" y2="110" />
         <line x1="190" y1="110" x2="302" y2="62" />
@@ -48,7 +48,7 @@ const { kind } = Astro.props;
   {kind === 'education' && (
     <svg viewBox="0 0 380 220" class="h-auto w-full" role="img" aria-label="Academic curriculum progression visual">
       <rect width="380" height="220" rx="14" fill="var(--bg)" />
-      <line x1="48" y1="168" x2="332" y2="54" stroke="var(--accent)" stroke-width="3" stroke-dasharray="6 4" />
+      <line x1="48" y1="168" x2="332" y2="54" stroke="var(--accent)" stroke-width="3" class="svg-flow-dash" />
       {[
         { x: 52, y: 166, t: 'Foundation' },
         { x: 145, y: 128, t: 'Studio' },
@@ -56,6 +56,7 @@ const { kind } = Astro.props;
         { x: 328, y: 54, t: 'Capstone' },
       ].map((n, i) => (
         <g>
+          {i === 3 && <circle cx={n.x} cy={n.y} r="18" fill="var(--accent)" class="svg-node-beacon" />}
           <circle cx={n.x} cy={n.y} r="14" fill={i === 3 ? 'var(--accent)' : 'var(--surface)'} stroke="var(--accent)" stroke-width="2.5" />
           <text x={n.x} y={n.y + 28} text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text)">{n.t}</text>
         </g>

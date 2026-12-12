@@ -89,7 +89,7 @@ const colors = ['bg-amber-600', 'bg-sky-600', 'bg-emerald-600', 'bg-violet-600']
 
   <!-- Focus Distribution Visual -->
   {focusDistribution.length > 0 && (
-    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 lg:col-span-4">
+    <section data-reveal class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 lg:col-span-4">
       <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
         Effort Allocation
       </p>
@@ -101,7 +101,7 @@ const colors = ['bg-amber-600', 'bg-sky-600', 'bg-emerald-600', 'bg-violet-600']
         {focusDistribution.map((item, idx) => (
           <div
             style={`width: ${item.percent}%`}
-            class={`${colors[idx % colors.length]} h-full`}
+            class={`${colors[idx % colors.length]} bar-fill-animate h-full`}
             title={`${item.label}: ${item.percent}%`}
           ></div>
         ))}

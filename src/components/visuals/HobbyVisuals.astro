@@ -138,6 +138,7 @@ const cycleArea =
                 stroke="var(--accent)"
                 stroke-width="2.5"
                 data-radar-dot
+                class="transition-all duration-200"
               />
               <text
                 x={p.lx}
@@ -227,6 +228,7 @@ const cycleArea =
                 stroke="var(--accent)"
                 stroke-width="2.5"
                 data-cycle-dot
+                class={idx === 0 ? 'svg-node-beacon transition-all duration-200' : 'transition-all duration-200'}
               />
               <text x={pt.x} y={pt.y - 14} text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">
                 {pt.duration}
@@ -313,7 +315,10 @@ const cycleArea =
         const active = i === idx;
         n.setAttribute('aria-pressed', active ? 'true' : 'false');
         const dot = n.querySelector<SVGCircleElement>('[data-cycle-dot]');
-        if (dot) dot.setAttribute('fill', active ? 'var(--accent)' : 'var(--surface)');
+        if (dot) {
+          dot.setAttribute('fill', active ? 'var(--accent)' : 'var(--surface)');
+          dot.classList.toggle('svg-node-beacon', active);
+        }
       });
       pills.forEach((p, i) => p.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
       const node = nodes[idx];

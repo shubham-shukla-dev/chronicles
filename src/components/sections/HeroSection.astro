@@ -33,23 +33,26 @@ const chapters = [
 ];
 ---
 
-<section class="relative overflow-hidden border-b border-[var(--border)] bg-[var(--bg)]">
-  <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
+<section class="relative overflow-hidden border-b border-[var(--border)] bg-transparent">
+  <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-14 lg:py-24">
     <div class="lg:col-span-7">
       <!-- Experience Badge -->
-      <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium tracking-wide text-[var(--text-muted)]">
-        <span class="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+      <div
+        class="hero-stagger inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium tracking-wide text-[var(--text-muted)]"
+        style="--stagger: 0;"
+      >
+        <span class="LivePulse h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
         <span class="font-semibold text-[var(--text)]">2.5+ Years Full-Time Experience</span>
         <span aria-hidden="true" class="text-[var(--border)]">|</span>
         <span>6 Months Internship</span>
       </div>
 
       <!-- Name & Title -->
-      <h1 class="fluid-hero-title mt-5 font-display font-semibold text-[var(--text)]">
+      <h1 class="hero-stagger fluid-hero-title mt-5 font-display font-semibold text-[var(--text)]" style="--stagger: 1;">
         Shubham Shukla
       </h1>
 
-      <p class="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-base font-medium text-[var(--accent)] sm:text-lg">
+      <p class="hero-stagger mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-base font-medium text-[var(--accent)] sm:text-lg" style="--stagger: 1;">
         <span>Software Engineer</span>
         <span aria-hidden="true" class="text-[var(--text-muted)]">·</span>
         <span class="text-[var(--text)]">
@@ -59,7 +62,7 @@ const chapters = [
       </p>
 
       <!-- Hero Bio -->
-      <div class="mt-5 max-w-2xl space-y-3 text-base leading-relaxed text-[var(--text-muted)] sm:text-[1.05rem]">
+      <div class="hero-stagger mt-5 max-w-2xl space-y-3 text-base leading-relaxed text-[var(--text-muted)] sm:text-[1.05rem]" style="--stagger: 2;">
         <p>
           Always a learner at heart, I thrive on tackling problems that come my way—solving them in my own way through clear thinking and continuous self-improvement.
         </p>
@@ -69,7 +72,7 @@ const chapters = [
       </div>
 
       <!-- Core Philosophy & Guiding Aim -->
-      <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div class="hero-stagger mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2" style="--stagger: 3;">
         <blockquote class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 border-l-4 border-l-[var(--accent)]">
           <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
             Core Philosophy
@@ -90,11 +93,12 @@ const chapters = [
       </div>
 
       <!-- Chronicle Quick-Jump Cards -->
-      <nav aria-label="Chronicle sections" class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <nav aria-label="Chronicle sections" class="hero-stagger mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4" style="--stagger: 4;">
         {chapters.map((item) => (
           <a
             href={item.href}
-            class="group flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            data-sheen
+            class="card-sheen group flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             <span class="flex items-center justify-between gap-1 font-display text-lg font-semibold text-[var(--text)] group-hover:text-[var(--accent)]">
               <span>{item.title}</span>
@@ -169,8 +173,8 @@ const chapters = [
     </div>
 
     <!-- Artistic Framed Portrait -->
-    <div class="lg:col-span-5">
-      <div class="relative mx-auto max-w-md rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm">
+    <div class="hero-stagger lg:col-span-5" style="--stagger: 3;">
+      <div data-sheen class="card-sheen relative mx-auto max-w-md rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm">
         <div class="aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[var(--surface-muted)]">
           {portrait ? (
             <Image

@@ -31,6 +31,8 @@ const medHardPct = ((medHardCount / total) * 100).toFixed(1);
 ---
 
 <div
+  data-reveal
+  data-dsa-spotlight
   class="mb-8 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8"
   aria-labelledby="gfg-dsa-heading"
 >
@@ -70,7 +72,7 @@ const medHardPct = ((medHardCount / total) * 100).toFixed(1);
             stroke="var(--border)"
             stroke-width="16"
           />
-          {segments.map((seg) => (
+          {segments.map((seg, idx) => (
             <circle
               cx="70"
               cy="70"
@@ -80,6 +82,8 @@ const medHardPct = ((medHardCount / total) * 100).toFixed(1);
               stroke-width="16"
               stroke-dasharray={`${seg.dash} ${seg.gap}`}
               stroke-dashoffset={seg.offset}
+              data-dsa-arc={idx}
+              class="transition-all duration-300"
             />
           ))}
         </svg>
@@ -107,14 +111,19 @@ const medHardPct = ((medHardCount / total) * 100).toFixed(1);
         {segments.map((seg) => (
           <div
             style={`width: ${seg.pct}%; background-color: ${seg.color};`}
+            class="bar-fill-animate"
             title={`${seg.label}: ${seg.count} (${seg.pct}%)`}
           ></div>
         ))}
       </div>
 
       <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {segments.map((seg) => (
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3.5">
+        {segments.map((seg, idx) => (
+          <div
+            data-dsa-bucket={idx}
+            tabindex="0"
+            class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          >
             <div class="flex items-center justify-between gap-2">
               <span class="inline-flex items-center gap-2 text-xs font-semibold text-[var(--text)]">
                 <span class="h-2.5 w-2.5 rounded-full" style={`background:${seg.color}`} aria-hidden="true"></span>
@@ -130,3 +139,25 @@ const medHardPct = ((medHardCount / total) * 100).toFixed(1);
     </div>
   </div>
 </div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dsa-spotlight]').forEach((box) => {
+    const arcs = Array.from(box.querySelectorAll<SVGCircleElement>('[data-dsa-arc]'));
+    const buckets = Array.from(box.querySelectorAll<HTMLElement>('[data-dsa-bucket]'));
+
+    const highlight = (activeIdx: number | null) => {
+      arcs.forEach((arc, idx) => {
+        const isTarget = activeIdx === null || idx === activeIdx;
+        arc.style.opacity = isTarget ? '1' : '0.28';
+        arc.setAttribute('stroke-width', activeIdx === idx ? '20' : '16');
+      });
+    };
+
+    buckets.forEach((card, idx) => {
+      card.addEventListener('pointerenter', () => highlight(idx));
+      card.addEventListener('pointerleave', () => highlight(null));
+      card.addEventListener('focus', () => highlight(idx));
+      card.addEventListener('blur', () => highlight(null));
+    });
+  });
+</script>

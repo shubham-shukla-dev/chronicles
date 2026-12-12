@@ -88,7 +88,7 @@ const pillars = [
 ];
 ---
 
-<section id="explore" class="scroll-mt-20 py-14 sm:py-20">
+<section id="explore" class="scroll-mt-20 py-16 sm:py-24">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <SectionHeader
       eyebrow="Stepwise Chronicle Map"
@@ -96,9 +96,13 @@ const pillars = [
       subtitle="Select any summary card below to open that section's hero hub, then pick any individual title to inspect its full interactive architecture, graphs, and visuals."
     />
 
-    <div class="space-y-8">
+    <div class="space-y-10">
       {pillars.map((pillar) => (
-        <article class="group overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] transition-all duration-200 hover:border-[var(--accent)]">
+        <article
+          data-reveal
+          data-sheen
+          class="card-sheen group overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
+        >
           <a
             href={pillar.href}
             class="grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"

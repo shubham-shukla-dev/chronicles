@@ -1,0 +1,107 @@
+---
+// Fixed, pointer-transparent serene ambient backdrop.
+// Automatically adapts to active theme when html[data-ambient="auto"],
+// or renders an explicit user-selected layer (aurora | contours | nodes | off).
+---
+
+<div class="AmbientCanvas" aria-hidden="true">
+  <!-- RETRO SIGNATURE: Warm Sun Drift + Concentric Vinyl Arcs -->
+  <div class="AmbientLayer AmbientLayer--aurora">
+    <div class="AuroraOrb AuroraOrb--one"></div>
+    <div class="AuroraOrb AuroraOrb--two"></div>
+    <div class="AuroraOrb AuroraOrb--three"></div>
+    <svg viewBox="0 0 900 900" class="RetroRingsSvg">
+      <g fill="none" stroke="var(--accent)" stroke-linecap="round">
+        <circle cx="450" cy="450" r="160" stroke-opacity="0.14" stroke-width="1.2" stroke-dasharray="14 10" />
+        <circle cx="450" cy="450" r="245" stroke-opacity="0.11" stroke-width="1" />
+        <circle cx="450" cy="450" r="335" stroke-opacity="0.09" stroke-width="1.2" stroke-dasharray="28 16" />
+        <circle cx="450" cy="450" r="420" stroke-opacity="0.07" stroke-width="1" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- VINTAGE SIGNATURE: Himalayan Contours + Archival Compass Rose -->
+  <div class="AmbientLayer AmbientLayer--contours">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="none" class="ContourSvg ContourSvg--back">
+      <path
+        d="M -120 620 C 180 510, 410 690, 720 570 C 1020 455, 1250 630, 1560 530 L 1560 960 L -120 960 Z"
+        fill="var(--accent)"
+        fill-opacity="0.055"
+        stroke="var(--accent)"
+        stroke-opacity="0.18"
+        stroke-width="1.5"
+      />
+    </svg>
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="none" class="ContourSvg ContourSvg--mid">
+      <path
+        d="M -140 695 C 210 595, 490 745, 810 645 C 1100 555, 1310 680, 1580 610"
+        fill="none"
+        stroke="var(--accent)"
+        stroke-opacity="0.22"
+        stroke-width="1.4"
+        stroke-dasharray="6 8"
+      />
+      <path
+        d="M -140 760 C 260 680, 560 810, 890 715 C 1160 640, 1340 755, 1580 695"
+        fill="none"
+        stroke="var(--text-muted)"
+        stroke-opacity="0.2"
+        stroke-width="1.2"
+      />
+    </svg>
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="none" class="ContourSvg ContourSvg--top">
+      <path
+        d="M -120 200 C 240 120, 520 270, 860 165 C 1140 80, 1340 215, 1560 150"
+        fill="none"
+        stroke="var(--accent)"
+        stroke-opacity="0.14"
+        stroke-width="1.2"
+      />
+    </svg>
+    <svg viewBox="0 0 360 360" class="VintageAstrolabe">
+      <g fill="none" stroke="var(--accent)" stroke-opacity="0.16" stroke-width="1.1">
+        <circle cx="180" cy="180" r="140" />
+        <circle cx="180" cy="180" r="102" stroke-dasharray="4 6" />
+        <line x1="180" y1="20" x2="180" y2="340" />
+        <line x1="20" y1="180" x2="340" y2="180" />
+        <polygon points="180,62 198,180 180,298 162,180" stroke-opacity="0.12" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- CLASSIC SIGNATURE: Architectural Drafting Grid + Quiet Graph Constellation -->
+  <div class="AmbientLayer AmbientLayer--nodes">
+    <div class="ClassicDraftingGrid"></div>
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="NodesSvg">
+      <g class="NodesCluster NodesCluster--a" stroke="var(--accent)" stroke-opacity="0.22" stroke-width="1.2" fill="none">
+        <line x1="160" y1="180" x2="340" y2="270" />
+        <line x1="340" y1="270" x2="250" y2="470" />
+        <line x1="340" y1="270" x2="540" y2="190" />
+        <line x1="540" y1="190" x2="710" y2="330" />
+        <line x1="250" y1="470" x2="480" y2="590" />
+        <line x1="480" y1="590" x2="710" y2="330" />
+        <circle cx="160" cy="180" r="4" fill="var(--accent)" fill-opacity="0.35" />
+        <circle cx="340" cy="270" r="5" fill="var(--accent)" fill-opacity="0.45" />
+        <circle cx="250" cy="470" r="3.5" fill="var(--accent)" fill-opacity="0.3" />
+        <circle cx="540" cy="190" r="4" fill="var(--accent)" fill-opacity="0.35" />
+        <circle cx="480" cy="590" r="4.5" fill="var(--accent)" fill-opacity="0.35" />
+        <circle cx="710" cy="330" r="3.5" fill="var(--accent)" fill-opacity="0.3" />
+      </g>
+
+      <g class="NodesCluster NodesCluster--b" stroke="var(--text-muted)" stroke-opacity="0.22" stroke-width="1.2" fill="none">
+        <line x1="880" y1="160" x2="1080" y2="240" />
+        <line x1="1080" y1="240" x2="1270" y2="155" />
+        <line x1="1080" y1="240" x2="990" y2="480" />
+        <line x1="990" y1="480" x2="1220" y2="580" />
+        <line x1="1220" y1="580" x2="1320" y2="390" />
+        <line x1="1270" y1="155" x2="1320" y2="390" />
+        <circle cx="880" cy="160" r="3.5" fill="var(--text-muted)" fill-opacity="0.35" />
+        <circle cx="1080" cy="240" r="5" fill="var(--accent)" fill-opacity="0.42" />
+        <circle cx="1270" cy="155" r="4" fill="var(--text-muted)" fill-opacity="0.35" />
+        <circle cx="990" cy="480" r="4" fill="var(--accent)" fill-opacity="0.32" />
+        <circle cx="1220" cy="580" r="4.5" fill="var(--text-muted)" fill-opacity="0.35" />
+        <circle cx="1320" cy="390" r="3.5" fill="var(--accent)" fill-opacity="0.35" />
+      </g>
+    </svg>
+  </div>
+</div>
