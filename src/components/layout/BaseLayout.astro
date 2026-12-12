@@ -30,11 +30,11 @@ const ogImageUrl = ogPortrait
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="light" data-style="retro">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={`${baseUrl}favicon.svg`} />
@@ -47,9 +47,19 @@ const ogImageUrl = ogPortrait
     <script is:inline>
       (() => {
         try {
-          const saved = localStorage.getItem('chronicle-theme');
-          if (saved === 'light' || saved === 'dark') {
-            document.documentElement.dataset.theme = saved;
+          const validModes = ['light', 'dark', 'comfort'];
+          const validStyles = ['retro', 'vintage', 'classic'];
+          const legacyMode = localStorage.getItem('chronicle-theme');
+          const savedMode = localStorage.getItem('chronicle-mode') || legacyMode;
+          const savedStyle = localStorage.getItem('chronicle-style');
+          const mode = validModes.includes(savedMode) ? savedMode : 'light';
+          const style = validStyles.includes(savedStyle) ? savedStyle : 'retro';
+          const root = document.documentElement;
+          root.dataset.mode = mode;
+          root.dataset.style = style;
+          const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+          if (schemeMeta) {
+            schemeMeta.setAttribute('content', mode === 'dark' ? 'dark' : 'light');
           }
         } catch {
           // Ignore storage errors in restricted contexts
