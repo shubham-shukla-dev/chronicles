@@ -24,7 +24,7 @@ const { title, selectionFunnel, evaluationPillars } = Astro.props;
 <div class="grid grid-cols-1 gap-6 lg:grid-cols-2" data-ach-visuals>
   <!-- Interactive Selection Funnel -->
   {selectionFunnel.length > 0 && (
-    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6" data-funnel-box>
+    <section data-reveal class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6" data-funnel-box>
       <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
         Qualification Funnel
       </p>
@@ -53,7 +53,7 @@ const { title, selectionFunnel, evaluationPillars } = Astro.props;
             <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[var(--surface-muted)]">
               <div
                 style={`width: ${item.ratio}%`}
-                class="h-full rounded-full bg-[var(--accent)]"
+                class="bar-fill-animate h-full rounded-full bg-[var(--accent)]"
               ></div>
             </div>
           </button>
@@ -78,7 +78,7 @@ const { title, selectionFunnel, evaluationPillars } = Astro.props;
 
   <!-- Evaluation Pillars -->
   {evaluationPillars.length > 0 && (
-    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+    <section data-reveal class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
       <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
         Jury &amp; Rubric
       </p>
@@ -97,7 +97,7 @@ const { title, selectionFunnel, evaluationPillars } = Astro.props;
               <span class="text-[var(--accent)]">{pillar.score}%</span>
             </div>
             <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-[var(--surface-muted)]">
-              <div style={`width: ${pillar.score}%`} class="h-full rounded-full bg-[var(--accent)]"></div>
+              <div style={`width: ${pillar.score}%`} class="bar-fill-animate h-full rounded-full bg-[var(--accent)]"></div>
             </div>
             <p class="mt-2 text-xs text-[var(--text-muted)]">{pillar.note}</p>
           </li>

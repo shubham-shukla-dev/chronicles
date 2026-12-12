@@ -83,8 +83,10 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
         return (
           <article
             data-ach-card
+            data-reveal
+            data-sheen
             data-category={entry.data.category}
-            class="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-transform duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
+            class="card-sheen group flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
           >
             <a
               href={`${baseUrl}achievements/${entry.slug}`}

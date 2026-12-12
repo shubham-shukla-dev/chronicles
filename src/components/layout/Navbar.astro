@@ -27,21 +27,29 @@ const styleOptions = [
   {
     id: 'retro',
     label: 'Retro',
-    desc: 'Warm Press & Amber · Default',
+    desc: 'Warm Press · Sun Drift & Vinyl Arcs',
     swatches: ['#faf7f0', '#b44a0c', '#12100e'],
   },
   {
     id: 'vintage',
     label: 'Vintage',
-    desc: 'Archival Serif & Parchment',
+    desc: 'Archival Serif · Ridges & Compass',
     swatches: ['#f6eedc', '#8c2f39', '#27634d'],
   },
   {
     id: 'classic',
     label: 'Classic',
-    desc: 'Old-School Broadsheet & Mono',
+    desc: 'Broadsheet Mono · Grid & Quiet Graph',
     swatches: ['#f3f5f8', '#1d4ed8', '#38bdf8'],
   },
+] as const;
+
+const ambientOptions = [
+  { id: 'auto', label: 'Theme Signature', hint: 'Unique motion per theme' },
+  { id: 'aurora', label: 'Warm Drift', hint: 'Sun aura & vinyl rings' },
+  { id: 'contours', label: 'Himalayan Ridges', hint: 'Elevation lines & compass' },
+  { id: 'nodes', label: 'Quiet Graph', hint: 'Drafting grid & vertices' },
+  { id: 'off', label: 'Still Paper', hint: 'Zero background motion' },
 ] as const;
 ---
 
@@ -189,6 +197,26 @@ const styleOptions = [
             ))}
           </div>
         </div>
+
+        <!-- Ambient Background Selector -->
+        <div class="mt-4">
+          <p class="text-xs font-semibold text-[var(--text)]" id="ambient-group-label">
+            3. Calm Background
+          </p>
+          <div role="group" aria-labelledby="ambient-group-label" class="mt-2 grid grid-cols-2 gap-2">
+            {ambientOptions.map((a) => (
+              <button
+                type="button"
+                data-ambient-btn={a.id}
+                aria-pressed={a.id === 'auto' ? 'true' : 'false'}
+                class={`${a.id === 'auto' ? 'col-span-2 ' : ''}flex min-h-11 flex-col items-start justify-center rounded-xl border border-[var(--border)] bg-[var(--bg)] px-2.5 py-2 text-left transition-colors hover:border-[var(--accent)] aria-[pressed=true]:border-[var(--accent)] aria-[pressed=true]:bg-[var(--surface-muted)] aria-[pressed=true]:ring-1 aria-[pressed=true]:ring-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]`}
+              >
+                <span class="text-xs font-semibold text-[var(--text)]">{a.label}</span>
+                <span class="mt-0.5 text-[10px] leading-tight text-[var(--text-muted)]">{a.hint}</span>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
       <button
@@ -205,6 +233,7 @@ const styleOptions = [
       </button>
     </div>
   </div>
+  <div class="ScrollProgress" aria-hidden="true"></div>
 </header>
 
 <dialog class="Drawer" id="mobile-nav-drawer" aria-label="Navigation drawer">
@@ -327,11 +356,13 @@ const styleOptions = [
     });
   }
 
-  // Dual-axis Mode (light | dark | comfort) x Theme (retro | vintage | classic) controller
+  // Dual-axis Mode (light | dark | comfort) x Theme (retro | vintage | classic) + Calm Ambient controller
   const VALID_MODES = ['light', 'dark', 'comfort'] as const;
   const VALID_STYLES = ['retro', 'vintage', 'classic'] as const;
+  const VALID_AMBIENTS = ['auto', 'aurora', 'contours', 'nodes', 'off'] as const;
   type Mode = (typeof VALID_MODES)[number];
   type Style = (typeof VALID_STYLES)[number];
+  type Ambient = (typeof VALID_AMBIENTS)[number];
 
   const MODE_LABELS: Record<Mode, string> = {
     light: 'Light',
@@ -347,20 +378,24 @@ const styleOptions = [
   const summaryEls = document.querySelectorAll<HTMLElement>('[data-appearance-summary]');
   const modeBtns = document.querySelectorAll<HTMLButtonElement>('[data-mode-btn]');
   const styleBtns = document.querySelectorAll<HTMLButtonElement>('[data-style-btn]');
+  const ambientBtns = document.querySelectorAll<HTMLButtonElement>('[data-ambient-btn]');
   const resetBtns = document.querySelectorAll<HTMLButtonElement>('[data-appearance-reset]');
   const schemeMeta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
 
-  const readCurrentState = (): { mode: Mode; style: Style } => {
+  const readCurrentState = (): { mode: Mode; style: Style; ambient: Ambient } => {
     const rawMode = document.documentElement.dataset.mode;
     const rawStyle = document.documentElement.dataset.style;
+    const rawAmbient = document.documentElement.dataset.ambient;
     const mode = VALID_MODES.includes(rawMode as Mode) ? (rawMode as Mode) : 'light';
     const style = VALID_STYLES.includes(rawStyle as Style) ? (rawStyle as Style) : 'retro';
-    return { mode, style };
+    const ambient = VALID_AMBIENTS.includes(rawAmbient as Ambient) ? (rawAmbient as Ambient) : 'auto';
+    return { mode, style, ambient };
   };
 
-  const applyState = (mode: Mode, style: Style, persist = true) => {
+  const applyState = (mode: Mode, style: Style, ambient: Ambient, persist = true) => {
     document.documentElement.dataset.mode = mode;
     document.documentElement.dataset.style = style;
+    document.documentElement.dataset.ambient = ambient;
     if (schemeMeta) {
       schemeMeta.setAttribute('content', mode === 'dark' ? 'dark' : 'light');
     }
@@ -369,6 +404,7 @@ const styleOptions = [
       try {
         localStorage.setItem('chronicle-mode', mode);
         localStorage.setItem('chronicle-style', style);
+        localStorage.setItem('chronicle-ambient', ambient);
         localStorage.removeItem('chronicle-theme');
       } catch {
         // Ignore storage errors
@@ -386,20 +422,23 @@ const styleOptions = [
     styleBtns.forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.dataset.styleBtn === style ? 'true' : 'false');
     });
+    ambientBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.ambientBtn === ambient ? 'true' : 'false');
+    });
     resetBtns.forEach((btn) => {
-      btn.hidden = mode === 'light' && style === 'retro';
+      btn.hidden = mode === 'light' && style === 'retro' && ambient === 'auto';
     });
   };
 
   const initial = readCurrentState();
-  applyState(initial.mode, initial.style, false);
+  applyState(initial.mode, initial.style, initial.ambient, false);
 
   modeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const nextMode = btn.dataset.modeBtn as Mode | undefined;
       if (!nextMode || !VALID_MODES.includes(nextMode)) return;
-      const { style } = readCurrentState();
-      applyState(nextMode, style);
+      const { style, ambient } = readCurrentState();
+      applyState(nextMode, style, ambient);
     });
   });
 
@@ -407,25 +446,40 @@ const styleOptions = [
     btn.addEventListener('click', () => {
       const nextStyle = btn.dataset.styleBtn as Style | undefined;
       if (!nextStyle || !VALID_STYLES.includes(nextStyle)) return;
-      const { mode } = readCurrentState();
-      applyState(mode, nextStyle);
+      const { mode, ambient } = readCurrentState();
+      applyState(mode, nextStyle, ambient);
+    });
+  });
+
+  ambientBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextAmbient = btn.dataset.ambientBtn as Ambient | undefined;
+      if (!nextAmbient || !VALID_AMBIENTS.includes(nextAmbient)) return;
+      const { mode, style } = readCurrentState();
+      applyState(mode, style, nextAmbient);
     });
   });
 
   resetBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      applyState('light', 'retro');
+      applyState('light', 'retro', 'auto');
     });
   });
 
   // Cross-tab synchronization
   window.addEventListener('storage', (event) => {
-    if (event.key === 'chronicle-mode' || event.key === 'chronicle-style') {
+    if (
+      event.key === 'chronicle-mode' ||
+      event.key === 'chronicle-style' ||
+      event.key === 'chronicle-ambient'
+    ) {
       const savedMode = localStorage.getItem('chronicle-mode');
       const savedStyle = localStorage.getItem('chronicle-style');
+      const savedAmbient = localStorage.getItem('chronicle-ambient');
       const mode = VALID_MODES.includes(savedMode as Mode) ? (savedMode as Mode) : 'light';
       const style = VALID_STYLES.includes(savedStyle as Style) ? (savedStyle as Style) : 'retro';
-      applyState(mode, style, false);
+      const ambient = VALID_AMBIENTS.includes(savedAmbient as Ambient) ? (savedAmbient as Ambient) : 'auto';
+      applyState(mode, style, ambient, false);
     }
   });
 
