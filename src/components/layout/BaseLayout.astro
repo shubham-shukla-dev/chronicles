@@ -31,7 +31,7 @@ const ogImageUrl = ogPortrait
 ---
 
 <!doctype html>
-<html lang="en" data-mode="light" data-style="retro" data-ambient="auto">
+<html lang="en" data-mode="comfort" data-style="retro" data-ambient="leaves">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -50,14 +50,20 @@ const ogImageUrl = ogPortrait
         try {
           const validModes = ['light', 'dark', 'comfort'];
           const validStyles = ['retro', 'vintage', 'classic'];
-          const validAmbients = ['auto', 'aurora', 'contours', 'nodes', 'off'];
-          const legacyMode = localStorage.getItem('chronicle-theme');
-          const savedMode = localStorage.getItem('chronicle-mode') || legacyMode;
+          const validAmbients = ['auto', 'leaves', 'river', 'mountains', 'flute', 'children', 'off'];
+          if (!localStorage.getItem('chronicle-defaults-v2')) {
+            localStorage.removeItem('chronicle-mode');
+            localStorage.removeItem('chronicle-style');
+            localStorage.removeItem('chronicle-ambient');
+            localStorage.removeItem('chronicle-theme');
+            localStorage.setItem('chronicle-defaults-v2', '1');
+          }
+          const savedMode = localStorage.getItem('chronicle-mode');
           const savedStyle = localStorage.getItem('chronicle-style');
           const savedAmbient = localStorage.getItem('chronicle-ambient');
-          const mode = validModes.includes(savedMode) ? savedMode : 'light';
+          const mode = validModes.includes(savedMode) ? savedMode : 'comfort';
           const style = validStyles.includes(savedStyle) ? savedStyle : 'retro';
-          const ambient = validAmbients.includes(savedAmbient) ? savedAmbient : 'auto';
+          const ambient = validAmbients.includes(savedAmbient) ? savedAmbient : 'leaves';
           const root = document.documentElement;
           root.dataset.mode = mode;
           root.dataset.style = style;
