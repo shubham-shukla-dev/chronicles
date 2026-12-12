@@ -2,22 +2,22 @@
 
 /*
   Chronicles Dual-Axis Appearance System:
-  - 3 Modes (data-mode):   light (default) | dark | comfort (Soft Eye)
+  - 3 Modes (data-mode):   light | dark | comfort (Soft Eye, default)
   - 3 Themes (data-style): retro (default) | vintage | classic
   All 9 Mode x Theme combinations define deliberate, high-contrast tokens.
 */
 :root {
   color-scheme: light;
 
-  /* Default baseline: light + retro */
-  --bg: #faf7f0;
-  --surface: #ffffff;
-  --surface-muted: #f2ece1;
-  --text: #1b1917;
-  --text-muted: #57524b;
-  --border: #e4dccf;
-  --accent: #b44a0c;
-  --accent-contrast: #ffffff;
+  /* Default baseline: comfort (Soft Eye) + retro */
+  --bg: #efe8d8;
+  --surface: #f5efe2;
+  --surface-muted: #e5dcc8;
+  --text: #2a241d;
+  --text-muted: #5a5044;
+  --border: #d4c9b2;
+  --accent: #9c4215;
+  --accent-contrast: #faf6ee;
 
   --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
@@ -625,159 +625,427 @@ nav {
     animation: svg-halo-breathe 2.4s ease-in-out infinite;
   }
 
-  /* Ambient calm background motion (active layer only) */
-  @keyframes aurora-orbit-a {
+  /* --------------------------------------------------------------------------
+     Poetic Ambient Nature & Storybook Animations (Compositor-Friendly)
+     -------------------------------------------------------------------------- */
+  @keyframes canopy-sway {
     0%,
     100% {
-      transform: translate3d(0, 0, 0) scale(1);
+      transform: rotate(0deg) translate3d(0, 0, 0);
     }
     50% {
-      transform: translate3d(7vw, 4vh, 0) scale(1.08);
+      transform: rotate(1.6deg) translate3d(4px, 3px, 0);
     }
   }
 
-  @keyframes aurora-orbit-b {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0) scale(1);
+  @keyframes leaf-fall-a {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(var(--leaf-scale, 1));
+      opacity: 0;
     }
-    50% {
-      transform: translate3d(-8vw, -5vh, 0) scale(1.12);
+    10% {
+      opacity: 0.9;
+    }
+    35% {
+      transform: translate3d(34px, 36vh, 0) rotate(68deg) scale(var(--leaf-scale, 1));
+    }
+    65% {
+      transform: translate3d(-28px, 72vh, 0) rotate(130deg) scale(var(--leaf-scale, 1));
+    }
+    90% {
+      opacity: 0.75;
+    }
+    100% {
+      transform: translate3d(20px, 112vh, 0) rotate(210deg) scale(var(--leaf-scale, 1));
+      opacity: 0;
     }
   }
 
-  @keyframes aurora-orbit-c {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0) scale(1);
+  @keyframes leaf-fall-b {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(20deg) scale(var(--leaf-scale, 1));
+      opacity: 0;
     }
-    50% {
-      transform: translate3d(4vw, -6vh, 0) scale(0.95);
+    12% {
+      opacity: 0.85;
+    }
+    40% {
+      transform: translate3d(-42px, 40vh, 0) rotate(-48deg) scale(var(--leaf-scale, 1));
+    }
+    70% {
+      transform: translate3d(26px, 76vh, 0) rotate(36deg) scale(var(--leaf-scale, 1));
+    }
+    88% {
+      opacity: 0.7;
+    }
+    100% {
+      transform: translate3d(-18px, 112vh, 0) rotate(-95deg) scale(var(--leaf-scale, 1));
+      opacity: 0;
     }
   }
 
-  @keyframes contour-sway-a {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0);
+  @keyframes leaf-fall-c {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(-15deg) scale(var(--leaf-scale, 1));
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.88;
     }
     50% {
-      transform: translate3d(-2.5%, 10px, 0);
+      transform: translate3d(44px, 54vh, 0) rotate(95deg) scale(var(--leaf-scale, 1));
+    }
+    88% {
+      opacity: 0.72;
+    }
+    100% {
+      transform: translate3d(-26px, 112vh, 0) rotate(175deg) scale(var(--leaf-scale, 1));
+      opacity: 0;
     }
   }
 
-  @keyframes contour-sway-b {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0);
-    }
-    50% {
-      transform: translate3d(2.5%, -8px, 0);
-    }
-  }
-
-  @keyframes nodes-float-a {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0);
-    }
-    50% {
-      transform: translate3d(18px, -14px, 0);
-    }
-  }
-
-  @keyframes nodes-float-b {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0);
-    }
-    50% {
-      transform: translate3d(-20px, 16px, 0);
-    }
-  }
-
-  @keyframes slow-spin-cw {
-    from {
-      transform: rotate(0deg);
-    }
+  @keyframes river-flow {
     to {
-      transform: rotate(360deg);
+      stroke-dashoffset: -240;
     }
   }
 
-  @keyframes slow-spin-ccw {
-    from {
-      transform: rotate(360deg);
+  @keyframes glint-shimmer {
+    0%,
+    100% {
+      opacity: 0.14;
+      transform: scaleX(0.92);
     }
-    to {
-      transform: rotate(0deg);
+    50% {
+      opacity: 0.45;
+      transform: scaleX(1.08);
     }
   }
 
-  @keyframes blueprint-drift {
+  @keyframes reed-sway {
+    0%,
+    100% {
+      transform: rotate(-1.5deg);
+    }
+    50% {
+      transform: rotate(2.8deg);
+    }
+  }
+
+  @keyframes snow-fall-a {
+    0% {
+      transform: translate3d(0, 0, 0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.85;
+    }
+    50% {
+      transform: translate3d(24px, 55vh, 0);
+    }
+    90% {
+      opacity: 0.75;
+    }
+    100% {
+      transform: translate3d(-12px, 112vh, 0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes snow-fall-b {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+      opacity: 0;
+    }
+    12% {
+      opacity: 0.8;
+    }
+    50% {
+      transform: translate3d(-22px, 54vh, 0) rotate(90deg);
+    }
+    90% {
+      opacity: 0.7;
+    }
+    100% {
+      transform: translate3d(16px, 112vh, 0) rotate(180deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes snow-fall-c {
+    0% {
+      transform: translate3d(0, 0, 0);
+      opacity: 0;
+    }
+    12% {
+      opacity: 0.78;
+    }
+    50% {
+      transform: translate3d(18px, 56vh, 0);
+    }
+    90% {
+      opacity: 0.68;
+    }
+    100% {
+      transform: translate3d(-20px, 112vh, 0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes mist-drift {
+    0%,
+    100% {
+      transform: translate3d(-2.5%, 0, 0);
+    }
+    50% {
+      transform: translate3d(2.5%, 4px, 0);
+    }
+  }
+
+  @keyframes dawn-breathe {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.78;
+    }
+    50% {
+      transform: scale(1.09);
+      opacity: 1;
+    }
+  }
+
+  @keyframes birds-glide-a {
     0%,
     100% {
       transform: translate3d(0, 0, 0);
     }
     50% {
-      transform: translate3d(24px, 16px, 0);
+      transform: translate3d(68px, -16px, 0);
     }
   }
 
-  /* Theme-signature & manual ambient animations */
-  :root[data-ambient="aurora"] .AuroraOrb--one,
-  :root[data-ambient="auto"][data-style="retro"] .AuroraOrb--one {
-    animation: aurora-orbit-a 26s ease-in-out infinite;
+  @keyframes birds-glide-b {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(52px, 12px, 0);
+    }
   }
 
-  :root[data-ambient="aurora"] .AuroraOrb--two,
-  :root[data-ambient="auto"][data-style="retro"] .AuroraOrb--two {
-    animation: aurora-orbit-b 34s ease-in-out infinite;
+  @keyframes song-stream {
+    to {
+      stroke-dashoffset: -104;
+    }
   }
 
-  :root[data-ambient="aurora"] .AuroraOrb--three,
-  :root[data-ambient="auto"][data-style="retro"] .AuroraOrb--three {
-    animation: aurora-orbit-c 29s ease-in-out infinite;
+  @keyframes song-note-float {
+    0%,
+    100% {
+      transform: translate3d(0, 6px, 0) scale(0.94);
+      opacity: 0.45;
+    }
+    50% {
+      transform: translate3d(-12px, -16px, 0) scale(1.06);
+      opacity: 1;
+    }
   }
 
-  :root[data-ambient="aurora"] .RetroRingsSvg,
-  :root[data-ambient="auto"][data-style="retro"] .RetroRingsSvg {
-    animation: slow-spin-cw 85s linear infinite;
+  @keyframes kite-bob {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(-3deg);
+    }
+    50% {
+      transform: translate3d(10px, -12px, 0) rotate(4deg);
+    }
   }
 
-  :root[data-ambient="contours"] .ContourSvg--back,
-  :root[data-ambient="auto"][data-style="vintage"] .ContourSvg--back {
-    animation: contour-sway-a 28s ease-in-out infinite;
+  @keyframes child-play-bob {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(4px, -4px, 0);
+    }
   }
 
-  :root[data-ambient="contours"] .ContourSvg--mid,
-  :root[data-ambient="auto"][data-style="vintage"] .ContourSvg--mid {
-    animation: contour-sway-b 22s ease-in-out infinite;
+  @keyframes play-ball-arc {
+    0%,
+    100% {
+      transform: translate3d(-28px, 16px, 0);
+    }
+    50% {
+      transform: translate3d(34px, -24px, 0);
+    }
   }
 
-  :root[data-ambient="contours"] .ContourSvg--top,
-  :root[data-ambient="auto"][data-style="vintage"] .ContourSvg--top {
-    animation: contour-sway-a 36s ease-in-out infinite;
+  @keyframes paper-plane-glide {
+    0% {
+      transform: translate3d(-16px, 12px, 0) rotate(-6deg);
+      opacity: 0.3;
+    }
+    50% {
+      transform: translate3d(28px, -18px, 0) rotate(4deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translate3d(-16px, 12px, 0) rotate(-6deg);
+      opacity: 0.3;
+    }
   }
 
-  :root[data-ambient="contours"] .VintageAstrolabe,
-  :root[data-ambient="auto"][data-style="vintage"] .VintageAstrolabe {
-    animation: slow-spin-ccw 95s linear infinite;
+  /* Bind animations exclusively to the active ambient layer */
+  :root[data-ambient="leaves"] .CanopyCluster--a {
+    transform-origin: left top;
+    animation: canopy-sway 14s ease-in-out infinite;
   }
 
-  :root[data-ambient="nodes"] .NodesCluster--a,
-  :root[data-ambient="auto"][data-style="classic"] .NodesCluster--a {
-    animation: nodes-float-a 20s ease-in-out infinite;
+  :root[data-ambient="leaves"] .CanopyCluster--b {
+    transform-origin: right top;
+    animation: canopy-sway 17s ease-in-out infinite reverse;
   }
 
-  :root[data-ambient="nodes"] .NodesCluster--b,
-  :root[data-ambient="auto"][data-style="classic"] .NodesCluster--b {
-    animation: nodes-float-b 26s ease-in-out infinite;
+  :root[data-ambient="leaves"] .FallingLeaf--a {
+    animation: leaf-fall-a linear infinite;
   }
 
-  :root[data-ambient="nodes"] .ClassicDraftingGrid,
-  :root[data-ambient="auto"][data-style="classic"] .ClassicDraftingGrid {
-    animation: blueprint-drift 30s ease-in-out infinite;
+  :root[data-ambient="leaves"] .FallingLeaf--b {
+    animation: leaf-fall-b linear infinite;
+  }
+
+  :root[data-ambient="leaves"] .FallingLeaf--c {
+    animation: leaf-fall-c linear infinite;
+  }
+
+  :root[data-ambient="river"] .RiverCurrent--slow,
+  :root[data-ambient="auto"][data-style="classic"] .RiverCurrent--slow {
+    animation: river-flow 18s linear infinite;
+  }
+
+  :root[data-ambient="river"] .RiverCurrent--mid,
+  :root[data-ambient="auto"][data-style="classic"] .RiverCurrent--mid {
+    animation: river-flow 13s linear infinite;
+  }
+
+  :root[data-ambient="river"] .RiverGlint--1,
+  :root[data-ambient="auto"][data-style="classic"] .RiverGlint--1 {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: glint-shimmer 6s ease-in-out infinite;
+  }
+
+  :root[data-ambient="river"] .RiverGlint--2,
+  :root[data-ambient="auto"][data-style="classic"] .RiverGlint--2 {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: glint-shimmer 7.5s ease-in-out -2.5s infinite;
+  }
+
+  :root[data-ambient="river"] .RiverGlint--3,
+  :root[data-ambient="auto"][data-style="classic"] .RiverGlint--3 {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: glint-shimmer 8.2s ease-in-out -4s infinite;
+  }
+
+  :root[data-ambient="river"] .ReedSway,
+  :root[data-ambient="auto"][data-style="classic"] .ReedSway {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: reed-sway 9s ease-in-out infinite;
+  }
+
+  :root[data-ambient="mountains"] .MountainMist,
+  :root[data-ambient="auto"][data-style="vintage"] .MountainMist {
+    animation: mist-drift 32s ease-in-out infinite;
+  }
+
+  :root[data-ambient="mountains"] .SnowFlake--a,
+  :root[data-ambient="auto"][data-style="vintage"] .SnowFlake--a {
+    animation: snow-fall-a linear infinite;
+  }
+
+  :root[data-ambient="mountains"] .SnowFlake--b,
+  :root[data-ambient="auto"][data-style="vintage"] .SnowFlake--b {
+    animation: snow-fall-b linear infinite;
+  }
+
+  :root[data-ambient="mountains"] .SnowFlake--c,
+  :root[data-ambient="auto"][data-style="vintage"] .SnowFlake--c {
+    animation: snow-fall-c linear infinite;
+  }
+
+  :root[data-ambient="flute"] .DawnSunGlow,
+  :root[data-ambient="auto"][data-style="retro"] .DawnSunGlow {
+    animation: dawn-breathe 16s ease-in-out infinite;
+  }
+
+  :root[data-ambient="flute"] .BirdsSquadron--a,
+  :root[data-ambient="auto"][data-style="retro"] .BirdsSquadron--a {
+    animation: birds-glide-a 20s ease-in-out infinite;
+  }
+
+  :root[data-ambient="flute"] .BirdsSquadron--b,
+  :root[data-ambient="auto"][data-style="retro"] .BirdsSquadron--b {
+    animation: birds-glide-b 25s ease-in-out infinite;
+  }
+
+  :root[data-ambient="flute"] .SongRibbon,
+  :root[data-ambient="auto"][data-style="retro"] .SongRibbon {
+    animation: song-stream 10s linear infinite;
+  }
+
+  :root[data-ambient="flute"] .SongRibbon--delayed,
+  :root[data-ambient="auto"][data-style="retro"] .SongRibbon--delayed {
+    animation: song-stream 13s linear -4s infinite;
+  }
+
+  :root[data-ambient="flute"] .SongNote--1,
+  :root[data-ambient="auto"][data-style="retro"] .SongNote--1 {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: song-note-float 6.5s ease-in-out infinite;
+  }
+
+  :root[data-ambient="flute"] .SongNote--2,
+  :root[data-ambient="auto"][data-style="retro"] .SongNote--2 {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: song-note-float 7.4s ease-in-out -2.2s infinite;
+  }
+
+  :root[data-ambient="flute"] .SongNote--3,
+  :root[data-ambient="auto"][data-style="retro"] .SongNote--3 {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: song-note-float 8.2s ease-in-out -4.5s infinite;
+  }
+
+  :root[data-ambient="children"] .KiteFloat {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: kite-bob 8s ease-in-out infinite;
+  }
+
+  :root[data-ambient="children"] .ChildStride {
+    animation: child-play-bob 5.5s ease-in-out infinite;
+  }
+
+  :root[data-ambient="children"] .ChildHop {
+    animation: child-play-bob 4.8s ease-in-out -1.5s infinite;
+  }
+
+  :root[data-ambient="children"] .PlayBallArc {
+    animation: play-ball-arc 5.2s ease-in-out infinite;
+  }
+
+  :root[data-ambient="children"] .PaperPlaneGlide {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: paper-plane-glide 11s ease-in-out infinite;
   }
 }
 
@@ -798,12 +1066,14 @@ nav {
   transition: opacity 480ms ease, visibility 480ms ease;
 }
 
-:root[data-ambient="aurora"] .AmbientLayer--aurora,
-:root[data-ambient="auto"][data-style="retro"] .AmbientLayer--aurora,
-:root[data-ambient="contours"] .AmbientLayer--contours,
-:root[data-ambient="auto"][data-style="vintage"] .AmbientLayer--contours,
-:root[data-ambient="nodes"] .AmbientLayer--nodes,
-:root[data-ambient="auto"][data-style="classic"] .AmbientLayer--nodes {
+:root[data-ambient="leaves"] .AmbientLayer--leaves,
+:root[data-ambient="river"] .AmbientLayer--river,
+:root[data-ambient="auto"][data-style="classic"] .AmbientLayer--river,
+:root[data-ambient="mountains"] .AmbientLayer--mountains,
+:root[data-ambient="auto"][data-style="vintage"] .AmbientLayer--mountains,
+:root[data-ambient="flute"] .AmbientLayer--flute,
+:root[data-ambient="auto"][data-style="retro"] .AmbientLayer--flute,
+:root[data-ambient="children"] .AmbientLayer--children {
   opacity: 1;
   visibility: visible;
 }
@@ -812,81 +1082,112 @@ nav {
   display: none;
 }
 
-.RetroRingsSvg {
+.AmbientParticle {
+  position: fixed;
+  top: -8vh;
+  pointer-events: none;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.TreeBranchSvg {
   position: absolute;
-  right: -14rem;
-  bottom: -14rem;
-  width: min(76vw, 760px);
-  height: min(76vw, 760px);
-  transform-origin: center;
+  top: 3.5rem;
+  width: clamp(190px, 28vw, 390px);
+  height: auto;
 }
 
-.VintageAstrolabe {
+.TreeBranchSvg--left {
+  left: -0.5rem;
+}
+
+.TreeBranchSvg--right {
+  right: -0.5rem;
+}
+
+.RiverSceneSvg {
   position: absolute;
-  top: 4.5rem;
-  right: 4%;
-  width: min(36vw, 320px);
-  height: min(36vw, 320px);
-  transform-origin: center;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(180px, 34vh, 330px);
 }
 
-.ClassicDraftingGrid {
+.RiverReeds {
   position: absolute;
-  inset: -48px;
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 70% at 65% 35%, #000 10%, transparent 80%);
-  opacity: 0.55;
+  bottom: 0;
+  width: clamp(95px, 14vw, 175px);
+  height: auto;
 }
 
-.AuroraOrb {
+.RiverReeds--left {
+  left: 0.25rem;
+}
+
+.RiverReeds--right {
+  right: 0.25rem;
+}
+
+.MountainsSceneSvg {
   position: absolute;
-  border-radius: 9999px;
-  filter: blur(78px);
-  will-change: transform;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(200px, 38vh, 360px);
 }
 
-.AuroraOrb--one {
-  top: -12%;
-  left: -8%;
-  width: min(56vw, 680px);
-  height: min(56vw, 680px);
-  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 22%, transparent) 0%, transparent 70%);
-}
-
-.AuroraOrb--two {
-  bottom: -16%;
+.DawnSunGlow {
+  position: absolute;
   right: -10%;
-  width: min(62vw, 760px);
-  height: min(62vw, 760px);
-  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 16%, var(--surface-muted)) 0%, transparent 72%);
+  bottom: -18%;
+  width: min(74vw, 860px);
+  height: min(74vw, 860px);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--accent) 20%, transparent) 0%,
+    color-mix(in oklab, var(--accent) 7%, transparent) 46%,
+    transparent 72%
+  );
+  filter: blur(42px);
+  will-change: transform, opacity;
 }
 
-.AuroraOrb--three {
-  top: 38%;
-  left: 48%;
-  width: min(44vw, 520px);
-  height: min(44vw, 520px);
-  background: radial-gradient(circle, color-mix(in oklab, var(--text-muted) 11%, transparent) 0%, transparent 72%);
-}
-
-:root[data-mode="dark"] .AuroraOrb--one {
-  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 26%, transparent) 0%, transparent 72%);
-}
-
-.ContourSvg {
-  position: absolute;
-  inset: 0;
-  width: 108%;
-  height: 100%;
-  left: -4%;
-}
-
-.NodesSvg {
+.DawnSkySvg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.FlutistCornerSvg {
+  position: absolute;
+  bottom: 0;
+  right: clamp(0rem, 2.5vw, 3rem);
+  width: clamp(220px, 30vw, 370px);
+  height: auto;
+}
+
+.MeadowHorizonSvg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(110px, 20vh, 190px);
+}
+
+.ChildrenCornerSvg {
+  position: absolute;
+  bottom: 0;
+  height: auto;
+}
+
+.ChildrenCornerSvg--left {
+  left: clamp(0rem, 2vw, 2.5rem);
+  width: clamp(190px, 26vw, 310px);
+}
+
+.ChildrenCornerSvg--right {
+  right: clamp(0rem, 2vw, 2.5rem);
+  width: clamp(210px, 28vw, 340px);
 }
