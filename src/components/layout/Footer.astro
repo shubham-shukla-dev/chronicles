@@ -1,37 +1,8 @@
 ---
-import GitHubIcon from '../ui/GitHubIcon.astro';
-import LinkedInIcon from '../ui/LinkedInIcon.astro';
-import CodeforcesIcon from '../ui/CodeforcesIcon.astro';
-import GfgIcon from '../ui/GfgIcon.astro';
-
-const baseUrl = import.meta.env.BASE_URL.endsWith('/')
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
+import ProfileIcon from '../ui/ProfileIcon.astro';
+import { SOCIAL_PROFILES } from '../../data/siteLinks';
 
 const year = new Date().getFullYear();
-
-const sectionLinks = [
-  {
-    label: 'Projects',
-    href: `${baseUrl}projects`,
-    iconPath: 'M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5v9A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-9ZM7 9.5l2.5 2.5L7 14.5M12 14.5h5',
-  },
-  {
-    label: 'Hobbies',
-    href: `${baseUrl}hobbies`,
-    iconPath: 'm3 18 5.5-8 4 5.5 3.5-4.5L21 18H3Z',
-  },
-  {
-    label: 'Education',
-    href: `${baseUrl}education`,
-    iconPath: 'M2.5 9.5 12 5l9.5 4.5L12 14 2.5 9.5Zm3.5 2.2v4.6c0 1.4 2.7 2.7 6 2.7s6-1.3 6-2.7v-4.6',
-  },
-  {
-    label: 'Achievements',
-    href: `${baseUrl}achievements`,
-    iconPath: 'M8 4h8v5a4 4 0 0 1-8 0V4Zm-4 2h4v3a4 4 0 0 1-4-3Zm12 0h4a4 4 0 0 1-4 3V6ZM12 13v4m-3.5 3h7',
-  },
-] as const;
 
 const linkClass =
   'inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]';
@@ -47,62 +18,17 @@ const linkClass =
     </div>
 
     <div class="flex flex-wrap items-center gap-2 text-sm text-[var(--text-muted)]">
-      {sectionLinks.map((item) => (
-        <a href={item.href} class={linkClass}>
-          <svg
-            class="h-4 w-4 shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d={item.iconPath} />
-          </svg>
-          <span>{item.label}</span>
+      {SOCIAL_PROFILES.map((profile) => (
+        <a
+          href={profile.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={linkClass}
+        >
+          <ProfileIcon id={profile.id} class="h-4 w-4 shrink-0" />
+          <span>{profile.label}</span>
         </a>
       ))}
-
-      <span aria-hidden="true" class="mx-1 text-[var(--border)]">|</span>
-
-      <a
-        href="https://github.com/shubham-shukla-dev"
-        target="_blank"
-        rel="noopener noreferrer"
-        class={linkClass}
-      >
-        <GitHubIcon class="h-4 w-4 shrink-0" />
-        <span>GitHub</span>
-      </a>
-      <a
-        href="https://www.linkedin.com/in/shukla-shubh"
-        target="_blank"
-        rel="noopener noreferrer"
-        class={linkClass}
-      >
-        <LinkedInIcon class="h-4 w-4 shrink-0" />
-        <span>LinkedIn</span>
-      </a>
-      <a
-        href="https://codeforces.com/profile/Avyukt"
-        target="_blank"
-        rel="noopener noreferrer"
-        class={linkClass}
-      >
-        <CodeforcesIcon class="h-4 w-4 shrink-0" />
-        <span>Codeforces</span>
-      </a>
-      <a
-        href="https://www.geeksforgeeks.org/profile/shubham_shukla?tab=activity"
-        target="_blank"
-        rel="noopener noreferrer"
-        class={linkClass}
-      >
-        <GfgIcon class="h-4 w-4 shrink-0" />
-        <span>GFG</span>
-      </a>
       <span class="pl-1 text-xs">© {year}</span>
     </div>
   </div>
