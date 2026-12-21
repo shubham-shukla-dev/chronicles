@@ -9,6 +9,7 @@ location: "Bhadohi, Uttar Pradesh, India"
 summary: "Higher secondary science and mathematics track finishing under the Top 20 in Uttar Pradesh State Board examinations while preparing for national engineering entrances."
 gpaOrHonors: "78% · Under Top 20 in State"
 highlights:
+  - "Qualified for IIT JEE (earning admission to B.Tech CSE at IIT Mandi)"
   - "Ranked under Top 20 in Uttar Pradesh State Board"
   - "Deep focus on Calculus, Coordinate Geometry, Mechanics, and Electromagnetism"
 coursework:
