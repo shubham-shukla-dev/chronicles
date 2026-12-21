@@ -1,8 +1,12 @@
 ---
 import ProfileIcon from '../ui/ProfileIcon.astro';
-import { SOCIAL_PROFILES } from '../../data/siteLinks';
+import SectionIcon from '../ui/SectionIcon.astro';
+import { CONTACT_DETAILS, SOCIAL_PROFILES } from '../../data/siteLinks';
 
 const year = new Date().getFullYear();
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 
 const linkClass =
   'inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]';
@@ -18,6 +22,13 @@ const linkClass =
     </div>
 
     <div class="flex flex-wrap items-center gap-2 text-sm text-[var(--text-muted)]">
+      <a href={`${baseUrl}contact`} class={linkClass}>
+        <SectionIcon name="contact" class="h-4 w-4 shrink-0" />
+        <span>Contact &amp; Resume</span>
+      </a>
+      <a href={`mailto:${CONTACT_DETAILS.email}`} class={linkClass}>
+        <span>{CONTACT_DETAILS.email}</span>
+      </a>
       {SOCIAL_PROFILES.map((profile) => (
         <a
           href={profile.href}
