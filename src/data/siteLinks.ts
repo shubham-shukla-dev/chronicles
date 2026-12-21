@@ -10,6 +10,16 @@ export const SECTION_ICON_PATHS = {
     'M8 4h8v5a4 4 0 0 1-8 0V4Zm-4 2h4v3a4 4 0 0 1-4-3Zm12 0h4a4 4 0 0 1-4 3V6ZM12 13v4m-3.5 3h7',
   skills:
     'M16 18l6-6-6-6M8 6l-6 6 6 6M14.5 4l-5 16',
+  contact:
+    'M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm0 2 8 5 8-5',
+} as const;
+
+export const CONTACT_DETAILS = {
+  email: 'shubh.tan.shukla.2002@gmail.com',
+  resumeFile: 'Shubham_Shukla_Resume.pdf',
+  location: 'Noida, India (Hybrid)',
+  preferredWorkStyle: 'Fully Remote / Hybrid',
+  role: 'Software Engineer · Incoming Senior SWE (Jan 2027)',
 } as const;
 
 export const SOCIAL_PROFILES = [
