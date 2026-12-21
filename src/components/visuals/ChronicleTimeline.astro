@@ -1,0 +1,417 @@
+---
+interface Props {
+  compact?: boolean;
+  showHeader?: boolean;
+  instanceId?: string;
+}
+
+const { compact = false, showHeader = true, instanceId = 'chronicle-timeline' } = Astro.props;
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+interface MilestoneLink {
+  label: string;
+  section: 'Education' | 'Projects' | 'Achievements' | 'Hobbies' | 'Skills';
+  href: string;
+}
+
+interface Milestone {
+  id: string;
+  period: string;
+  shortYear: string;
+  category: 'Education' | 'DSA & Honors' | 'Projects' | 'Experience';
+  trackTag: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  primaryHref: string;
+  svgX: number;
+  svgY: number;
+  links: MilestoneLink[];
+}
+
+const milestones: Milestone[] = [
+  {
+    id: 'hs-2016',
+    period: 'Jun 2016 – Mar 2018',
+    shortYear: '2016',
+    category: 'Education',
+    trackTag: 'Education · Foundation',
+    title: 'High School (Class X · CBSE)',
+    subtitle: 'JDPS, Bhadohi, UP · 90.66%',
+    summary:
+      'Completed secondary schooling with 90.66% aggregate, building analytical fluency across mathematics, science, and early structured logic.',
+    primaryHref: `${baseUrl}education/03-jdps-bhadohi`,
+    svgX: 60,
+    svgY: 112,
+    links: [
+      { label: 'High School Hero Page →', section: 'Education', href: `${baseUrl}education/03-jdps-bhadohi` },
+      { label: 'Education Hub', section: 'Education', href: `${baseUrl}education#03-jdps-bhadohi` },
+    ],
+  },
+  {
+    id: 'inter-2018',
+    period: 'Jun 2018 – Mar 2020',
+    shortYear: '2018 + JEE',
+    category: 'Education',
+    trackTag: 'Education · IIT JEE',
+    title: 'Intermediate (Class XII) + Qualified for IIT JEE',
+    subtitle: 'MSDDIC, Bhadohi, UP · 78% (Under Top 20 in State)',
+    summary:
+      'Placed under the Top 20 in the UP State Board while specializing in Calculus, Vectors, Mechanics & Electromagnetism—and qualified for IIT JEE.',
+    primaryHref: `${baseUrl}education/02-msddic-bhadohi`,
+    svgX: 174,
+    svgY: 100,
+    links: [
+      { label: 'Intermediate Hero Page →', section: 'Education', href: `${baseUrl}education/02-msddic-bhadohi` },
+      { label: 'Math & Physics Hobby', section: 'Hobbies', href: `${baseUrl}hobbies/01-mathematics-and-physics` },
+    ],
+  },
+  {
+    id: 'iit-2020',
+    period: 'Nov 2020 – Jun 2024',
+    shortYear: '2020–24',
+    category: 'Education',
+    trackTag: 'Education · B.Tech CSE',
+    title: 'B.Tech in CSE at IIT Mandi',
+    subtitle: 'Indian Institute of Technology Mandi · CGPA 8.29',
+    summary:
+      'Core systems & ML degree across DSA, OS, Networks, DBMS, and Matrix Algebra; Team Leader securing 3rd Rank College-Wide in Design Practicum.',
+    primaryHref: `${baseUrl}education/01-iit-mandi`,
+    svgX: 288,
+    svgY: 84,
+    links: [
+      { label: 'IIT Mandi Hero Page →', section: 'Education', href: `${baseUrl}education/01-iit-mandi` },
+      { label: 'Design Practicum 3rd Rank', section: 'Achievements', href: `${baseUrl}achievements/03-iit-mandi-design-practicum` },
+      { label: 'Hiking & Trekking', section: 'Hobbies', href: `${baseUrl}hobbies/02-hiking-and-trekking` },
+    ],
+  },
+  {
+    id: 'dsa-2021',
+    period: '2021 Peak',
+    shortYear: '2021 DSA',
+    category: 'DSA & Honors',
+    trackTag: 'DSA & Competitive Programming',
+    title: '2021 DSA Consistency & Global Contests',
+    subtitle: '466 GFG Problems · Codeforces Specialist · CodeChef Rank 29',
+    summary:
+      'Solved 466 DSA problems (302 Med, 66 Hard) alongside global contest finishes: CodeChef Rank 29, Codeforces Rank 213, ICPC India Rank 630, Kick Start & Code Jam.',
+    primaryHref: `${baseUrl}achievements`,
+    svgX: 402,
+    svgY: 74,
+    links: [
+      { label: 'Achievements Hub →', section: 'Achievements', href: `${baseUrl}achievements` },
+      { label: 'DSA Dashboard', section: 'Skills', href: `${baseUrl}#skills` },
+      { label: 'CodeChef Rank 29', section: 'Achievements', href: `${baseUrl}achievements/05-codechef-global-rank-29` },
+      { label: 'CF Specialist', section: 'Achievements', href: `${baseUrl}achievements/04-codeforces-specialist` },
+    ],
+  },
+  {
+    id: 'proj-2022',
+    period: 'Jan – Dec 2022',
+    shortYear: '2022 Proj',
+    category: 'Projects',
+    trackTag: 'Personal Systems · Open Source',
+    title: 'Personal Projects Suite (Full Year 2022)',
+    subtitle: 'Club Management · Equation Solver · GraphVisualiser & ImagesCreater',
+    summary:
+      'Built 4 open-source software systems across all 12 months of 2022: InnoDB trigger-backed PHP/MySQL portal, 750-line exact rational solver, and decoupled graph microservices.',
+    primaryHref: `${baseUrl}projects`,
+    svgX: 516,
+    svgY: 62,
+    links: [
+      { label: 'Projects Hub →', section: 'Projects', href: `${baseUrl}projects` },
+      { label: 'Club Management', section: 'Projects', href: `${baseUrl}projects/club-management-system` },
+      { label: 'Equation Solver', section: 'Projects', href: `${baseUrl}projects/my-equation-solver` },
+      { label: 'GraphVisualiser 3.1', section: 'Projects', href: `${baseUrl}projects/graph-visualiser` },
+    ],
+  },
+  {
+    id: 'intern-2023',
+    period: 'Jan 2023 – Jun 2023',
+    shortYear: '2023 Intern',
+    category: 'Experience',
+    trackTag: 'Internship · MediBuddy (On-site)',
+    title: 'MediBuddy Full Stack SDE Intern',
+    subtitle: 'Star of the Month · 95% API Latency Gain · Exotel & Patient Portal',
+    summary:
+      'Profiled 15 high-traffic APIs (>5k/day) with 95% latency reduction on 5 core endpoints via SQL EXPLAIN & Redis, deployed AWS S3/CloudFront staging, and built Exotel call flows.',
+    primaryHref: `${baseUrl}projects/medibuddy-api-performance-staging`,
+    svgX: 630,
+    svgY: 48,
+    links: [
+      { label: '95% API Perf & Staging →', section: 'Projects', href: `${baseUrl}projects/medibuddy-api-performance-staging` },
+      { label: 'Patient Portal & Exotel', section: 'Projects', href: `${baseUrl}projects/medibuddy-patient-portal-exotel` },
+      { label: 'Star of the Month Award', section: 'Achievements', href: `${baseUrl}achievements/02-star-of-the-month` },
+    ],
+  },
+  {
+    id: 'ukg-2024',
+    period: 'Jul 2024 – Current',
+    shortYear: '2024–26 UKG',
+    category: 'Experience',
+    trackTag: 'Full-Time · UKG (Hybrid)',
+    title: 'Software Engineer at UKG',
+    subtitle: 'UK Payroll (Provider A) · EWA (Partner A) · Overtime & Tax Automation',
+    summary:
+      '341 commits across UK multi-EIN payroll sync, EWA webhooks & batch delivery, overtime engine, US/CA year-end compliance, and 6-microservice onboarding suite; recognized Jul 2026.',
+    primaryHref: `${baseUrl}projects/uk-payroll-provider-a`,
+    svgX: 744,
+    svgY: 36,
+    links: [
+      { label: 'UK Payroll Architecture →', section: 'Projects', href: `${baseUrl}projects/uk-payroll-provider-a` },
+      { label: 'EWA Partner A', section: 'Projects', href: `${baseUrl}projects/ewa-partner-a` },
+      { label: 'Overtime Engine', section: 'Projects', href: `${baseUrl}projects/payroll-only-overtime` },
+      { label: 'Tax & Year-End', section: 'Projects', href: `${baseUrl}projects/tax-year-end-automation` },
+      { label: 'UKG Recognition', section: 'Achievements', href: `${baseUrl}achievements/01-ukg-recognition` },
+    ],
+  },
+  {
+    id: 'senior-2027',
+    period: 'Jan 2027',
+    shortYear: 'Jan 2027',
+    category: 'Experience',
+    trackTag: 'Next Chapter · Promotion',
+    title: 'Incoming Senior Software Engineer',
+    subtitle: 'UKG · Architecture Ownership & Cross-System Design',
+    summary:
+      'Transitioning into the Senior Software Engineer role—grounded in clear thinking, customer-first execution, and the guiding aim: "Always choose the right path · Better yourself."',
+    primaryHref: `${baseUrl}projects`,
+    svgX: 858,
+    svgY: 26,
+    links: [
+      { label: 'All Organization Systems →', section: 'Projects', href: `${baseUrl}projects` },
+      { label: 'Full Skills Matrix', section: 'Skills', href: `${baseUrl}#skills` },
+      { label: 'Hobbies & Balance', section: 'Hobbies', href: `${baseUrl}hobbies` },
+    ],
+  },
+];
+
+const filterCategories = ['All', 'Education', 'DSA & Honors', 'Projects', 'Experience'] as const;
+const curvePath = milestones.map((m, idx) => `${idx === 0 ? 'M' : 'L'} ${m.svgX} ${m.svgY}`).join(' ');
+---
+
+<div
+  id={instanceId}
+  data-chronicle-timeline
+  class={compact
+    ? 'border-t border-[var(--border)] bg-[var(--surface-muted)]/25 p-5 sm:p-8'
+    : 'rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm sm:p-8'}
+>
+  <!-- Timeline Header & Controls -->
+  <div class={showHeader
+    ? 'flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between'
+    : 'flex flex-wrap items-center justify-between gap-3'}>
+    {showHeader ? (
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+          Interactive Chronological View · 2016 → Jan 2027
+        </p>
+        <h3 class="mt-1 font-display text-xl font-semibold text-[var(--text)] sm:text-2xl">
+          Complete Chronicle Timeline
+        </h3>
+        <p class="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--text-muted)] sm:text-sm">
+          Navigate every Education, DSA, Project, Internship, and Full-Time stage chronologically—click any node or pill link below to open that section directly.
+        </p>
+      </div>
+    ) : (
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+        8 Milestones · Click Any Stage or Section Pill
+      </p>
+    )}
+
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter chronological milestones">
+        {filterCategories.map((cat, idx) => (
+          <button
+            type="button"
+            data-timeline-filter={cat}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class="inline-flex min-h-9 items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text)] aria-[pressed=true]:border-[var(--accent)] aria-[pressed=true]:bg-[var(--accent)] aria-[pressed=true]:text-[var(--accent-contrast)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        data-timeline-reverse
+        aria-pressed="false"
+        class="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+      >
+        <span data-order-label>2016 → 2027</span>
+        <span aria-hidden="true">⇅</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Visual Interactive SVG Trajectory Graph -->
+  <div class="mt-5 overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-3 sm:p-4">
+    <svg
+      viewBox="0 0 920 158"
+      class="h-auto min-w-[680px] w-full"
+      role="img"
+      aria-label="Chronological progression graph from High School 2016 through UKG Software Engineer and Incoming Senior SWE Jan 2027"
+    >
+      <defs>
+        <linearGradient id={`${instanceId}-area`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.02" />
+        </linearGradient>
+      </defs>
+
+      <!-- Subtle baseline & shaded progression area -->
+      <line x1="40" y1="126" x2="880" y2="126" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4" />
+      <path d={`${curvePath} L 858 126 L 60 126 Z`} fill={`url(#${instanceId}-area)`} />
+      <path d={curvePath} fill="none" stroke="var(--accent)" stroke-width="2.5" class="svg-flow-dash" />
+
+      {milestones.map((m, idx) => {
+        const isCurrentOrNext = idx >= 6;
+        return (
+          <a href={m.primaryHref} aria-label={`${m.title} (${m.period})`}>
+            <g class="group cursor-pointer">
+              {idx === milestones.length - 1 && (
+                <circle cx={m.svgX} cy={m.svgY} r="14" fill="var(--accent)" class="svg-node-beacon" />
+              )}
+              <circle
+                cx={m.svgX}
+                cy={m.svgY}
+                r={isCurrentOrNext ? '8' : '6.5'}
+                fill={isCurrentOrNext ? 'var(--accent)' : 'var(--surface)'}
+                stroke="var(--accent)"
+                stroke-width="2.5"
+              />
+              <text
+                x={m.svgX}
+                y="144"
+                text-anchor="middle"
+                font-size="10.5"
+                font-weight="700"
+                fill="var(--text)"
+              >
+                {m.shortYear}
+              </text>
+              <text
+                x={m.svgX}
+                y={Math.max(14, m.svgY - 13)}
+                text-anchor="middle"
+                font-size="9.5"
+                font-weight="600"
+                fill="var(--text-muted)"
+              >
+                {m.category === 'DSA & Honors' ? 'DSA Peak' : m.category === 'Experience' && idx === 5 ? 'Intern' : m.category === 'Experience' && idx === 6 ? 'UKG SWE' : m.category === 'Experience' ? 'Sr SWE' : idx === 0 ? 'Class X' : idx === 1 ? 'XII + JEE' : idx === 2 ? 'IIT Mandi' : '2022 OSS'}
+              </text>
+            </g>
+          </a>
+        );
+      })}
+    </svg>
+  </div>
+
+  <!-- Connected Chronological Milestone Cards -->
+  <ol
+    data-timeline-list
+    class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2"
+  >
+    {milestones.map((m, idx) => (
+      <li
+        data-timeline-item
+        data-category={m.category}
+        data-order={idx}
+        class="group/milestone relative flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
+      >
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+              {m.period}
+            </span>
+            <span class="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+              {m.trackTag}
+            </span>
+          </div>
+
+          <h4 class="mt-2.5 font-display text-lg font-semibold text-[var(--text)]">
+            <a
+              href={m.primaryHref}
+              class="inline-flex items-center gap-1 transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            >
+              <span>{m.title}</span>
+              <span aria-hidden="true" class="text-sm transition-transform duration-200 group-hover/milestone:translate-x-0.5">→</span>
+            </a>
+          </h4>
+
+          <p class="mt-0.5 text-xs font-medium text-[var(--accent)]">
+            {m.subtitle}
+          </p>
+
+          <p class="mt-2 text-xs leading-relaxed text-[var(--text-muted)] sm:text-[13px]">
+            {m.summary}
+          </p>
+        </div>
+
+        <div class="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-[var(--border)]/60 pt-3">
+          {m.links.map((link, linkIdx) => (
+            <a
+              href={link.href}
+              class={linkIdx === 0
+                ? 'inline-flex min-h-8 items-center rounded-lg bg-[var(--surface-muted)] px-2.5 text-[11px] font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]'
+                : 'inline-flex min-h-8 items-center rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 text-[11px] font-medium text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]'}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-chronicle-timeline]').forEach((root) => {
+    const filterButtons = root.querySelectorAll<HTMLButtonElement>('[data-timeline-filter]');
+    const reverseBtn = root.querySelector<HTMLButtonElement>('[data-timeline-reverse]');
+    const orderLabel = root.querySelector<HTMLElement>('[data-order-label]');
+    const list = root.querySelector<HTMLElement>('[data-timeline-list]');
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-timeline-item]'));
+
+    if (!list || items.length === 0) return;
+
+    let activeCategory = 'All';
+    let reversed = false;
+
+    const applyState = () => {
+      const ordered = [...items].sort((a, b) => {
+        const oa = Number(a.dataset.order ?? 0);
+        const ob = Number(b.dataset.order ?? 0);
+        return reversed ? ob - oa : oa - ob;
+      });
+
+      ordered.forEach((item) => {
+        const match = activeCategory === 'All' || item.dataset.category === activeCategory;
+        item.hidden = !match;
+        list.appendChild(item);
+      });
+    };
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.timelineFilter ?? 'All';
+        filterButtons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        applyState();
+      });
+    });
+
+    if (reverseBtn && orderLabel) {
+      reverseBtn.addEventListener('click', () => {
+        reversed = !reversed;
+        reverseBtn.setAttribute('aria-pressed', String(reversed));
+        orderLabel.textContent = reversed ? '2027 → 2016' : '2016 → 2027';
+        applyState();
+      });
+    }
+  });
+</script>

@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../components/layout/BaseLayout.astro';
 import Badge from '../../components/ui/Badge.astro';
 import SectionHeroVisual from '../../components/visuals/SectionHeroVisual.astro';
+import ChronicleTimeline from '../../components/visuals/ChronicleTimeline.astro';
 import { getEducationImage } from '../../utils/assetLoader';
 
 const allEducation = await getCollection('education');
@@ -68,7 +69,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
           </span>
         </div>
 
-        <!-- Quick-Jump Navigation across the 3 Sections -->
+        <!-- Quick-Jump Navigation across the 3 Sections + Timeline -->
         <nav aria-label="Jump to education section" class="mt-6 flex flex-wrap gap-2.5">
           {entries.map((entry, idx) => (
             <a
@@ -78,6 +79,12 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
               {shortNavLabels[idx] ?? entry.data.institution}
             </a>
           ))}
+          <a
+            href="#education-chronicle-timeline"
+            class="inline-flex min-h-11 items-center rounded-xl border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-4 text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          >
+            Full Chronology (2016 → 2027) ↓
+          </a>
         </nav>
       </div>
 
@@ -87,8 +94,13 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     </div>
   </section>
 
+  <!-- Interactive Chronological View (All Sections Connected) -->
+  <section class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-14">
+    <ChronicleTimeline compact={false} instanceId="education-chronicle-timeline" />
+  </section>
+
   <!-- Three Dedicated Institution Hero Sections -->
-  <div class="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 sm:py-16">
+  <div class="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 sm:py-14">
     {entries.map((entry, idx) => {
       const photo = getEducationImage(entry.slug, entry.data.imageName);
       const stageHeading = stageLabels[idx] ?? `Section 0${idx + 1}`;

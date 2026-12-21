@@ -68,7 +68,7 @@ const pillars = [
     eyebrow: '03 · Overall Education Summary',
     title: 'IIT Mandi (B.Tech CSE) & Academic Foundations',
     description:
-      'Ordered chronologically (latest first): B.Tech in Computer Science and Engineering at IIT Mandi (Nov 2020 – Jun 2024, CGPA 8.29), Intermediate at MSDDIC Bhadohi (Under Top 20 in UP State Board), and High School at JDPS Bhadohi (90.66%). Open for coursework graphs and focus splits.',
+      'Ordered chronologically (latest first): B.Tech in CSE at IIT Mandi (Nov 2020 – Jun 2024, CGPA 8.29), Intermediate at MSDDIC Bhadohi (Top 20 in State + Qualified for IIT JEE), and High School at JDPS Bhadohi (90.66%). Open the Education hub for coursework graphs and focus splits.',
     href: `${baseUrl}education`,
     cta: `Enter Education Hub (${education.length}) →`,
     highlights: education.map((e) => `${e.data.institution} · ${e.data.timeline ?? `${e.data.startYear}–${e.data.endYear}`}`),
@@ -99,20 +99,21 @@ const pillars = [
     <div class="space-y-10">
       {pillars.map((pillar) => (
         <article
+          id={pillar.kind === 'education' ? 'education-chronology' : undefined}
           data-reveal
           data-sheen
-          class="card-sheen group overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
+          class="card-sheen scroll-mt-24 overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
         >
           <a
             href={pillar.href}
-            class="grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            class="group/pillar grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             <div class="lg:col-span-6">
               <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
                 {pillar.eyebrow}
               </p>
 
-              <h3 class="mt-2 font-display text-2xl font-semibold text-[var(--text)] group-hover:text-[var(--accent)] sm:text-3xl">
+              <h3 class="mt-2 font-display text-2xl font-semibold text-[var(--text)] group-hover/pillar:text-[var(--accent)] sm:text-3xl">
                 {pillar.title}
               </h3>
 
@@ -132,7 +133,7 @@ const pillars = [
                 ))}
               </div>
 
-              <div class="mt-6 inline-flex min-h-11 items-center rounded-xl bg-[var(--surface-muted)] px-4 text-sm font-semibold text-[var(--accent)] transition-colors group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-contrast)]">
+              <div class="mt-6 inline-flex min-h-11 items-center rounded-xl bg-[var(--surface-muted)] px-4 text-sm font-semibold text-[var(--accent)] transition-colors group-hover/pillar:bg-[var(--accent)] group-hover/pillar:text-[var(--accent-contrast)]">
                 {pillar.cta}
               </div>
             </div>
@@ -149,7 +150,7 @@ const pillars = [
                     sizes="(max-width: 640px) 100vw, 280px"
                     format="webp"
                     loading="lazy"
-                    class="h-full min-h-[180px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    class="h-full min-h-[180px] w-full object-cover transition-transform duration-300 group-hover/pillar:scale-[1.03]"
                   />
                 ) : (
                   <div class="flex h-full min-h-[180px] items-center justify-center p-4 text-xs text-[var(--text-muted)]">
