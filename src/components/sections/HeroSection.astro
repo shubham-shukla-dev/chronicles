@@ -4,6 +4,7 @@ import GitHubIcon from '../ui/GitHubIcon.astro';
 import LinkedInIcon from '../ui/LinkedInIcon.astro';
 import CodeforcesIcon from '../ui/CodeforcesIcon.astro';
 import GfgIcon from '../ui/GfgIcon.astro';
+import ChronicleCrest from '../ui/ChronicleCrest.astro';
 import { getHeroPortrait } from '../../utils/assetLoader';
 
 const portrait = getHeroPortrait();
@@ -51,8 +52,12 @@ const chapters = [
       </div>
 
       <!-- Name & Title -->
-      <h1 class="hero-stagger fluid-hero-title mt-5 font-display font-semibold text-[var(--text)]" style="--stagger: 1;">
-        Shubham Shukla
+      <h1
+        class="hero-stagger fluid-hero-title mt-5 flex flex-wrap items-center gap-3.5 font-display font-semibold text-[var(--text)] sm:gap-4"
+        style="--stagger: 1;"
+      >
+        <ChronicleCrest class="h-12 w-12 shrink-0 drop-shadow-sm transition-transform duration-300 hover:scale-105 sm:h-14 sm:w-14 lg:h-16 lg:w-16" />
+        <span>Shubham Shukla</span>
       </h1>
 
       <p class="hero-stagger mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-base font-medium text-[var(--accent)] sm:text-lg" style="--stagger: 1;">

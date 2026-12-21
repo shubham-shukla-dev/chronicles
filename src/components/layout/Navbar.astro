@@ -426,6 +426,9 @@ const ambientOptions = [
     if (schemeMeta) {
       schemeMeta.setAttribute('content', mode === 'dark' ? 'dark' : 'light');
     }
+    const applyIdentity = (window as unknown as { __applyChronicleIdentity?: (m: Mode, s: Style) => void })
+      .__applyChronicleIdentity;
+    applyIdentity?.(mode, style);
 
     if (persist) {
       try {

@@ -17,6 +17,17 @@ const {
   description = 'Chronicle of Shubham Shukla, Software Engineer (Incoming Senior Software Engineer, Jan 2027). Systems architecture, engineering projects, hobbies, education, and achievements.',
 } = Astro.props;
 
+const tabSubject =
+  title === 'Shubham Shukla — Chronicles'
+    ? ''
+    : title
+        .replace(/\s*—\s*Shubham Shukla\s*—\s*Chronicles$/, '')
+        .replace(/\s*—\s*Chronicles$/, '')
+        .trim();
+const initialSsrTitle = tabSubject
+  ? `${tabSubject} · Warm Press Chronicles`
+  : 'Shubham Shukla · Warm Press Chronicles';
+
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
@@ -36,12 +47,13 @@ const ogImageUrl = ogPortrait
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
-    <title>{title}</title>
+    <meta name="chronicle-tab-subject" content={tabSubject} />
+    <title>{initialSsrTitle}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href={`${baseUrl}favicon.svg`} />
+    <link rel="icon" type="image/svg+xml" href={`${baseUrl}favicon.svg`} data-chronicle-favicon />
     <link rel="apple-touch-icon" sizes="180x180" href={`${baseUrl}apple-touch-icon.png`} />
 
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={initialSsrTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
@@ -59,6 +71,42 @@ const ogImageUrl = ogPortrait
             localStorage.removeItem('chronicle-theme');
             localStorage.setItem('chronicle-defaults-v2', '1');
           }
+
+          const THEME_IDENTITY = {
+            retro: {
+              comfort: { bg: '#efe8d8', ink: '#2a241d', accent: '#9c4215', tab: 'Warm Press Chronicles' },
+              light: { bg: '#faf7f0', ink: '#1b1917', accent: '#b44a0c', tab: 'Sunlit Press Chronicles' },
+              dark: { bg: '#12100e', ink: '#f5efe6', accent: '#f59e0b', tab: 'Nocturne Press Chronicles' },
+            },
+            vintage: {
+              comfort: { bg: '#e7ebe0', ink: '#1e2820', accent: '#27634d', tab: 'Sage Folio Chronicles' },
+              light: { bg: '#f6eedc', ink: '#291e14', accent: '#8c2f39', tab: 'Parchment Folio Chronicles' },
+              dark: { bg: '#15110d', ink: '#eee3ce', accent: '#d9a05b', tab: 'Candlelit Folio Chronicles' },
+            },
+            classic: {
+              comfort: { bg: '#e8e4da', ink: '#22262b', accent: '#29527a', tab: 'Stone Broadsheet' },
+              light: { bg: '#f3f5f8', ink: '#111827', accent: '#1d4ed8', tab: 'Crisp Broadsheet' },
+              dark: { bg: '#0b0f14', ink: '#e6edf3', accent: '#38bdf8', tab: 'Terminal Broadsheet' },
+            },
+          };
+
+          const applyChronicleIdentity = (activeMode, activeStyle) => {
+            const styleGroup = THEME_IDENTITY[activeStyle] || THEME_IDENTITY.retro;
+            const palette = styleGroup[activeMode] || styleGroup.comfort;
+
+            const iconEl = document.querySelector('link[data-chronicle-favicon]');
+            if (iconEl) {
+              const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="${palette.bg}" stroke="${palette.ink}" stroke-width="3.8"/><g stroke="${palette.accent}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M 31 8.2 L 31 14.2 L 43 14.2 L 43 20.2"/><path d="M 31 20.2 L 37 20.2 L 37 8.2 L 43 8.2"/></g><g fill="${palette.accent}"><circle cx="34" cy="11.2" r="0.9"/><circle cx="40" cy="11.2" r="0.9"/><circle cx="40" cy="17.2" r="0.9"/><circle cx="34" cy="17.2" r="0.9"/></g><path d="M 11 50.5 L 22 31.5 L 34 50.5 Z" fill="${palette.accent}"/><path d="M 19.5 51.5 L 37 23.5 L 53.5 51.5 Z" fill="${palette.ink}"/><path d="M 27.5 51.5 C 28 45.8, 43.2 44.5, 42 39.2 C 40.8 34.2, 31.2 35.5, 36.8 29.2" stroke="${palette.bg}" stroke-width="3.2" stroke-linecap="round" fill="none"/><line x1="11" y1="51.5" x2="53" y2="51.5" stroke="${palette.ink}" stroke-width="3" stroke-linecap="round"/></svg>`;
+              iconEl.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(svg)}`);
+            }
+
+            const subjectMeta = document.querySelector('meta[name="chronicle-tab-subject"]');
+            const subject = subjectMeta ? subjectMeta.getAttribute('content') : '';
+            document.title = subject ? `${subject} · ${palette.tab}` : `Shubham Shukla · ${palette.tab}`;
+          };
+
+          window.__applyChronicleIdentity = applyChronicleIdentity;
+
           const savedMode = localStorage.getItem('chronicle-mode');
           const savedStyle = localStorage.getItem('chronicle-style');
           const savedAmbient = localStorage.getItem('chronicle-ambient');
@@ -73,6 +121,7 @@ const ogImageUrl = ogPortrait
           if (schemeMeta) {
             schemeMeta.setAttribute('content', mode === 'dark' ? 'dark' : 'light');
           }
+          applyChronicleIdentity(mode, style);
         } catch {
           // Ignore storage errors in restricted contexts
         }
