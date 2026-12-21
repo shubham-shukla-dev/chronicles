@@ -1,0 +1,306 @@
+---
+import { DAILY_THOUGHTS, getThoughtIndexForDate } from '../../data/dailyThoughts';
+
+const buildDate = new Date();
+const initialThought = DAILY_THOUGHTS[getThoughtIndexForDate(buildDate)];
+---
+
+<div class="mb-2.5 flex justify-end" data-minion-widget>
+  <button
+    type="button"
+    data-minion-trigger
+    aria-haspopup="dialog"
+    aria-controls="daily-thought-dialog"
+    aria-label="Open today's motivating Thought of the Day"
+    class="group inline-flex items-center gap-2.5 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+  >
+    <!-- Hint Speech Bubble -->
+    <span class="relative inline-flex items-center gap-1.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-left text-xs shadow-sm transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-[var(--accent)]">
+      <span class="LivePulse h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+      <span class="flex flex-col leading-tight">
+        <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+          Click for Today’s Spark
+        </span>
+        <span class="mt-0.5 font-medium text-[var(--text)]">
+          See Thought of the Day →
+        </span>
+      </span>
+      <!-- Small speech tail pointing right toward the Minion -->
+      <span
+        aria-hidden="true"
+        class="absolute -right-1.5 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-45 border-r border-t border-[var(--border)] bg-[var(--surface)] transition-colors group-hover:border-[var(--accent)]"
+      ></span>
+    </span>
+
+    <!-- Floating Animated Minion Buddy -->
+    <span class="MinionFloat relative inline-flex shrink-0 items-center justify-center transition-transform duration-200 group-hover:scale-105">
+      <svg
+        viewBox="0 0 180 198"
+        class="h-20 w-[4.5rem] drop-shadow-sm sm:h-24 sm:w-[5.25rem]"
+        role="img"
+        aria-hidden="true"
+      >
+        <ellipse cx="90" cy="188" rx="44" ry="6.5" fill="var(--border)" opacity="0.55" />
+
+        <!-- Hair -->
+        <g stroke="#1e2329" stroke-width="3" stroke-linecap="round">
+          <path d="M 76 32 Q 70 18 62 15" fill="none" />
+          <path d="M 86 28 Q 84 13 80 8" fill="none" />
+          <path d="M 94 28 Q 97 13 101 8" fill="none" />
+          <path d="M 104 32 Q 110 18 118 15" fill="none" />
+        </g>
+
+        <!-- Legs & Boots -->
+        <rect x="66" y="156" width="14" height="22" rx="4" fill="#1e3a8a" />
+        <rect x="100" y="156" width="14" height="22" rx="4" fill="#1e3a8a" />
+        <path d="M 58 179 Q 58 171 72 171 L 82 171 L 82 183 L 58 183 Z" fill="#1e2329" />
+        <path d="M 122 179 Q 122 171 108 171 L 98 171 L 98 183 L 122 183 Z" fill="#1e2329" />
+
+        <!-- Waving Left Arm -->
+        <g class="MinionWave" style="transform-origin: 48px 108px;">
+          <path
+            d="M 48 108 Q 22 92 22 68"
+            stroke="#facc15"
+            stroke-width="11"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <circle cx="22" cy="64" r="9.5" fill="#1e2329" />
+          <circle cx="15" cy="57" r="3.5" fill="#1e2329" />
+          <circle cx="22" cy="54" r="3.5" fill="#1e2329" />
+          <circle cx="29" cy="57" r="3.5" fill="#1e2329" />
+        </g>
+
+        <!-- Right Arm -->
+        <path
+          d="M 132 110 Q 152 118 156 104"
+          stroke="#facc15"
+          stroke-width="11"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <circle cx="157" cy="100" r="9" fill="#1e2329" />
+
+        <!-- Body -->
+        <rect
+          x="46"
+          y="28"
+          width="88"
+          height="136"
+          rx="44"
+          fill="#facc15"
+          stroke="#ca8a04"
+          stroke-width="2"
+        />
+        <path
+          d="M 62 46 Q 90 34 116 44"
+          stroke="#fef08a"
+          stroke-width="4"
+          stroke-linecap="round"
+          fill="none"
+          opacity="0.7"
+        />
+
+        <!-- Denim Overalls -->
+        <path
+          d="M 46 116 L 134 116 L 134 126 C 134 150, 118 164, 90 164 C 62 164, 46 150, 46 126 Z"
+          fill="#2563eb"
+          stroke="#1d4ed8"
+          stroke-width="1.8"
+        />
+        <rect x="64" y="102" width="52" height="26" rx="4" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.6" />
+        <line x1="50" y1="92" x2="67" y2="107" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round" />
+        <line x1="130" y1="92" x2="113" y2="107" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round" />
+        <circle cx="67" cy="108" r="2.8" fill="#1e2329" />
+        <circle cx="113" cy="108" r="2.8" fill="#1e2329" />
+        <path d="M 79 124 L 101 124 L 101 135 Q 90 144 79 135 Z" fill="#1d4ed8" stroke="#1e40af" stroke-width="1.4" />
+        <circle cx="90" cy="132" r="3.4" fill="#facc15" />
+
+        <!-- Goggles -->
+        <rect x="44" y="61" width="92" height="12" rx="3" fill="#1e2329" />
+        <circle cx="72" cy="67" r="19" fill="#94a3b8" stroke="#475569" stroke-width="2" />
+        <circle cx="108" cy="67" r="19" fill="#94a3b8" stroke="#475569" stroke-width="2" />
+        <circle cx="72" cy="67" r="14" fill="#ffffff" />
+        <circle cx="108" cy="67" r="14" fill="#ffffff" />
+
+        <!-- Eyes with Blink -->
+        <g class="MinionEyes">
+          <circle cx="74" cy="67" r="6.2" fill="#5c3a21" />
+          <circle cx="106" cy="67" r="6.2" fill="#5c3a21" />
+          <circle cx="74" cy="67" r="3.1" fill="#111827" />
+          <circle cx="106" cy="67" r="3.1" fill="#111827" />
+          <circle cx="76.2" cy="64.5" r="2.1" fill="#ffffff" />
+          <circle cx="108.2" cy="64.5" r="2.1" fill="#ffffff" />
+        </g>
+
+        <!-- Smile -->
+        <path
+          d="M 77 91 Q 90 100 103 91"
+          stroke="#1e2329"
+          stroke-width="2.8"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </svg>
+    </span>
+  </button>
+
+  <!-- Native Modal Card for Today's Thought of the Day -->
+  <dialog
+    id="daily-thought-dialog"
+    aria-labelledby="daily-thought-heading"
+    class="ThoughtDialog m-auto w-[calc(100%-2rem)] max-w-lg rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-0 text-[var(--text)] shadow-2xl"
+  >
+    <div class="p-6 sm:p-7">
+      <div class="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)]/12 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+            Thought of the Day
+          </span>
+          <span data-thought-date class="text-xs font-medium text-[var(--text-muted)]">
+            Daily Spark
+          </span>
+        </div>
+
+        <button
+          type="button"
+          data-thought-close
+          aria-label="Close Thought of the Day"
+          class="inline-flex min-h-10 min-w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <h2 id="daily-thought-heading" class="sr-only">Thought of the Day</h2>
+
+      <blockquote class="mt-5 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-5 border-l-4 border-l-[var(--accent)]">
+        <p
+          data-thought-quote
+          class="font-display text-xl font-medium italic leading-relaxed text-[var(--text)] sm:text-2xl"
+        >
+          “{initialThought.quote}”
+        </p>
+        <footer class="mt-4 text-sm font-semibold text-[var(--accent)]">
+          <span data-thought-author>— {initialThought.author}</span>
+        </footer>
+      </blockquote>
+
+      <p class="mt-4 text-xs text-[var(--text-muted)]">
+        A fresh motivating thought arrives automatically every day. Click outside or press <kbd class="rounded border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5 text-[10px]">Esc</kbd> to close.
+      </p>
+    </div>
+  </dialog>
+</div>
+
+<style>
+  .ThoughtDialog::backdrop {
+    background: rgba(12, 10, 8, 0.52);
+    backdrop-filter: blur(4px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes minion-float {
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes minion-wave {
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+      25% {
+        transform: rotate(-10deg);
+      }
+      50% {
+        transform: rotate(6deg);
+      }
+      75% {
+        transform: rotate(-8deg);
+      }
+    }
+
+    @keyframes minion-blink {
+      0%,
+      46%,
+      50%,
+      100% {
+        transform: scaleY(1);
+      }
+      48% {
+        transform: scaleY(0.1);
+      }
+    }
+
+    .MinionFloat {
+      animation: minion-float 4.2s ease-in-out infinite;
+    }
+
+    .MinionWave {
+      animation: minion-wave 3.2s ease-in-out infinite;
+    }
+
+    .MinionEyes {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: minion-blink 5.2s ease-in-out infinite;
+    }
+  }
+</style>
+
+<script>
+  import { DAILY_THOUGHTS, getThoughtIndexForDate } from '../../data/dailyThoughts';
+
+  document.querySelectorAll<HTMLElement>('[data-minion-widget]').forEach((root) => {
+    const trigger = root.querySelector<HTMLButtonElement>('[data-minion-trigger]');
+    const dialog = root.querySelector<HTMLDialogElement>('#daily-thought-dialog');
+    const closeBtn = root.querySelector<HTMLButtonElement>('[data-thought-close]');
+    const quoteEl = root.querySelector<HTMLElement>('[data-thought-quote]');
+    const authorEl = root.querySelector<HTMLElement>('[data-thought-author]');
+    const dateEl = root.querySelector<HTMLElement>('[data-thought-date]');
+
+    if (!trigger || !dialog || !quoteEl || !authorEl || !dateEl) return;
+
+    const now = new Date();
+    const todayIndex = getThoughtIndexForDate(now);
+    const todayThought = DAILY_THOUGHTS[todayIndex];
+
+    dateEl.textContent = now.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    });
+
+    if (todayThought) {
+      quoteEl.textContent = `“${todayThought.quote}”`;
+      authorEl.textContent = `— ${todayThought.author}`;
+    }
+
+    trigger.addEventListener('click', () => {
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute('open', 'true');
+      }
+    });
+
+    closeBtn?.addEventListener('click', () => {
+      dialog.close();
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+  });
+</script>
