@@ -34,12 +34,12 @@ interface Milestone {
 
 const milestones: Milestone[] = [
   {
-    id: 'hs-2016',
-    period: 'Jun 2016 – Mar 2018',
-    shortYear: '2016',
+    id: 'hs-2018',
+    period: '2018 (Jun 2016 – Mar 2018)',
+    shortYear: '2018',
     category: 'Education',
-    trackTag: 'Education · Foundation',
-    title: 'High School (Class X · CBSE)',
+    trackTag: 'Education · Class X',
+    title: 'Class 10th · High School (CBSE)',
     subtitle: 'JDPS, Bhadohi, UP · 90.66%',
     summary:
       'Completed secondary schooling with 90.66% aggregate, building analytical fluency across mathematics, science, and early structured logic.',
@@ -52,12 +52,12 @@ const milestones: Milestone[] = [
     ],
   },
   {
-    id: 'inter-2018',
-    period: 'Jun 2018 – Mar 2020',
-    shortYear: '2018 + JEE',
+    id: 'inter-2020',
+    period: '2020 (Jun 2018 – Mar 2020)',
+    shortYear: '2020 + JEE',
     category: 'Education',
-    trackTag: 'Education · IIT JEE',
-    title: 'Intermediate (Class XII) + Qualified for IIT JEE',
+    trackTag: 'Education · Class XII + JEE',
+    title: 'Class 12th · Intermediate + IIT JEE',
     subtitle: 'MSDDIC, Bhadohi, UP · 78% (Under Top 20 in State)',
     summary:
       'Placed under the Top 20 in the UP State Board while specializing in Calculus, Vectors, Mechanics & Electromagnetism—and qualified for IIT JEE.',
@@ -207,7 +207,7 @@ const curvePath = milestones.map((m, idx) => `${idx === 0 ? 'M' : 'L'} ${m.svgX}
     {showHeader ? (
       <div>
         <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-          Interactive Chronological View · 2016 → Jan 2027
+          Interactive Chronological View · 2018 → Jan 2027
         </p>
         <h3 class="mt-1 font-display text-xl font-semibold text-[var(--text)] sm:text-2xl">
           Complete Chronicle Timeline
@@ -242,7 +242,7 @@ const curvePath = milestones.map((m, idx) => `${idx === 0 ? 'M' : 'L'} ${m.svgX}
         aria-pressed="false"
         class="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
       >
-        <span data-order-label>2016 → 2027</span>
+        <span data-order-label>2018 → 2027</span>
         <span aria-hidden="true">⇅</span>
       </button>
     </div>
@@ -254,7 +254,7 @@ const curvePath = milestones.map((m, idx) => `${idx === 0 ? 'M' : 'L'} ${m.svgX}
       viewBox="0 0 920 158"
       class="h-auto min-w-[680px] w-full"
       role="img"
-      aria-label="Chronological progression graph from High School 2016 through UKG Software Engineer and Incoming Senior SWE Jan 2027"
+      aria-label="Chronological progression graph from Class 10th 2018 and Class 12th + JEE 2020 through UKG Software Engineer and Incoming Senior SWE Jan 2027"
     >
       <defs>
         <linearGradient id={`${instanceId}-area`} x1="0" y1="0" x2="0" y2="1">
@@ -409,7 +409,7 @@ const curvePath = milestones.map((m, idx) => `${idx === 0 ? 'M' : 'L'} ${m.svgX}
       reverseBtn.addEventListener('click', () => {
         reversed = !reversed;
         reverseBtn.setAttribute('aria-pressed', String(reversed));
-        orderLabel.textContent = reversed ? '2027 → 2016' : '2016 → 2027';
+        orderLabel.textContent = reversed ? '2027 → 2018' : '2018 → 2027';
         applyState();
       });
     }
