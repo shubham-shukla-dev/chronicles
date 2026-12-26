@@ -1,6 +1,7 @@
 ---
 import ProfileIcon from '../ui/ProfileIcon.astro';
 import SectionIcon from '../ui/SectionIcon.astro';
+import ViewerCounterBadge from '../ui/ViewerCounterBadge.astro';
 import { CONTACT_DETAILS, SOCIAL_PROFILES } from '../../data/siteLinks';
 
 const year = new Date().getFullYear();
@@ -12,10 +13,13 @@ const linkClass =
   'inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]';
 ---
 
-<footer class="mt-24 border-t border-[var(--border)] bg-[var(--surface-muted)]/50">
+<footer class="mt-24 border-t border-[var(--border)] bg-[var(--surface-muted)]/50" data-chronicle-base={baseUrl}>
   <div class="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-12 lg:flex-row lg:items-center lg:justify-between sm:px-6">
     <div>
-      <p class="font-display text-lg font-semibold text-[var(--text)]">Shubham Shukla · Chronicles</p>
+      <div class="flex flex-wrap items-center gap-3">
+        <p class="font-display text-lg font-semibold text-[var(--text)]">Shubham Shukla · Chronicles</p>
+        <ViewerCounterBadge />
+      </div>
       <p class="mt-1 text-sm text-[var(--text-muted)]">
         “Always choose the right path.” — Better yourself every day.
       </p>
@@ -44,3 +48,84 @@ const linkClass =
     </div>
   </div>
 </footer>
+
+<script>
+  const updateBadges = (count: number) => {
+    const formatted = new Intl.NumberFormat('en-US').format(count);
+    const labelText = count === 1 ? 'view' : 'views';
+    document.querySelectorAll<HTMLElement>('[data-viewer-count]').forEach((el) => {
+      el.textContent = formatted;
+    });
+    document.querySelectorAll<HTMLElement>('[data-viewer-label]').forEach((el) => {
+      el.textContent = labelText;
+    });
+  };
+
+  const fetchJsonWithTimeout = async (url: string, timeoutMs = 4500) => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return typeof data?.value === 'number' && Number.isFinite(data.value) ? data.value : null;
+    } catch {
+      return null;
+    } finally {
+      window.clearTimeout(timer);
+    }
+  };
+
+  const runViewerCounter = async () => {
+    const footer = document.querySelector<HTMLElement>('footer[data-chronicle-base]');
+    const base = footer?.dataset.chronicleBase ?? '/';
+    const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+    const path = window.location.pathname;
+    const isLanding = path === normalizedBase || path === normalizedBase.slice(0, -1) || path === '/';
+
+    let hasSessionCount = false;
+    try {
+      const cached = sessionStorage.getItem('chronicle-visit-count');
+      if (cached) {
+        const parsed = Number(cached);
+        if (Number.isFinite(parsed) && parsed > 0) {
+          hasSessionCount = true;
+          updateBadges(parsed);
+        }
+      }
+    } catch {
+      // Ignore storage access restrictions
+    }
+
+    const action = !hasSessionCount || isLanding ? 'hit' : 'get';
+
+    let value = await fetchJsonWithTimeout(
+      `https://abacus.jasoncameron.dev/${action}/shubham-shukla-dev-chronicles/visits`
+    );
+    if (value === null) {
+      value = await fetchJsonWithTimeout(
+        `https://countapi.mileshilliard.com/api/v1/${action}/shubham_shukla_chronicles_visits`
+      );
+    }
+
+    if (value === null) {
+      try {
+        const prev = Number(localStorage.getItem('chronicle-local-views') ?? '0');
+        const next = action === 'hit' || prev === 0 ? prev + 1 : prev;
+        localStorage.setItem('chronicle-local-views', String(next));
+        value = next;
+      } catch {
+        value = 1;
+      }
+    }
+
+    updateBadges(value);
+    try {
+      sessionStorage.setItem('chronicle-visit-count', String(value));
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  runViewerCounter();
+</script>
