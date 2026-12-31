@@ -14,129 +14,150 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
 
 const quickSections = [
   { key: 'projects', title: 'Projects', sub: 'Personal & Org', href: `${baseUrl}projects` },
-  { key: 'hobbies', title: 'Hobbies', sub: 'Math, Trails & Rhythm', href: `${baseUrl}hobbies` },
-  { key: 'education', title: 'Education', sub: 'IIT Mandi & Schooling', href: `${baseUrl}education` },
+  { key: 'hobbies', title: 'Hobbies', sub: 'Math & Trails', href: `${baseUrl}hobbies` },
+  { key: 'education', title: 'Education', sub: 'IIT Mandi', href: `${baseUrl}education` },
   { key: 'achievements', title: 'Achievements', sub: 'Awards & Ranks', href: `${baseUrl}achievements` },
-  { key: 'skills', title: 'Skills', sub: 'DSA & Engineering Stack', href: `${baseUrl}#skills` },
-  { key: 'contact', title: 'Contact', sub: 'Email & 1-Page Resume', href: `${baseUrl}contact` },
+  { key: 'skills', title: 'Skills', sub: 'DSA & Stack', href: `${baseUrl}#skills` },
+  { key: 'contact', title: 'Contact', sub: 'Email & Resume', href: `${baseUrl}contact` },
 ] as const;
 ---
 
 <section class="relative overflow-hidden border-b border-[var(--border)] bg-transparent">
-  <div class="mx-auto grid max-w-[var(--max-width)] grid-cols-1 items-center gap-10 px-5 pt-7 pb-12 sm:pt-9 sm:pb-14 lg:grid-cols-12 lg:gap-12">
-    <div class="lg:col-span-7">
-      <!-- Experience & Work Mode Chip -->
-      <div class="hero-stagger flex flex-wrap items-center gap-2" style="--stagger: 0;">
-        <span class="stat-chip">
-          <span class="LivePulse h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
-          <span class="font-semibold">2.5+ Yrs FT · 6 Mo Intern</span>
-        </span>
-        <span class="stat-chip">Hybrid / Remote · India &amp; US</span>
-      </div>
+  <div class="mx-auto max-w-[var(--max-width)] px-5 pt-7 pb-10 sm:pt-9 sm:pb-12">
+    <!-- Band 1: Centered & Balanced Intro + Portrait -->
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-7">
+        <!-- Status Pills -->
+        <div class="hero-stagger flex flex-wrap items-center gap-2" style="--stagger: 0;">
+          <span class="stat-chip">
+            <span class="LivePulse h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+            <span class="font-semibold">2.5+ Yrs FT · 6 Mo Intern</span>
+          </span>
+          <span class="stat-chip">Hybrid / Remote · India &amp; US</span>
+        </div>
 
-      <!-- Crest + Name -->
-      <h1
-        class="hero-stagger fluid-hero-title mt-5 flex flex-wrap items-center gap-3.5 font-display font-semibold text-[var(--text)] sm:gap-4"
-        style="--stagger: 1;"
-      >
-        <ChronicleCrest class="h-12 w-12 shrink-0 drop-shadow-sm transition-transform duration-300 hover:scale-105 sm:h-14 sm:w-14" />
-        <span>Shubham Shukla</span>
-      </h1>
+        <!-- Crest + Identity -->
+        <h1
+          class="hero-stagger fluid-hero-title mt-5 flex flex-wrap items-center gap-3.5 font-display font-semibold text-[var(--text)] sm:gap-4"
+          style="--stagger: 1;"
+        >
+          <ChronicleCrest class="h-12 w-12 shrink-0 drop-shadow-sm transition-transform duration-300 hover:scale-105 sm:h-14 sm:w-14" />
+          <span>Shubham Shukla</span>
+        </h1>
 
-      <p class="hero-stagger mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-medium text-[var(--accent)] sm:text-lg" style="--stagger: 1;">
-        <span>Software Engineer</span>
-        <span aria-hidden="true" class="text-[var(--text-muted)]">·</span>
-        <span class="text-[var(--text)]">
-          Incoming Senior Software Engineer
-          <span class="font-normal text-[var(--text-muted)]">(Jan 2027)</span>
-        </span>
-      </p>
+        <p class="hero-stagger mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-medium text-[var(--accent)] sm:text-lg" style="--stagger: 1;">
+          <span>Software Engineer</span>
+          <span aria-hidden="true" class="text-[var(--text-muted)]">·</span>
+          <span class="text-[var(--text)]">
+            Incoming Senior Software Engineer
+            <span class="font-normal text-[var(--text-muted)]">(Jan 2027)</span>
+          </span>
+        </p>
 
-      <!-- Hero Summary -->
-      <p class="hero-stagger mt-4 max-w-xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base" style="--stagger: 2;">
-        Building reliable backend &amp; distributed payroll systems by day—always a learner solving algorithmic puzzles, mathematics, and physics problems, and recharging on mountain trails.
-      </p>
+        <!-- Concise Bio -->
+        <p class="hero-stagger mt-4 max-w-xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base" style="--stagger: 2;">
+          Building reliable backend &amp; distributed payroll systems by day—always a learner solving algorithmic puzzles, mathematics, and physics problems, and recharging on mountain trails.
+        </p>
 
-      <!-- Stacked Philosophy & Guiding Aim -->
-      <div class="hero-stagger mt-5 flex flex-col gap-2.5" style="--stagger: 3;">
-        <blockquote class="glass-surface border-l-4 border-l-[var(--accent)] px-4 py-3">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
-            Core Philosophy
-          </p>
-          <p class="mt-0.5 font-display text-base font-medium italic text-[var(--text)]">
-            “Always choose the right path.”
-          </p>
-        </blockquote>
-
-        <blockquote class="glass-surface border-l-4 border-l-[var(--accent)] px-4 py-3">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
-            Guiding Aim
-          </p>
-          <p class="mt-0.5 font-display text-base font-medium italic text-[var(--text)]">
-            “Better yourself.”
-          </p>
-        </blockquote>
-      </div>
-
-      <!-- Stacked Section Navigation (Projects, Hobbies, Education, Achievements, Skills, Contact) -->
-      <nav aria-label="Primary chronicle sections" class="hero-stagger mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3" style="--stagger: 4;">
-        {quickSections.map((item) => (
-          <a
-            href={item.href}
-            class="glass-surface interactive group flex items-center justify-between gap-2.5 px-3.5 py-2.5 no-underline"
-          >
-            <div class="flex min-w-0 items-center gap-2.5">
-              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
-                <SectionIcon name={item.key} class="h-3.5 w-3.5" />
-              </span>
-              <div class="min-w-0">
-                <span class="block truncate font-display text-sm font-semibold text-[var(--text)] transition-colors group-hover:text-[var(--accent)]">
-                  {item.title}
-                </span>
-                <span class="block truncate text-[11px] text-[var(--text-muted)]">
-                  {item.sub}
-                </span>
-              </div>
-            </div>
-            <span aria-hidden="true" class="shrink-0 text-xs font-semibold text-[var(--accent)] transition-transform duration-200 group-hover:translate-x-0.5">→</span>
-          </a>
-        ))}
-      </nav>
-    </div>
-
-    <!-- Framed Glass Portrait + Floating Minion Buddy Above -->
-    <div class="hero-stagger lg:col-span-5" style="--stagger: 3;">
-      <div class="mx-auto max-w-sm">
-        <MinionThoughtWidget />
-        <div class="glass-surface relative p-2.5">
-          <div class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-[var(--surface-muted)]">
-            {portrait ? (
-              <Image
-                src={portrait.src}
-                alt={portrait.alt}
-                widths={[400, 733]}
-                sizes="(max-width: 1024px) 100vw, 38vw"
-                format="webp"
-                loading="eager"
-                fetchpriority="high"
-                class="h-full w-full object-cover object-top"
-              />
-            ) : (
-              <div class="flex h-full items-center justify-center p-6 text-center text-sm text-[var(--text-muted)]">
-                Add your portrait to src/assets/profile/
-              </div>
-            )}
+        <!-- Stacked Core Philosophy & Guiding Aim -->
+        <div class="hero-stagger glass-surface mt-5 divide-y divide-[var(--border)] border-l-4 border-l-[var(--accent)]" style="--stagger: 3;">
+          <div class="flex flex-col gap-0.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              Core Philosophy
+            </span>
+            <p class="font-display text-base font-medium italic text-[var(--text)]">
+              “Always choose the right path.”
+            </p>
           </div>
+          <div class="flex flex-col gap-0.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              Guiding Aim
+            </span>
+            <p class="font-display text-base font-medium italic text-[var(--text)]">
+              “Better yourself.”
+            </p>
+          </div>
+        </div>
 
-          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1.5 pb-0.5 text-xs">
-            <div>
-              <p class="font-display text-sm font-semibold text-[var(--text)]">Chronicles</p>
-              <p class="text-[var(--text-muted)]">Code · Trails · Math &amp; Physics</p>
+        <!-- Primary Action + Instant Search -->
+        <div class="hero-stagger mt-5 flex flex-wrap items-center gap-2.5" style="--stagger: 4;">
+          <a href={`${baseUrl}projects`} class="pill-cta-primary">
+            Explore Projects →
+          </a>
+          <a href={`${baseUrl}contact`} class="pill-cta-secondary">
+            Contact &amp; Resume
+          </a>
+          <button type="button" class="pill-cta-secondary" data-open-omnibar>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <span>Quick Search</span>
+            <span class="kbd-hint" aria-hidden="true">⌘K</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Framed Glass Portrait + Floating Minion Buddy Above -->
+      <div class="hero-stagger lg:col-span-5" style="--stagger: 3;">
+        <div class="mx-auto max-w-sm">
+          <MinionThoughtWidget />
+          <div class="glass-surface relative p-2.5">
+            <div class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-[var(--surface-muted)]">
+              {portrait ? (
+                <Image
+                  src={portrait.src}
+                  alt={portrait.alt}
+                  widths={[400, 733]}
+                  sizes="(max-width: 1024px) 100vw, 38vw"
+                  format="webp"
+                  loading="eager"
+                  fetchpriority="high"
+                  class="h-full w-full object-cover object-top"
+                />
+              ) : (
+                <div class="flex h-full items-center justify-center p-6 text-center text-sm text-[var(--text-muted)]">
+                  Add your portrait to src/assets/profile/
+                </div>
+              )}
             </div>
-            <ViewerCounterBadge />
+
+            <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1.5 pb-0.5 text-xs">
+              <div>
+                <p class="font-display text-sm font-semibold text-[var(--text)]">Chronicles</p>
+                <p class="text-[var(--text-muted)]">Code · Trails · Math &amp; Physics</p>
+              </div>
+              <ViewerCounterBadge />
+            </div>
           </div>
         </div>
       </div>
     </div>
+
+    <!-- Band 2: Clean Full-Width 6-Tile Sections Row -->
+    <nav
+      aria-label="Primary chronicle sections"
+      class="hero-stagger mt-9 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
+      style="--stagger: 5;"
+    >
+      {quickSections.map((item) => (
+        <a
+          href={item.href}
+          class="glass-surface interactive group flex flex-col items-center justify-center gap-2.5 rounded-2xl px-3.5 py-4 text-center no-underline"
+        >
+          <span class="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--accent-soft)] text-[var(--accent)] transition-transform duration-200 group-hover:scale-105">
+            <SectionIcon name={item.key} class="h-5 w-5" />
+          </span>
+          <div>
+            <span class="block font-display text-sm font-semibold text-[var(--text)] transition-colors group-hover:text-[var(--accent)]">
+              {item.title}
+            </span>
+            <span class="mt-0.5 block text-[11px] text-[var(--text-muted)]">
+              {item.sub}
+            </span>
+          </div>
+        </a>
+      ))}
+    </nav>
   </div>
 </section>
