@@ -4,6 +4,7 @@ interface Props {
 }
 
 const { class: className = 'h-12 w-12' } = Astro.props;
+const uid = `crest-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 <svg
@@ -14,41 +15,79 @@ const { class: className = 'h-12 w-12' } = Astro.props;
   role="img"
   aria-label="Chronicles Swastik &amp; Summit Emblem"
 >
+  <defs>
+    <radialGradient id={`${uid}-glow`} cx="32" cy="19" r="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id={`${uid}-peak`} x1="22" y1="24" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3a4a5e" />
+      <stop offset="100%" stop-color="#22303f" />
+    </linearGradient>
+    <linearGradient id={`${uid}-ridge`} x1="12" y1="30" x2="34" y2="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6b847d" />
+      <stop offset="100%" stop-color="#48635d" />
+    </linearGradient>
+  </defs>
+
   <rect
-    x="3"
-    y="3"
-    width="58"
-    height="58"
-    rx="14"
-    fill="var(--bg)"
-    stroke="var(--text)"
-    stroke-width="1.35"
+    x="2.5"
+    y="2.5"
+    width="59"
+    height="59"
+    rx="16"
+    fill="var(--surface)"
+    stroke="var(--border)"
+    stroke-width="1.15"
   />
-  <g stroke="var(--accent)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M 31 8.2 L 31 14.2 L 43 14.2 L 43 20.2" />
-    <path d="M 31 20.2 L 37 20.2 L 37 8.2 L 43 8.2" />
+  <rect
+    x="6.5"
+    y="6.5"
+    width="51"
+    height="51"
+    rx="12.5"
+    stroke="var(--accent)"
+    stroke-opacity="0.16"
+    stroke-width="0.9"
+  />
+
+  <circle cx="32" cy="19" r="19" fill={`url(#${uid}-glow)`} />
+  <path
+    d="M 20.5 23.5 A 11.5 11.5 0 0 1 43.5 23.5"
+    stroke="var(--accent)"
+    stroke-opacity="0.3"
+    stroke-width="1.25"
+    stroke-linecap="round"
+  />
+
+  <g stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 26.5 10.5 L 26.5 16 L 37.5 16 L 37.5 21.5" />
+    <path d="M 26.5 21.5 L 32 21.5 L 32 10.5 L 37.5 10.5" />
   </g>
   <g fill="var(--accent)">
-    <circle cx="34" cy="11.2" r="0.9" />
-    <circle cx="40" cy="11.2" r="0.9" />
-    <circle cx="40" cy="17.2" r="0.9" />
-    <circle cx="34" cy="17.2" r="0.9" />
+    <circle cx="29.25" cy="13.25" r="0.9" />
+    <circle cx="34.75" cy="13.25" r="0.9" />
+    <circle cx="34.75" cy="18.75" r="0.9" />
+    <circle cx="29.25" cy="18.75" r="0.9" />
   </g>
-  <path d="M 11 50.5 L 22 31.5 L 34 50.5 Z" fill="var(--accent)" />
-  <path d="M 19.5 51.5 L 37 23.5 L 53.5 51.5 Z" fill="var(--text)" />
+
+  <path d="M 11.5 48.5 L 23 30.5 L 35.5 48.5 Z" fill={`url(#${uid}-ridge)`} fill-opacity="0.88" />
+  <path d="M 20.5 48.5 L 38 24 L 52.5 48.5 Z" fill={`url(#${uid}-peak)`} />
+  <path d="M 38 24 L 52.5 48.5 L 43.5 48.5 Z" fill="var(--surface)" fill-opacity="0.2" />
   <path
-    d="M 27.5 51.5 C 28 45.8, 43.2 44.5, 42 39.2 C 40.8 34.2, 31.2 35.5, 36.8 29.2"
-    stroke="var(--bg)"
-    stroke-width="3.2"
+    d="M 28.5 48.5 C 29.5 43, 42.5 42, 41.2 37.2 C 40 32.8, 32.5 34, 37.8 27.8"
+    stroke="var(--surface)"
+    stroke-width="2.75"
     stroke-linecap="round"
     fill="none"
   />
   <line
-    x1="11"
-    y1="51.5"
-    x2="53"
-    y2="51.5"
-    stroke="var(--text)"
+    x1="11.5"
+    y1="49"
+    x2="52.5"
+    y2="49"
+    stroke="#48635d"
+    stroke-opacity="0.55"
     stroke-width="1.8"
     stroke-linecap="round"
   />
