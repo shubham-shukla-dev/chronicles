@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import { getHeroPortrait } from '../../utils/assetLoader';
 import SectionIcon from '../ui/SectionIcon.astro';
@@ -10,7 +11,135 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   : `${import.meta.env.BASE_URL}/`;
 
 const pathname = Astro.url.pathname;
+const isHome = pathname === baseUrl || pathname === baseUrl.slice(0, -1) || pathname === '/';
 const portrait = getHeroPortrait();
+
+const [projects, hobbies, education, achievements] = await Promise.all([
+  getCollection('projects'),
+  getCollection('hobbies'),
+  getCollection('education'),
+  getCollection('achievements'),
+]);
+
+interface SearchItem {
+  group: string;
+  title: string;
+  meta: string;
+  href: string;
+  q: string;
+}
+
+const searchIndex: SearchItem[] = [
+  {
+    group: 'Sections',
+    title: 'Overview & Chronology',
+    meta: 'Hero, Career Timeline, Core Chronicles & Skills Matrix',
+    href: baseUrl,
+    q: 'overview home timeline chronology shubham shukla skills',
+  },
+  {
+    group: 'Sections',
+    title: 'Projects Hub',
+    meta: `${projects.length} systems · Personal GitHub & Organization (UKG / MediBuddy)`,
+    href: `${baseUrl}projects`,
+    q: 'projects hub personal github ukg medibuddy architecture systems',
+  },
+  {
+    group: 'Sections',
+    title: 'Hobbies & Pursuits Hub',
+    meta: `${hobbies.length} pursuits · Math, Physics, Trails, Running, Cycling & Music`,
+    href: `${baseUrl}hobbies`,
+    q: 'hobbies math physics hiking trekking running cycling typing music',
+  },
+  {
+    group: 'Sections',
+    title: 'Education & Coursework Hub',
+    meta: `${education.length} institutions · IIT Mandi, MSDDIC & JDPS Bhadohi`,
+    href: `${baseUrl}education`,
+    q: 'education iit mandi coursework btech intermediate high school',
+  },
+  {
+    group: 'Sections',
+    title: 'Achievements & Honors Hub',
+    meta: `${achievements.length} recognitions · UKG, MediBuddy, Practicum & Global Ranks`,
+    href: `${baseUrl}achievements`,
+    q: 'achievements honors awards rankings codeforces codechef icpc ukg',
+  },
+  {
+    group: 'Sections',
+    title: 'Skills & DSA Matrix',
+    meta: 'GFG 466 DSA, Codeforces Specialist, Java, Spring Boot, SQL, AWS',
+    href: `${baseUrl}#skills`,
+    q: 'skills dsa gfg codeforces java spring boot sql aws docker react',
+  },
+  {
+    group: 'Sections',
+    title: 'Contact & Resume (PDF)',
+    meta: 'Direct email, 1-page SWE resume viewer & social links',
+    href: `${baseUrl}contact`,
+    q: 'contact resume pdf email linkedin github hybrid remote',
+  },
+  ...projects
+    .sort((a, b) => a.data.order - b.data.order)
+    .map((p) => ({
+      group: 'Projects',
+      title: p.data.title,
+      meta: `${p.data.organization ?? p.data.track} · ${p.data.timeline ?? p.data.year} · ${p.data.category}`,
+      href: `${baseUrl}projects/${p.slug}`,
+      q: `project ${p.data.title} ${p.data.subtitle ?? ''} ${p.data.summary} ${p.data.organization ?? ''} ${p.data.tags.join(' ')}`.toLowerCase(),
+    })),
+  ...education
+    .sort((a, b) => b.data.startYear - a.data.startYear)
+    .map((e) => ({
+      group: 'Education',
+      title: `${e.data.institution} — ${e.data.degree}`,
+      meta: `${e.data.timeline ?? `${e.data.startYear}–${e.data.endYear}`}`,
+      href: `${baseUrl}education/${e.slug}`,
+      q: `education ${e.data.institution} ${e.data.degree} ${e.data.summary}`.toLowerCase(),
+    })),
+  ...achievements
+    .sort((a, b) => a.data.order - b.data.order)
+    .map((a) => ({
+      group: 'Achievements',
+      title: a.data.title,
+      meta: `${a.data.category} · ${a.data.date}`,
+      href: `${baseUrl}achievements/${a.slug}`,
+      q: `achievement ${a.data.title} ${a.data.description} ${a.data.category}`.toLowerCase(),
+    })),
+  ...hobbies
+    .sort((a, b) => a.data.order - b.data.order)
+    .map((h) => ({
+      group: 'Hobbies',
+      title: h.data.title,
+      meta: `${h.data.category} · ${h.data.level}`,
+      href: `${baseUrl}hobbies/${h.slug}`,
+      q: `hobby ${h.data.title} ${h.data.summary} ${h.data.category}`.toLowerCase(),
+    })),
+];
+
+const serializedIndex = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
+
+const backFallback = pathname.includes('/projects/')
+  ? `${baseUrl}projects`
+  : pathname.includes('/hobbies/')
+    ? `${baseUrl}hobbies`
+    : pathname.includes('/education/')
+      ? `${baseUrl}education`
+      : pathname.includes('/achievements/')
+        ? `${baseUrl}achievements`
+        : baseUrl;
+
+const sectionLabel = pathname.includes('/projects')
+  ? 'projects'
+  : pathname.includes('/hobbies')
+    ? 'hobbies'
+    : pathname.includes('/education')
+      ? 'education'
+      : pathname.includes('/achievements')
+        ? 'achievements'
+        : pathname.includes('/contact')
+          ? 'contact'
+          : 'chronicles';
 
 const navLinks = [
   { key: 'projects', label: 'Projects', href: `${baseUrl}projects`, match: '/projects' },
@@ -59,59 +188,91 @@ const ambientOptions = [
 ] as const;
 ---
 
-<header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md">
-  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-    <a
-      href={baseUrl}
-      aria-current={pathname === baseUrl || pathname === baseUrl.slice(0, -1) ? 'page' : undefined}
-      class="inline-flex min-h-11 items-center gap-2.5 font-display text-xl font-semibold tracking-tight text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
-    >
-      {portrait ? (
-        <Image
-          src={portrait.src}
-          alt={portrait.alt}
-          widths={[64, 128]}
-          sizes="32px"
-          format="webp"
-          loading="eager"
-          class="h-8 w-8 rounded-full border border-[var(--border)] object-cover object-top"
+<div class="topbar-wrap">
+  <header class="topbar" role="banner">
+    <div class="nav-cluster">
+      <a
+        href={baseUrl}
+        aria-current={isHome ? 'page' : undefined}
+        class="icon-pill-btn brand-mini focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        aria-label="Shubham Shukla — Overview"
+        title="Overview"
+      >
+        {portrait ? (
+          <Image
+            src={portrait.src}
+            alt={portrait.alt}
+            widths={[64, 128]}
+            sizes="26px"
+            format="webp"
+            loading="eager"
+            class="h-6 w-6 rounded-full border border-[var(--border)] object-cover object-top"
+          />
+        ) : (
+          <span class="inline-block h-2.5 w-2.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+        )}
+        <span class="font-display">Shubham Shukla</span>
+      </a>
+
+      <button
+        type="button"
+        id="navBackBtn"
+        data-fallback-href={backFallback}
+        disabled={isHome}
+        aria-label="Go back"
+        title="Back"
+        class="icon-pill-btn focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="omnibar-wrap">
+      <div class="omnibar" id="chronicleOmnibar">
+        <span class="omnibar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+        </span>
+        <label for="chronicleSearchInput" class="sr-only">Search projects, hobbies, education, honors, or skills</label>
+        <input
+          type="text"
+          id="chronicleSearchInput"
+          class="omnibar-input"
+          placeholder={`${sectionLabel} — search projects, education, honors…`}
+          autocomplete="off"
+          spellcheck="false"
+          role="combobox"
+          aria-expanded="false"
+          aria-controls="chronicleSearchResults"
+          aria-autocomplete="list"
         />
-      ) : (
-        <span class="inline-block h-2.5 w-2.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
-      )}
-      <span>Shubham Shukla</span>
-      <span class="hidden text-xs font-normal text-[var(--text-muted)] xl:inline">/ Chronicles</span>
-    </a>
+        <span class="kbd-hint" aria-hidden="true">⌘K</span>
+        <button type="button" class="search-clear-btn" id="chronicleSearchClear" aria-label="Clear search">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="omnibar-results" id="chronicleSearchResults" role="listbox" aria-label="Search results" hidden></div>
+    </div>
 
-    <nav class="hidden items-center gap-0.5 md:flex lg:gap-1" aria-label="Primary">
-      {navLinks.map((item) => {
-        const isActive = item.match !== '/#skills' && pathname.includes(item.match);
-        return (
-          <a
-            href={item.href}
-            aria-current={isActive ? 'page' : undefined}
-            class="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--accent)] aria-[current=page]:bg-[var(--surface-muted)] aria-[current=page]:text-[var(--accent)] aria-[current=page]:font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] lg:px-2.5 lg:text-sm"
-          >
-            <SectionIcon name={item.key} class="h-3.5 w-3.5 shrink-0 lg:h-4 lg:w-4" />
-            <span>{item.label}</span>
-          </a>
-        );
-      })}
-    </nav>
-
-    <div class="flex items-center gap-1.5">
+    <div class="nav-cluster">
       <button
         type="button"
         id="appearance-trigger"
         popovertarget="appearance-popover"
         aria-label="Customize mode and theme"
-        class="AppearanceTrigger inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        class="AppearanceTrigger icon-pill-btn text-xs font-semibold text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
       >
         <span class="inline-flex items-center -space-x-1" aria-hidden="true">
           <span class="h-3 w-3 rounded-full border border-[var(--border)] bg-[var(--bg)]"></span>
           <span class="h-3 w-3 rounded-full border border-[var(--surface)] bg-[var(--accent)]"></span>
         </span>
-        <span data-appearance-summary>Soft Eye · Retro</span>
+        <span data-appearance-summary class="hidden sm:inline">Soft Eye · Retro</span>
         <svg class="h-3.5 w-3.5 text-[var(--text-muted)]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
         </svg>
@@ -232,20 +393,20 @@ const ambientOptions = [
         aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
-        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:bg-[var(--surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] md:hidden"
+        class="icon-pill-btn text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        title="Sections Menu"
       >
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </button>
     </div>
-  </div>
-  <div class="ScrollProgress" aria-hidden="true"></div>
-</header>
+  </header>
+</div>
 
 <dialog class="Drawer" id="mobile-nav-drawer" aria-label="Navigation drawer">
   <div class="Drawer-scroller">
-    <nav class="Drawer-sheet p-5" aria-label="Mobile navigation">
+    <nav class="Drawer-sheet p-5" aria-label="Site navigation">
       <div class="flex items-center justify-between border-b border-[var(--border)] pb-4">
         <span class="font-display text-lg font-semibold">Shubham Shukla</span>
         <button
@@ -265,7 +426,7 @@ const ambientOptions = [
         <li>
           <a
             href={baseUrl}
-            aria-current={pathname === baseUrl || pathname === baseUrl.slice(0, -1) ? 'page' : undefined}
+            aria-current={isHome ? 'page' : undefined}
             data-drawer-link
             class="flex min-h-11 items-center gap-3 rounded-lg px-3.5 py-2.5 text-base font-medium text-[var(--text)] transition-colors hover:bg-[var(--surface-muted)] aria-[current=page]:bg-[var(--surface-muted)] aria-[current=page]:text-[var(--accent)] aria-[current=page]:font-semibold"
           >
@@ -312,7 +473,175 @@ const ambientOptions = [
   </div>
 </dialog>
 
+<script type="application/json" id="chronicle-search-index" is:inline set:html={serializedIndex}></script>
+
 <script>
+  interface SearchItem {
+    group: string;
+    title: string;
+    meta: string;
+    href: string;
+    q: string;
+  }
+
+  // Back pill button
+  const backBtn = document.getElementById('navBackBtn') as HTMLButtonElement | null;
+  backBtn?.addEventListener('click', () => {
+    const fallback = backBtn.dataset.fallbackHref || '/';
+    if (window.history.length > 1 && document.referrer.startsWith(window.location.origin)) {
+      window.history.back();
+    } else {
+      window.location.href = fallback;
+    }
+  });
+
+  // Omnibar Search
+  const omnibar = document.getElementById('chronicleOmnibar');
+  const searchInput = document.getElementById('chronicleSearchInput') as HTMLInputElement | null;
+  const searchResults = document.getElementById('chronicleSearchResults');
+  const searchClear = document.getElementById('chronicleSearchClear');
+  const indexEl = document.getElementById('chronicle-search-index');
+
+  let searchItems: SearchItem[] = [];
+  if (indexEl?.textContent) {
+    try {
+      searchItems = JSON.parse(indexEl.textContent) as SearchItem[];
+    } catch {}
+  }
+
+  let activeIdx = -1;
+  let visibleResults: SearchItem[] = [];
+
+  const escHtml = (str: string) =>
+    str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const closeSearch = () => {
+    if (!searchResults || !searchInput) return;
+    searchResults.hidden = true;
+    searchInput.setAttribute('aria-expanded', 'false');
+    activeIdx = -1;
+  };
+
+  const renderSearch = (query: string) => {
+    if (!searchResults || !searchInput) return;
+    const term = query.trim().toLowerCase();
+    const tokens = term ? term.split(/\s+/).filter(Boolean) : [];
+    const matched = tokens.length
+      ? searchItems.filter((item) => tokens.every((tk) => item.q.includes(tk)))
+      : searchItems.slice(0, 8);
+
+    visibleResults = matched.slice(0, 14);
+    activeIdx = visibleResults.length > 0 ? 0 : -1;
+
+    if (visibleResults.length === 0) {
+      searchResults.innerHTML = `<div class="search-empty">No matching project, course, honor, or pursuit found.</div>`;
+    } else {
+      const grouped = new Map<string, SearchItem[]>();
+      for (const item of visibleResults) {
+        const list = grouped.get(item.group) || [];
+        list.push(item);
+        grouped.set(item.group, list);
+      }
+
+      let html = '';
+      let globalIdx = 0;
+      for (const [group, items] of grouped.entries()) {
+        html += `<div class="search-group-label">${escHtml(group)}</div>`;
+        for (const item of items) {
+          html += `<a class="search-item" href="${escHtml(item.href)}" role="option" data-result-idx="${globalIdx}" aria-selected="${globalIdx === 0 ? 'true' : 'false'}">
+            <span class="search-dot" aria-hidden="true">→</span>
+            <span class="search-item-body">
+              <span class="search-item-title">${escHtml(item.title)}</span>
+              <span class="search-item-meta">${escHtml(item.meta)}</span>
+            </span>
+          </a>`;
+          globalIdx++;
+        }
+      }
+      searchResults.innerHTML = html;
+    }
+
+    searchResults.hidden = false;
+    searchInput.setAttribute('aria-expanded', 'true');
+  };
+
+  searchInput?.addEventListener('focus', () => {
+    renderSearch(searchInput.value);
+  });
+
+  searchInput?.addEventListener('input', () => {
+    omnibar?.classList.toggle('has-value', searchInput.value.length > 0);
+    renderSearch(searchInput.value);
+  });
+
+  searchClear?.addEventListener('click', () => {
+    if (!searchInput) return;
+    searchInput.value = '';
+    omnibar?.classList.remove('has-value');
+    renderSearch('');
+    searchInput.focus();
+  });
+
+  searchInput?.addEventListener('keydown', (event) => {
+    if (!searchResults || searchResults.hidden) return;
+    const rows = Array.from(searchResults.querySelectorAll<HTMLAnchorElement>('.search-item'));
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      if (rows.length > 0) {
+        activeIdx = (activeIdx + 1) % rows.length;
+        rows.forEach((r, idx) => r.setAttribute('aria-selected', idx === activeIdx ? 'true' : 'false'));
+        rows[activeIdx]?.scrollIntoView({ block: 'nearest' });
+      }
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      if (rows.length > 0) {
+        activeIdx = (activeIdx - 1 + rows.length) % rows.length;
+        rows.forEach((r, idx) => r.setAttribute('aria-selected', idx === activeIdx ? 'true' : 'false'));
+        rows[activeIdx]?.scrollIntoView({ block: 'nearest' });
+      }
+    } else if (event.key === 'Enter' && activeIdx >= 0 && rows[activeIdx]) {
+      event.preventDefault();
+      rows[activeIdx].click();
+    } else if (event.key === 'Escape') {
+      closeSearch();
+      searchInput.blur();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (event.target instanceof Element && !event.target.closest('.omnibar-wrap')) {
+      closeSearch();
+    }
+  });
+
+  document.querySelectorAll('[data-open-omnibar]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      searchInput?.focus();
+      if (searchInput) renderSearch(searchInput.value);
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      searchInput?.focus();
+      searchInput?.select();
+    } else if (
+      event.key === '/' &&
+      document.activeElement?.tagName !== 'INPUT' &&
+      document.activeElement?.tagName !== 'TEXTAREA' &&
+      document.activeElement?.tagName !== 'SELECT'
+    ) {
+      event.preventDefault();
+      searchInput?.focus();
+    }
+  });
+
+  // Mobile / Sections Drawer
   const drawer = document.getElementById('mobile-nav-drawer') as HTMLDialogElement | null;
   const openBtn = document.getElementById('drawer-open') as HTMLButtonElement | null;
   const closeBtn = document.getElementById('drawer-close') as HTMLButtonElement | null;
@@ -497,7 +826,6 @@ const ambientOptions = [
     });
   });
 
-  // Cross-tab synchronization
   window.addEventListener('storage', (event) => {
     if (
       event.key === 'chronicle-mode' ||
@@ -514,7 +842,6 @@ const ambientOptions = [
     }
   });
 
-  // Lightweight progressive fallback if Popover API is unavailable
   const appearanceTrigger = document.getElementById('appearance-trigger') as HTMLButtonElement | null;
   const appearancePopover = document.getElementById('appearance-popover') as HTMLElement | null;
   if (appearanceTrigger && appearancePopover && !Object.hasOwn(HTMLElement.prototype, 'popover')) {

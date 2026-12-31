@@ -30,13 +30,13 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   title={`${entry.data.title} — Achievements — Chronicles`}
   description={entry.data.description}
 >
-  <article class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-sm text-[var(--text-muted)]">
-      <a href={baseUrl} class="hover:text-[var(--text)]">Overview</a>
+  <article class="chronicle-shell">
+    <nav aria-label="Breadcrumb" class="chronicle-breadcrumb">
+      <a href={baseUrl}>Overview</a>
       <span aria-hidden="true">/</span>
-      <a href={`${baseUrl}achievements`} class="hover:text-[var(--text)]">Achievements</a>
+      <a href={`${baseUrl}achievements`}>Achievements</a>
       <span aria-hidden="true">/</span>
-      <span class="font-medium text-[var(--text)]">{entry.data.title}</span>
+      <span class="chronicle-breadcrumb-current">{entry.data.title}</span>
     </nav>
 
     <header class="mt-6 grid grid-cols-1 items-center gap-8 border-b border-[var(--border)] pb-10 lg:grid-cols-12">

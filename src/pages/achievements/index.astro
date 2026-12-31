@@ -19,45 +19,33 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   title="Achievements & Honors — Shubham Shukla — Chronicles"
   description="UKG engineering recognition, Internship Star of the Month, IIT Mandi Design Practicum 3rd rank, and Codeforces / CodeChef global ranks."
 >
-  <section class="border-b border-[var(--border)] bg-[var(--surface-muted)]/35">
-    <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
-      <div class="lg:col-span-7">
-        <a
-          href={baseUrl}
-          class="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)]"
-        >
-          ← Back to Overview
-        </a>
-        <p class="mt-3 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-          Step 2 · Achievements Hub
-        </p>
-        <h1 class="fluid-hero-title mt-2 font-display font-semibold text-[var(--text)]">
-          Awards, Recognition &amp; Rankings
-        </h1>
-        <p class="mt-4 max-w-2xl text-base text-[var(--text-muted)] sm:text-lg">
-          Engineering recognition at UKG and during my internship, IIT Mandi Design Practicum distinction evaluated by Industrial Experts, and top global contest rankings on CodeChef and Codeforces. Select any item below to view certificates, citations, and milestone graphs.
-        </p>
+  <div class="chronicle-shell">
+    <nav aria-label="Breadcrumb" class="chronicle-breadcrumb">
+      <a href={baseUrl}>Overview</a>
+      <span aria-hidden="true">/</span>
+      <span class="chronicle-breadcrumb-current">Achievements &amp; Honors</span>
+    </nav>
 
-        <div class="mt-6 flex flex-wrap gap-3 text-xs font-medium text-[var(--text)]">
-          <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5">
-            {items.length} Major Distinctions
-          </span>
-          <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5">
-            Selection Funnel Graphs
-          </span>
-          <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5">
-            Evaluation Rubric Charts
-          </span>
+    <header class="hub-header">
+      <div class="min-w-0 flex-1">
+        <span class="hub-eyebrow">Recognition · Awards &amp; Rankings</span>
+        <h1 class="hub-title">Awards, Recognition &amp; Rankings</h1>
+        <p class="hub-desc">
+          Engineering recognition at UKG and during my internship, IIT Mandi Design Practicum distinction evaluated by Industrial Experts, and top global contest rankings on CodeChef and Codeforces.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="stat-chip">{items.length} Major Distinctions</span>
+          <span class="stat-chip">Selection Funnel Graphs</span>
+          <span class="stat-chip">Evaluation Rubric Charts</span>
         </div>
       </div>
 
-      <div class="lg:col-span-5">
+      <div class="w-full max-w-sm lg:w-72 [&>*]:rounded-2xl">
         <SectionHeroVisual kind="achievements" />
       </div>
-    </div>
-  </section>
+    </header>
 
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <section>
     <div
       class="mb-8 flex gap-2 overflow-x-auto pb-2"
       role="group"
@@ -84,9 +72,8 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
           <article
             data-ach-card
             data-reveal
-            data-sheen
             data-category={entry.data.category}
-            class="card-sheen group flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
+            class="glass-surface interactive group flex flex-col overflow-hidden"
           >
             <a
               href={`${baseUrl}achievements/${entry.slug}`}
@@ -129,7 +116,8 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
         );
       })}
     </div>
-  </section>
+    </section>
+  </div>
 </BaseLayout>
 
 <script>

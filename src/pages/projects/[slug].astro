@@ -31,14 +31,14 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   title={`${project.data.title} — Projects — Chronicles`}
   description={project.data.summary}
 >
-  <article class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+  <article class="chronicle-shell">
     <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-sm text-[var(--text-muted)]">
-      <a href={baseUrl} class="hover:text-[var(--text)]">Overview</a>
+    <nav aria-label="Breadcrumb" class="chronicle-breadcrumb">
+      <a href={baseUrl}>Overview</a>
       <span aria-hidden="true">/</span>
-      <a href={`${baseUrl}projects`} class="hover:text-[var(--text)]">Projects</a>
+      <a href={`${baseUrl}projects`}>Projects</a>
       <span aria-hidden="true">/</span>
-      <span class="font-medium text-[var(--text)]">{project.data.title}</span>
+      <span class="chronicle-breadcrumb-current">{project.data.title}</span>
     </nav>
 
     <!-- Project Dedicated Hero -->

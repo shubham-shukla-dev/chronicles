@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import SectionHeader from '../ui/SectionHeader.astro';
 import Badge from '../ui/Badge.astro';
 import DsaCodingProfile from '../visuals/DsaCodingProfile.astro';
 
@@ -8,41 +7,37 @@ const skillDocs = await getCollection('skills');
 const groups = skillDocs.flatMap((doc) => doc.data.groups);
 ---
 
-<section id="skills" class="scroll-mt-20 border-t border-[var(--border)] py-16 sm:py-24">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <SectionHeader
-      eyebrow="DSA, Technical Stack & Collaboration"
-      title="Skills &amp; Engineering Tools"
-      subtitle="Data Structures & Algorithms depth alongside languages, backend frameworks, databases, cloud & DevOps, observability, and remote/hybrid collaboration."
-    />
-
-    <DsaCodingProfile />
-
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-      {groups.map((group) => (
-        <div
-          data-reveal
-          data-sheen
-          class="card-sheen rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 transition-colors hover:border-[var(--accent)]"
-        >
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="font-display text-lg font-semibold text-[var(--text)]">
-              {group.category}
-            </h3>
-            <span class="text-xs font-medium text-[var(--text-muted)]">
-              {group.items.length}
-            </span>
-          </div>
-
-          <div class="mt-4 flex flex-wrap gap-2">
-            {group.items.map((skill) => (
-              <Badge variant="default" class="px-3 py-1 text-xs">
-                {skill.name}
-              </Badge>
-            ))}
-          </div>
-        </div>
-      ))}
+<section id="skills" class="scroll-mt-24 pt-12">
+  <div class="section-header-row">
+    <div>
+      <span class="hub-eyebrow mb-0.5">DSA, Engineering Stack &amp; Collaboration</span>
+      <h2 class="section-title-sm text-xl">Skills &amp; Engineering Tools</h2>
     </div>
+    <span class="section-caption">Core algorithms alongside production languages, frameworks, cloud &amp; remote delivery</span>
+  </div>
+
+  <div class="glass-surface mb-5 p-4 sm:p-6">
+    <DsaCodingProfile />
+  </div>
+
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    {groups.map((group) => (
+      <div class="glass-surface interactive p-5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-display text-lg font-semibold text-[var(--text)]">
+            {group.category}
+          </h3>
+          <span class="subject-chip">{group.items.length}</span>
+        </div>
+
+        <div class="mt-3.5 flex flex-wrap gap-1.5">
+          {group.items.map((skill) => (
+            <Badge variant="default" class="px-2.5 py-0.5 text-xs">
+              {skill.name}
+            </Badge>
+          ))}
+        </div>
+      </div>
+    ))}
   </div>
 </section>

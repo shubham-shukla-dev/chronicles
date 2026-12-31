@@ -3,24 +3,73 @@ import BaseLayout from '../components/layout/BaseLayout.astro';
 import HeroSection from '../components/sections/HeroSection.astro';
 import OverviewSummaryCards from '../components/sections/OverviewSummaryCards.astro';
 import SkillsMatrix from '../components/sections/SkillsMatrix.astro';
-import SectionHeader from '../components/ui/SectionHeader.astro';
 import ChronicleTimeline from '../components/visuals/ChronicleTimeline.astro';
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const pathStages = [
+  { label: 'Timeline (2018–2027)', href: '#timeline' },
+  { label: 'Projects', href: `${baseUrl}projects` },
+  { label: 'Hobbies', href: `${baseUrl}hobbies` },
+  { label: 'Education', href: `${baseUrl}education` },
+  { label: 'Honors', href: `${baseUrl}achievements` },
+];
+
+const pathDirect = [
+  { label: 'Skills & DSA', href: '#skills' },
+  { label: 'Contact & Resume', href: `${baseUrl}contact` },
+];
 ---
 
 <BaseLayout>
   <HeroSection />
 
-  <section id="timeline" class="scroll-mt-20 border-b border-[var(--border)] py-16 sm:py-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <SectionHeader
-        eyebrow="Chronological Chronicle · 2018 → Jan 2027"
-        title="Academic &amp; Engineering Timeline"
-        subtitle="Start from Class 10th (2018), Class 12th + IIT JEE (2020), IIT Mandi CSE (2020–Jun 2024), 2021 DSA peak, and 2022 personal systems through MediBuddy SDE Intern (Jan–Jun 2023), UKG Software Engineer (Jul 2024–Current), and Incoming Senior SWE (Jan 2027). Click any milestone or pill link to open its section directly."
-      />
-      <ChronicleTimeline compact={false} showHeader={false} instanceId="landing-chronicle-timeline" />
-    </div>
-  </section>
+  <div class="chronicle-shell">
+    <!-- Chronological Navigation Path before Core Chronicles -->
+    <section aria-labelledby="chronicle-path-heading">
+      <div class="section-header-row mt-2">
+        <h2 id="chronicle-path-heading" class="section-title-sm">Chronicle Navigation Path</h2>
+        <span class="section-caption">Jump across milestones, chapters &amp; engineering skills</span>
+      </div>
 
-  <OverviewSummaryCards />
-  <SkillsMatrix />
+      <nav class="glass-surface study-path-card" aria-label="Chronicle path">
+        <div class="study-path-row">
+          {pathStages.map((step, i) => (
+            <>
+              {i > 0 && <span class="study-path-arrow" aria-hidden="true">→</span>}
+              <a href={step.href} class="study-path-node">
+                <span class="study-path-dot" aria-hidden="true"></span>
+                <span>{step.label}</span>
+              </a>
+            </>
+          ))}
+          <span class="study-path-divider" aria-hidden="true"></span>
+          {pathDirect.map((item) => (
+            <a href={item.href} class="study-path-node">
+              <span>{item.label}</span>
+            </a>
+          ))}
+        </div>
+      </nav>
+    </section>
+
+    <OverviewSummaryCards />
+
+    <section id="timeline" class="scroll-mt-24 pt-10">
+      <div class="section-header-row">
+        <div>
+          <span class="hub-eyebrow mb-0.5">Chronology · 2018 → Jan 2027</span>
+          <h2 class="section-title-sm text-xl">Academic &amp; Engineering Timeline</h2>
+        </div>
+        <span class="section-caption">Click any milestone or pill link to inspect that stage</span>
+      </div>
+      <div class="glass-surface p-4 sm:p-6">
+        <ChronicleTimeline compact={false} showHeader={false} instanceId="landing-chronicle-timeline" />
+      </div>
+    </section>
+
+    <SkillsMatrix />
+  </div>
 </BaseLayout>
