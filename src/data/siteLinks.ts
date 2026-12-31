@@ -19,7 +19,7 @@ export const CONTACT_DETAILS = {
   resumeFile: 'Shubham_Shukla_Resume.pdf',
   location: 'Noida, India (Hybrid)',
   preferredWorkStyle: 'Fully Remote / Hybrid',
-  role: 'Software Engineer · Incoming Senior SWE (Jan 2027)',
+  role: 'Senior Software Engineer · UKG',
 } as const;
 
 export const SOCIAL_PROFILES = [
