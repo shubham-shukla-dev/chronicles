@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import ChronicleCrest from '../ui/ChronicleCrest.astro';
-import MinionThoughtWidget from '../ui/MinionThoughtWidget.astro';
 import SectionIcon from '../ui/SectionIcon.astro';
 import ViewerCounterBadge from '../ui/ViewerCounterBadge.astro';
 import { getHeroPortrait } from '../../utils/assetLoader';
@@ -58,38 +57,11 @@ const quickSections = [
       </div>
     </div>
 
-    <!-- Band 2: Editorial Bio & Philosophy Left + Framed Portrait Right -->
+    <!-- Band 2: Portrait Left + Editorial Bio & Philosophy Right -->
     <div class="mt-9 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-      <div class="hero-stagger lg:col-span-7" style="--stagger: 4;">
-        <p class="max-w-xl text-base leading-relaxed text-[var(--text-muted)] sm:text-[1.06rem]">
-          Always a learner at heart, I thrive on building reliable backend and distributed payroll systems—tackling engineering challenges with clear thinking and recharging through <span class="font-medium text-[var(--text)]">mathematics, physics, running, and Himalayan trails</span>.
-        </p>
-
-        <!-- Stacked Core Philosophy & Guiding Aim -->
-        <div class="glass-surface mt-6 divide-y divide-[var(--border)] border-l-4 border-l-[var(--accent)]">
-          <div class="flex flex-col gap-0.5 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-            <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
-              Core Philosophy
-            </span>
-            <p class="font-display text-base font-medium italic text-[var(--text)]">
-              “Always choose the right path.”
-            </p>
-          </div>
-          <div class="flex flex-col gap-0.5 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-            <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
-              Guiding Aim
-            </span>
-            <p class="font-display text-base font-medium italic text-[var(--text)]">
-              “Better yourself.”
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Framed Glass Portrait + Floating Minion Buddy Above -->
+      <!-- Framed Glass Portrait (Left) -->
       <div class="hero-stagger lg:col-span-5" style="--stagger: 4;">
         <div class="mx-auto max-w-sm">
-          <MinionThoughtWidget />
           <div class="glass-surface relative p-2.5">
             <div class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-[var(--surface-muted)]">
               {portrait ? (
@@ -117,6 +89,33 @@ const quickSections = [
               </div>
               <ViewerCounterBadge />
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editorial Bio & Stacked Philosophy (Right) -->
+      <div class="hero-stagger lg:col-span-7" style="--stagger: 4;">
+        <p class="max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-[1.06rem]">
+          Always a learner at heart, I thrive on building reliable backend and distributed payroll systems—tackling engineering challenges with clear thinking and recharging through <span class="font-medium text-[var(--text)]">mathematics, physics, running, and Himalayan trails</span>.
+        </p>
+
+        <!-- Stacked Core Philosophy & Guiding Aim -->
+        <div class="glass-surface mt-6 divide-y divide-[var(--border)] border-l-4 border-l-[var(--accent)]">
+          <div class="flex flex-col gap-1 px-5 py-4">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              Core Philosophy
+            </span>
+            <p class="font-display text-lg font-medium italic text-[var(--text)]">
+              “Always choose the right path.”
+            </p>
+          </div>
+          <div class="flex flex-col gap-1 px-5 py-4">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              Guiding Aim
+            </span>
+            <p class="font-display text-lg font-medium italic text-[var(--text)]">
+              “Better yourself.”
+            </p>
           </div>
         </div>
       </div>

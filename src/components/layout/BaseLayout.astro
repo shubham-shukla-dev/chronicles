@@ -4,6 +4,7 @@ import '../../styles/global.css';
 import Navbar from './Navbar.astro';
 import Footer from './Footer.astro';
 import LightboxModal from '../ui/LightboxModal.astro';
+import MinionThoughtWidget from '../ui/MinionThoughtWidget.astro';
 import AmbientBackground from './AmbientBackground.astro';
 import { getHeroPortrait } from '../../utils/assetLoader';
 
@@ -148,6 +149,7 @@ const ogImageUrl = ogPortrait
       <Footer />
     </div>
     <LightboxModal />
+    <MinionThoughtWidget />
 
     <script>
       const prefersMotion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
