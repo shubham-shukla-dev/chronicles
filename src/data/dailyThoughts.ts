@@ -4,174 +4,68 @@ export interface DailyThought {
 }
 
 export const DAILY_THOUGHTS: DailyThought[] = [
-  {
-    quote: 'Arise, awake, and stop not until the goal is reached.',
-    author: 'Swami Vivekananda',
-  },
-  {
-    quote: 'Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.',
-    author: 'Dr. A. P. J. Abdul Kalam',
-  },
-  {
-    quote: 'Do not wait for leaders; do it alone, person to person.',
-    author: 'Mother Teresa',
-  },
-  {
-    quote: 'In the middle of difficulty lies opportunity.',
-    author: 'Albert Einstein',
-  },
-  {
-    quote: 'It does not matter how slowly you go as long as you do not stop.',
-    author: 'Confucius',
-  },
-  {
-    quote: 'We are what we repeatedly do. Excellence, then, is not an act, but a habit.',
-    author: 'Will Durant',
-  },
-  {
-    quote: 'You have power over your mind—not outside events. Realize this, and you will find strength.',
-    author: 'Marcus Aurelius',
-  },
-  {
-    quote: 'The impediment to action advances action. What stands in the way becomes the way.',
-    author: 'Marcus Aurelius',
-  },
-  {
-    quote: 'First, solve the problem. Then, write the code.',
-    author: 'John Johnson',
-  },
-  {
-    quote: 'What I cannot create, I do not understand.',
-    author: 'Richard P. Feynman',
-  },
-  {
-    quote: 'Nothing in life is to be feared, it is only to be understood. Now is the time to understand more, so that we may fear less.',
-    author: 'Marie Curie',
-  },
-  {
-    quote: 'You can’t cross the sea merely by standing and staring at the water.',
-    author: 'Rabindranath Tagore',
-  },
-  {
-    quote: 'Be the change that you wish to see in the world.',
-    author: 'Mahatma Gandhi',
-  },
-  {
-    quote: 'It always seems impossible until it’s done.',
-    author: 'Nelson Mandela',
-  },
-  {
-    quote: 'The best way to predict the future is to invent it.',
-    author: 'Alan Kay',
-  },
-  {
-    quote: 'Simplicity is prerequisite for reliability.',
-    author: 'Edsger W. Dijkstra',
-  },
-  {
-    quote: 'A ship in port is safe, but that’s not what ships are built for.',
-    author: 'Grace Hopper',
-  },
-  {
-    quote: 'Imagination is more important than knowledge. Knowledge is limited. Imagination encircles the world.',
-    author: 'Albert Einstein',
-  },
-  {
-    quote: 'Success is not final, failure is not fatal: it is the courage to continue that counts.',
-    author: 'Winston S. Churchill',
-  },
-  {
-    quote: 'Believe you can and you’re halfway there.',
-    author: 'Theodore Roosevelt',
-  },
-  {
-    quote: 'We can only see a short distance ahead, but we can see plenty there that needs to be done.',
-    author: 'Alan Turing',
-  },
-  {
-    quote: 'Knowing is not enough, we must apply. Willing is not enough, we must do.',
-    author: 'Bruce Lee',
-  },
-  {
-    quote: 'We suffer more often in imagination than in reality.',
-    author: 'Seneca',
-  },
-  {
-    quote: 'No man was ever wise by chance.',
-    author: 'Seneca',
-  },
-  {
-    quote: 'Don’t explain your philosophy. Embody it.',
-    author: 'Epictetus',
-  },
-  {
-    quote: 'Between stimulus and response there is a space. In that space is our power to choose our response.',
-    author: 'Viktor E. Frankl',
-  },
-  {
-    quote: 'Somewhere, something incredible is waiting to be known.',
-    author: 'Carl Sagan',
-  },
-  {
-    quote: 'Simplicity is the ultimate sophistication.',
-    author: 'Leonardo da Vinci',
-  },
-  {
-    quote: 'The only way to do great work is to love what you do.',
-    author: 'Steve Jobs',
-  },
-  {
-    quote: 'Whether you think you can, or you think you can’t—you’re right.',
-    author: 'Henry Ford',
-  },
-  {
-    quote: 'Take up one idea. Make that one idea your life—think of it, dream of it, live on that idea.',
-    author: 'Swami Vivekananda',
-  },
-  {
-    quote: 'Go confidently in the direction of your dreams. Live the life you have imagined.',
-    author: 'Henry David Thoreau',
-  },
-  {
-    quote: 'If I have seen further it is by standing on the shoulders of Giants.',
-    author: 'Isaac Newton',
-  },
-  {
-    quote: 'Well done is better than well said.',
-    author: 'Benjamin Franklin',
-  },
-  {
-    quote: 'An investment in knowledge pays the best interest.',
-    author: 'Benjamin Franklin',
-  },
-  {
-    quote: 'Hardships often prepare ordinary people for an extraordinary destiny.',
-    author: 'C. S. Lewis',
-  },
-  {
-    quote: 'Do what you can, with what you have, where you are.',
-    author: 'Theodore Roosevelt',
-  },
-  {
-    quote: 'Whatever you are, be a good one.',
-    author: 'Abraham Lincoln',
-  },
-  {
-    quote: 'Stay hungry, stay foolish.',
-    author: 'Steve Jobs',
-  },
-  {
-    quote: 'Everything you can imagine is real.',
-    author: 'Pablo Picasso',
-  },
-  {
-    quote: 'Light tomorrow with today.',
-    author: 'Elizabeth Barrett Browning',
-  },
-  {
-    quote: 'Act as if what you do makes a difference. It does.',
-    author: 'William James',
-  },
+  { quote: 'The road is hard. Keep walking.', author: 'Chronicles · Field Note 01' },
+  { quote: 'Progress is slow. Stay devoted.', author: 'Chronicles · Field Note 02' },
+  { quote: 'The climb is steep. Keep climbing.', author: 'Chronicles · Field Note 03' },
+  { quote: 'The journey is yours. Walk it well.', author: 'Chronicles · Field Note 04' },
+  { quote: 'No rush. No retreat.', author: 'Chronicles · Field Note 05' },
+  { quote: 'The days are long. Make them count.', author: 'Chronicles · Field Note 06' },
+  { quote: 'The goal is distant. Stay the course.', author: 'Chronicles · Field Note 07' },
+  { quote: 'Storms will come. Stand your ground.', author: 'Chronicles · Field Note 08' },
+  { quote: 'The work is hard. Become harder to stop.', author: 'Chronicles · Field Note 09' },
+  { quote: 'One step at a time. No looking back.', author: 'Chronicles · Field Note 10' },
+  { quote: 'The future is uncertain. Move forward anyway.', author: 'Chronicles · Field Note 11' },
+  { quote: 'The seeds take time. Keep watering.', author: 'Chronicles · Field Note 12' },
+  { quote: "The mountain won't move. You must climb.", author: 'Chronicles · Field Note 13' },
+  { quote: 'Some days are heavy. Carry on.', author: 'Chronicles · Field Note 14' },
+  { quote: 'The journey tests you. Let it shape you.', author: 'Chronicles · Field Note 15' },
+  { quote: 'The world is loud. Keep your direction.', author: 'Chronicles · Field Note 16' },
+  { quote: 'The reward takes time. So does greatness.', author: 'Chronicles · Field Note 17' },
+  { quote: 'There is no shortcut. Walk the distance.', author: 'Chronicles · Field Note 18' },
+  { quote: 'The night is long. Morning will come.', author: 'Chronicles · Field Note 19' },
+  { quote: "The path won't always be clear. Keep moving.", author: 'Chronicles · Field Note 20' },
+  { quote: 'Let the days pass. Let the effort remain.', author: 'Chronicles · Field Note 21' },
+  { quote: 'Be patient with the journey. Be honest with the work.', author: 'Chronicles · Field Note 22' },
+  { quote: 'You may walk alone. Walk with purpose.', author: 'Chronicles · Field Note 23' },
+  { quote: 'The destination matters. So does every step.', author: 'Chronicles · Field Note 24' },
+  { quote: "Life won't wait. Begin where you stand.", author: 'Chronicles · Field Note 25' },
+
+  // Original quiet discipline reflections
+  { quote: 'Doubt makes noise. Quiet work answers.', author: 'Chronicles · Field Note 26' },
+  { quote: 'Cold mornings test the promise. Keep going anyway.', author: 'Chronicles · Field Note 27' },
+  { quote: 'No witness is required for honest effort.', author: 'Chronicles · Field Note 28' },
+  { quote: 'Confusion fades where attention stays.', author: 'Chronicles · Field Note 29' },
+  { quote: 'Small discipline today saves regret tomorrow.', author: 'Chronicles · Field Note 30' },
+  { quote: 'The ridge hides the summit until you earn the turn.', author: 'Chronicles · Field Note 31' },
+  { quote: 'Complexity bends when you refuse to skim.', author: 'Chronicles · Field Note 32' },
+  { quote: 'Do not trade calm craftsmanship for loud haste.', author: 'Chronicles · Field Note 33' },
+  { quote: 'Every clean hour leaves the next day lighter.', author: 'Chronicles · Field Note 34' },
+  { quote: 'Fatigue speaks first. Resolve speaks last.', author: 'Chronicles · Field Note 35' },
+  { quote: 'Build foundations strong enough that storms sound dull.', author: 'Chronicles · Field Note 36' },
+  { quote: 'Work by conviction, not by mood.', author: 'Chronicles · Field Note 37' },
+  { quote: 'Hard questions do not rush. Neither should clear thinking.', author: 'Chronicles · Field Note 38' },
+  { quote: 'Leave shortcuts to passersby. Master the craft.', author: 'Chronicles · Field Note 39' },
+  { quote: 'Distance teaches patience faster than ambition ever will.', author: 'Chronicles · Field Note 40' },
+  { quote: 'Even unseen bricks hold heavy arches.', author: 'Chronicles · Field Note 41' },
+  { quote: 'Hold your own standard when nobody checks the margin.', author: 'Chronicles · Field Note 42' },
+  { quote: 'A steady pace finishes hills that sprinting abandons.', author: 'Chronicles · Field Note 43' },
+  { quote: 'Let slow improvements compound out of sight.', author: 'Chronicles · Field Note 44' },
+  { quote: 'Earn rest honestly. Wake with clean intent.', author: 'Chronicles · Field Note 45' },
+  { quote: 'What feels ordinary today becomes your edge next year.', author: 'Chronicles · Field Note 46' },
+  { quote: 'Do not bargain with laziness on the final climb.', author: 'Chronicles · Field Note 47' },
+  { quote: 'The fog lifts for those who kept their footing.', author: 'Chronicles · Field Note 48' },
+  { quote: 'Craft lives inside the details you refused to fake.', author: 'Chronicles · Field Note 49' },
+  { quote: 'Stay a learner long after comfort arrives.', author: 'Chronicles · Field Note 50' },
+  { quote: 'Sharpen the fundamentals before chasing the horizon.', author: 'Chronicles · Field Note 51' },
+  { quote: 'The heavy pack feels lighter once your rhythm settles.', author: 'Chronicles · Field Note 52' },
+  { quote: 'Speak less of next year. Finish today well.', author: 'Chronicles · Field Note 53' },
+  { quote: 'Pressure only reveals what daily habits already decided.', author: 'Chronicles · Field Note 54' },
+  { quote: 'Keep your roots deep while seasons turn noisy.', author: 'Chronicles · Field Note 55' },
+  { quote: 'No uphill is wasted that strengthens your stride.', author: 'Chronicles · Field Note 56' },
+  { quote: 'Guard your mornings; the rest of the day follows.', author: 'Chronicles · Field Note 57' },
+  { quote: 'Clarity is earned after the third revision, rarely before.', author: 'Chronicles · Field Note 58' },
+  { quote: 'Walk past applause toward cleaner execution.', author: 'Chronicles · Field Note 59' },
+  { quote: 'End every evening proud of what held true.', author: 'Chronicles · Field Note 60' },
 ];
 
 export function getThoughtIndexForDate(date: Date, total = DAILY_THOUGHTS.length): number {
